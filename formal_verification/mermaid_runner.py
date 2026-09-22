@@ -205,7 +205,11 @@ class MermaidRunner(tk.Tk):
             preview = Path(".") / output.name
         else:
             preview = Path("<output-root>") / output.relative_to(output_root)
-        return f"{source.name}  ->  {preview.as_posix()}"
+        local_export = source.parent / "exports" / output.name
+        destinations = preview.as_posix()
+        if local_export.resolve() != output.resolve():
+            destinations += f" + exports/{output.name}"
+        return f"{source.name}  ->  {destinations}"
 
     def _refresh_output_previews(self, *_args: object) -> None:
         for source, label in self.file_labels.items():
@@ -283,6 +287,14 @@ class MermaidRunner(tk.Tk):
                 temporary.cleanup()
             if result.returncode:
                 failures.append(f"{source}: {(result.stderr or result.stdout).strip() or 'mmdc failed'}")
+            else:
+                local_export = source.parent / "exports" / output.name
+                try:
+                    if local_export.resolve() != output.resolve():
+                        local_export.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(output, local_export)
+                except OSError as error:
+                    failures.append(f"{source}: could not copy export to {local_export}: {error}")
             self.messages.put(("progress", f"Exporting {index}/{len(selected)}..."))
         text = "\n\n".join(failures) if failures else f"Exported {len(selected)} file(s)."
         self.messages.put(("error" if failures else "done", text))

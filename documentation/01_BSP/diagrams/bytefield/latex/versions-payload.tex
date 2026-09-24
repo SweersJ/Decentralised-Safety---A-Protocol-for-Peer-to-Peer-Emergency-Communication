@@ -1,0 +1,7 @@
+\begin{bytefield}[bitwidth=1.3em,bitheight=7ex]{26}
+    \bitheader{0,7,8,15} \\
+    \bitbox{8}{Version 1\\(\SI{1}{\byte})} &
+    \bitbox{8}{Version 2\\(\SI{1}{\byte})} &
+    \bitbox{2}{\dots} &
+    \bitbox{8}{Version $n$ (max: 10)\\(\SI{1}{\byte})} \\
+\end{bytefield}%

@@ -1,0 +1,15 @@
+\begin{bytefield}[bitwidth=1.3em]{32}
+    \bitheader{0,7,8,15,16,31} \\
+    
+    \begin{rightwordgroup}{Header}
+        \bitbox{8}{Protocol version}
+        \bitbox{8}{Record type}
+        \bitbox{16}{Payload length (uint16, \acrshort{be})}
+    \end{rightwordgroup} \\
+
+    \begin{rightwordgroup}{Payload}
+        \wordbox[lrt]{1}{Payload (\SIrange{0}{49152}{\byte} (\SI{48}{\kibi\byte}))} \\
+        \skippedwords \\
+        \wordbox[lrb]{1}{} 
+    \end{rightwordgroup} \\
+\end{bytefield}

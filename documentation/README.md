@@ -5,3 +5,4 @@
     - Open preview "CTRL+SHIFT+V"
 - [Markdown yaml Preamble](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-yaml-preamble)
 - [Mermaid](https://marketplace.visualstudio.com/items?itemName=MermaidChart.vscode-mermaid-chart)
+- [Kroki Preview](https://marketplace.visualstudio.com/items?itemName=ChrisvandeSteeg.kroki-preview-vscode)

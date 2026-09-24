@@ -24,6 +24,40 @@ A BSP record has the following structure:
 
 The payload length field can represent values up to 65,535 bytes, although the protocol description limits the payload to 49,152 bytes. The version field is retained for extensibility and backward compatibility, even though the existing record structure has not required a version change.
 
+### Bytefield Layouts
+
+The following layouts show the byte boundaries and bit offsets. Each row represents 32 bits (4 bytes); fields that span multiple rows continue on the next row. The diagrams use network byte order (big-endian), so the leftmost byte is transmitted first. The diagrams are generated with [Kroki Bytefield](https://kroki.io/) from the linked `.bytefield` source files.
+
+#### General Record
+
+![General BSP record Bytefield diagram](diagrams/bytefield/exports/general-record.svg)
+
+#### `MESSAGE` Payload
+
+![BSP MESSAGE payload Bytefield diagram](diagrams/bytefield/exports/message-payload.svg)
+
+#### `ACK`, `OFFER`, and `REQUEST` Payloads
+
+Each of these payloads is a sequence of 32-byte message identifiers. The sequence does not include a count field; the payload length determines how many complete identifiers are present.
+
+![BSP identifier payload Bytefield diagram](diagrams/bytefield/exports/identifier-payload.svg)
+
+At the maximum payload size, `n` is 1,536 identifiers.
+
+#### `VERSIONS` Payload
+
+The payload contains one to ten one-byte protocol version identifiers.
+
+![BSP VERSIONS payload Bytefield diagram](diagrams/bytefield/exports/versions-payload.svg)
+
+For the current protocol, the complete `VERSIONS` record is `00 04 00 01 00`: version `0`, record type `4`, payload length `1`, and payload version `0`.
+
+#### `PRIORITY` Payload
+
+The `PRIORITY` payload contains one 16-byte cryptographically generated random value.
+
+![BSP PRIORITY payload Bytefield diagram](diagrams/bytefield/exports/priority-payload.svg)
+
 ### Record Types
 
 BSP defines six record types:

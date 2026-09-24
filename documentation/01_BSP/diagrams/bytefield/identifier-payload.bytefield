@@ -1,0 +1,33 @@
+; Generated from LaTeX bytefield syntax.
+; Note: Bytefield spans convert LaTeX bit-column widths to bytes.
+(def svg-attrs {:style "background-color:white"})
+(def column-labels (mapv #(number-as-hex % 2) (range 104)))
+(def boxes-per-row 104)
+(def box-width 15)
+(def row-height 60)
+(defn multiline-label [s]
+    (let [lines (clojure.string/split s #"\n")]
+        (fn [left top width height]
+            (let [cx (+ left (/ width 2))
+                        cy (+ top (/ height 2))
+                        line-height 18
+                        start-y (- cy
+                                             (/ (* (dec (count lines))
+                                                         line-height)
+                                                    2))]
+                (append-svg
+                    (concat
+                        [:text {:text-anchor "middle"}]
+                        (map-indexed
+                            (fn [i line]
+                                [:tspan
+                                 {:x cx
+                                    :y (+ start-y (* i line-height))}
+                                 line])
+                            lines)))))))
+(draw-column-headers)
+(draw-box (multiline-label "Message ID 1\n(32 B)") [{:span 32}])
+(draw-box (multiline-label "Message ID 2\n(32 B)") [{:span 32}])
+(draw-box (text "...") [{:span 8}])
+(draw-box (multiline-label "Message ID $n$\n(32 B)") [{:span 32}])
+(draw-bottom)

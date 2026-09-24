@@ -1,0 +1,11 @@
+\begin{bytefield}[bitwidth=0.1625em,bitheight=6ex]{256}
+    \bitheader{0,63,255} \\
+    
+    \begin{rightwordgroup}{Payload}
+        \bitbox{256}{Group ID (\SI{32}{\byte})} \\
+        \bitbox{64}{Timestamp\\(\SI{8}{\byte}, \acrshort{be})} &
+        \bitbox[lrt]{192}{Message body (\SIrange{1}{32768}{\byte} (\SI{32}{\kibi\byte}))} \\
+        \skippedwords \\
+        \wordbox[lrb]{1}{} 
+    \end{rightwordgroup} \\
+\end{bytefield}

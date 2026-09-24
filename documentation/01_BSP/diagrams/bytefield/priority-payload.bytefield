@@ -1,0 +1,10 @@
+; Generated from LaTeX bytefield syntax.
+; Note: Bytefield spans convert LaTeX bit-column widths to bytes.
+(def svg-attrs {:style "background-color:white"})
+(def column-labels (mapv #(number-as-hex % 2) (range 16)))
+(def boxes-per-row 16)
+(def box-width 18)
+(def row-height 30)
+(draw-column-headers)
+(draw-box (text "Connection priority nonce (16 B)") [{:span 16}])
+(draw-bottom)

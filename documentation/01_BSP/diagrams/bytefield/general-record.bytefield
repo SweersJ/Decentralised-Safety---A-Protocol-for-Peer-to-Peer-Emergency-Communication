@@ -1,0 +1,14 @@
+; Generated from LaTeX bytefield syntax.
+; Note: Bytefield spans convert LaTeX bit-column widths to bytes.
+(def svg-attrs {:style "background-color:white"})
+(def column-labels (mapv #(number-as-hex % 2) (range 4)))
+(def boxes-per-row 4)
+(def box-width 144)
+(def row-height 30)
+(draw-column-headers)
+(draw-box (text "Protocol version") [])
+(draw-box (text "Record type") [])
+(draw-box (text "Payload length (uint16, BE)") [{:span 2}])
+(next-row)
+(draw-gap "Payload (0 B to 49152 B (48 KiB))" {:min-label-columns 4})
+(draw-bottom)

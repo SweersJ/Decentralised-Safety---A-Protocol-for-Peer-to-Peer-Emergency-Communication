@@ -444,6 +444,7 @@ class QuintRunner(tk.Tk):
     def __init__(self, initial_file: str | None = None) -> None:
         super().__init__()
         self.title("Quint Runner")
+        self.state("zoomed")
         self.minsize(980, 720)
 
         self._qnt_path: Path | None = None

@@ -109,7 +109,7 @@ class MermaidRunner(tk.Tk):
     def __init__(self, root: Path) -> None:
         super().__init__()
         self.title("Mermaid image exporter")
-        self.geometry("900x680")
+        self.state("zoomed")
         self.minsize(680, 480)
         self.root_var = tk.StringVar(value=str(root.resolve()))
         self.format_var = tk.StringVar(value="svg")

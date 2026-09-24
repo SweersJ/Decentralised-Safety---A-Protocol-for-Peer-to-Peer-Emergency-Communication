@@ -1,0 +1,9 @@
+\begin{bytefield}[bitwidth=0.1625em,bitheight=8ex]{256}
+        \begin{rightwordgroup}{Payload}
+            \bitheader{0,63,127,191,255} \\
+            \bitbox{256}{\texttt{00\,01\,02\,03\,04\,05\,06\,07\,08\,09\,0A\,0B\,0C\,0D\,0E\,0F\,10\,11\,12\,13\,14\,15\,16\,17\,18\,19\,1A\,1B\,1C\,1D\,1E\,1F}\\Group ID (\SI{32}{\byte})} \\
+            \bitbox{64}{\texttt{00\,00\,01\,8B\,CF\,E5\,68\,00}\\Timestamp (\SI{8}{\byte}, \acrshort{be})} &
+            \bitbox{16}{\texttt{48\,69}\\Body\\({\footnotesize``\texttt{Hi}''})}
+            \bitbox{176}[bgcolor=lightgray]{}
+        \end{rightwordgroup} \\
+    \end{bytefield}%

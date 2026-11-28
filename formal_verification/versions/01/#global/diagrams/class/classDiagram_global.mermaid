@@ -1,0 +1,57 @@
+classDiagram
+    class Message{
+        -List~Byte~ id
+        -List~Byte~ groupId
+        -int64 timestamp
+        -List~Byte~ body
+        Message(List~Byte~ groupId, int timestamp, List~Byte~ body)
+        +getId() List~Byte~
+        +getGroupId() List~Byte~
+        +getTimestamp() int
+        +getBody() List~Byte~
+        +getHash() List~Byte~
+        +setGroupId(List~Byte~ groupId)
+        +setBody(List~Byte~ body)
+    }
+
+    class State{
+        -int id
+        -Message message
+        -RecordType recordType
+        %% -int sendCount %%retransmission
+        %% -int sendEpoch %%retransmission
+        State(messageId, RecordType recordType,int sendCount,int sendEpoch)
+        +getId() int
+        +getMessage() Message
+        +getMessageId() uuid
+        +getRecordType() RecordType
+        %% +getSendCount(): int %%retransmission
+        %% +getSendEpoch(): int %%retransmission
+        %% +setSendCount(int sendCount) %%retransmission
+        %% +setSendEpoch(int sendEpoch) %%retransmission
+    }
+
+    class RecordType{
+        <<enumeration>>
+        ACK = 0
+        MESSAGE = 1
+        OFFER = 2
+        REQUEST = 3
+    }
+
+    class Payload{
+        -List~Byte~ acks
+        -List~Byte~ offers
+        -List~Byte~ requests
+        -List~Message~ messages
+        
+    }
+
+    class MessageId{
+        -List~Byte~ id
+        +getId() List<Byte>
+    }
+
+    State --> Message : message
+    State --> RecordType : recordType
+    Payload "1" --> "0..*" Message : messages

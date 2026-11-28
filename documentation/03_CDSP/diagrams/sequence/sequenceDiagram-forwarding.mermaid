@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant A as Origin
+    participant B as Relay
+    participant C as Next Hop / Recipient
+
+    A->>B: object_offer(object_id)
+    B->>A: object_request(object_id)
+    A->>B: object_manifest + transfer_layout
+    B->>A: range_request(missing ranges) + byte_credit
+
+    loop While ranges remain
+        A->>B: chunk(object_id, layout_revision_number, offset, hash, data)
+        B->>B: Verify chunk hash and persist bytes
+        B-->>A: range_ack(durable intervals)
+    end
+
+    B-->>A: object_ack(whole digest verified)
+    Note over B,C: B starts forwarding only after complete-object verification
+
+    B->>C: object_offer(object_id)
+    C->>B: object_request(object_id)
+    B->>C: object_manifest + outgoing transfer_layout
+    C-->>B: range_request + byte_credit
+    B->>C: chunks using B-to-C layout
+    C-->>B: range_acks and object_ack
+    C-->>B: delivery_report
+    B-->>A: delivery_report

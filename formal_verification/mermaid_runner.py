@@ -105,6 +105,16 @@ def build_command(source: Path, output: Path, theme: str, background: str) -> li
     return ["mmdc", "-i", str(source), "-o", str(output), "-t", theme, "-b", background]
 
 
+def preserve_svg_whitespace(output: Path) -> None:
+    """Keep leading spaces in Mermaid label spans during PDF conversion."""
+    svg = output.read_bytes()
+    root = re.search(rb"<svg(?=[\s>])[^>]*>", svg)
+    if root is None or re.search(rb"\sxml:space\s*=", root.group()):
+        return
+    insert_at = root.start() + len(b"<svg")
+    output.write_bytes(svg[:insert_at] + b' xml:space="preserve"' + svg[insert_at:])
+
+
 class MermaidRunner(tk.Tk):
     def __init__(self, root: Path) -> None:
         super().__init__()
@@ -290,11 +300,13 @@ class MermaidRunner(tk.Tk):
             else:
                 local_export = source.parent / "exports" / output.name
                 try:
+                    if output.suffix == ".svg":
+                        preserve_svg_whitespace(output)
                     if local_export.resolve() != output.resolve():
                         local_export.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copy2(output, local_export)
                 except OSError as error:
-                    failures.append(f"{source}: could not copy export to {local_export}: {error}")
+                    failures.append(f"{source}: could not finalize export: {error}")
             self.messages.put(("progress", f"Exporting {index}/{len(selected)}..."))
         text = "\n\n".join(failures) if failures else f"Exported {len(selected)} file(s)."
         self.messages.put(("error" if failures else "done", text))

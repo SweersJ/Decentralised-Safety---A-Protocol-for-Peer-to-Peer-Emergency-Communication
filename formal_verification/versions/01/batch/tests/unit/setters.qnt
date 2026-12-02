@@ -4,6 +4,8 @@
 module setters_tests {
     import unit_fixture.* from "./../../../#global/helper-functions/tests/unit/fixture"
 
+    import setter_helpers.setPayloadExchangeState from "./../../../#global/helper-functions/setters"
+
     import batch(
         NODES = TEST_NODES,
         RANDOM_MESSAGE_IDS = TEST_MESSAGE_IDS
@@ -25,8 +27,9 @@ module setters_tests {
     run setPayloadExchangeStateTest =
         initWithTestMessages
             .expect(
-                val currentPayloadExchangeState = getPayloadExchangeState(payloadExchangeState, ALICE, BOB)
+                val currentPayloadExchangeState = getPayloadExchangeStateOrIdle(payloadExchangeState, ALICE, BOB)
                 val newPayloadExchangeState = setPayloadExchangeState(
+                    payloadExchangeState,
                     ALICE,
                     BOB,
                     MessagesSent,
@@ -35,8 +38,9 @@ module setters_tests {
                 )
 
                 and  {
-                    newPayloadExchangeState.get(ALICE).get(BOB).phase == MessagesSent,
-                    newPayloadExchangeState.get(BOB).get(ALICE).phase == Idle,
+                    getPayloadExchangeStateOrIdle(newPayloadExchangeState, ALICE, BOB).phase == MessagesSent,
+                    newPayloadExchangeState.get(BOB).get(ALICE) == None,
+                    newPayloadExchangeState.get(ALICE).get(BOB) == Some({ ...currentPayloadExchangeState, phase: MessagesSent }),
                 }
             )
 
@@ -46,8 +50,9 @@ module setters_tests {
     run setPayloadExchangeStateMessagesStoredTest =
         initWithTestMessages
             .expect(
-                val currentPayloadExchangeState = getPayloadExchangeState(payloadExchangeState, ALICE, BOB)
+                val currentPayloadExchangeState = getPayloadExchangeStateOrIdle(payloadExchangeState, ALICE, BOB)
                 val newPayloadExchangeState = setPayloadExchangeState(
+                    payloadExchangeState,
                     ALICE,
                     BOB,
                     MessagesSent,
@@ -56,8 +61,8 @@ module setters_tests {
                 )
 
                 and {
-                    newPayloadExchangeState.get(ALICE).get(BOB).messagesStored,
-                    not(newPayloadExchangeState.get(BOB).get(ALICE).messagesStored),
+                    getPayloadExchangeStateOrIdle(newPayloadExchangeState, ALICE, BOB).messagesStored,
+                    not(getPayloadExchangeStateOrIdle(newPayloadExchangeState, BOB, ALICE).messagesStored),
                 }
             )
 
@@ -67,10 +72,11 @@ module setters_tests {
     run setPayloadExchangeStateAckDeterminedTest =
         initWithTestMessages
             .expect(
-                val currentPayloadExchangeState = getPayloadExchangeState(payloadExchangeState, ALICE, BOB)
-                val currentPayloadExchangeStateReverse = getPayloadExchangeState(payloadExchangeState, BOB, ALICE)
+                val currentPayloadExchangeState = getPayloadExchangeStateOrIdle(payloadExchangeState, ALICE, BOB)
+                val currentPayloadExchangeStateReverse = getPayloadExchangeStateOrIdle(payloadExchangeState, BOB, ALICE)
                 
                 val newPayloadExchangeState = setPayloadExchangeState(
+                    payloadExchangeState,
                     ALICE,
                     BOB,
                     MessagesSent,
@@ -81,8 +87,8 @@ module setters_tests {
                 and {
                     not(currentPayloadExchangeState.ackDetermined),
                     not(currentPayloadExchangeStateReverse.ackDetermined),
-                    newPayloadExchangeState.get(ALICE).get(BOB).ackDetermined,
-                    not(newPayloadExchangeState.get(BOB).get(ALICE).ackDetermined),
+                    getPayloadExchangeStateOrIdle(newPayloadExchangeState, ALICE, BOB).ackDetermined,
+                    not(getPayloadExchangeStateOrIdle(newPayloadExchangeState, BOB, ALICE).ackDetermined),
                 }
             )
 }

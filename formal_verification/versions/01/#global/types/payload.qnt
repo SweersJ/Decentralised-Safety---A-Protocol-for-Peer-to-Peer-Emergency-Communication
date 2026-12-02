@@ -5,7 +5,6 @@ module payload {
     import message_id.* from "./message_id"
     import message.* from "./message"
     import payload_id.* from "./payload_id"
-    import record_state.* from "./record_state"
     export message_id.*
     export message.*
     export payload_id.*
@@ -22,10 +21,10 @@ module payload {
         acks: Set[MessageId],
         
         // This field contains a list (can be empty) of message identifiers that the sender would like to give to the receiver.
-        offers: Set[MessageId], //only for interactive  TODO: add map of messageId to recordState to be able to retrieve the record state by its ID.
+        offers: Set[MessageId], //only for interactive
         
         // This field contains a list (can be empty) of message identifiers that the sender would like to receive from the recipient.
-        requests: Set[MessageId], //only for interactive  TODO: add map of messageId to recordState to be able to retrieve the record state by its ID.
+        requests: Set[MessageId], //only for interactive
 
         // This field contains a list of messages (can be empty).
         messages: Set[Message]

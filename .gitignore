@@ -13,3 +13,5 @@ apalache.jar
 .agents/
 
 .env
+
+.aside/

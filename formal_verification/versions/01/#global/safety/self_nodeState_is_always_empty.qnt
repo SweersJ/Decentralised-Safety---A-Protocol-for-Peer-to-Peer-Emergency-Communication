@@ -17,10 +17,6 @@ module self_nodeState_is_always_empty_safety {
     ): bool =
         nodes.forall(n => {
             val selfState = currentNodeState.get(n).get(n)
-            and {
-                selfState.messages.size() == 0,
-                selfState.offers.size() == 0,
-                selfState.requests.size() == 0,
-            }
+            selfState.keys().size() == 0
         })
 }

@@ -15,11 +15,7 @@ module state_query_helpers {
     /// - @param NodeState state the node-state value to check
     /// - @returns bool whether the node state is empty
     pure def isDefaultNodeState(state: NodeState): bool = {
-        and {
-            state.messages.size() == 0,
-            state.offers.size() == 0,
-            state.requests.size() == 0,
-        }
+        state.keys().size() == 0
     }
 
     /// Check whether an optional payload is absent.

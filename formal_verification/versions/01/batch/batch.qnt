@@ -15,6 +15,7 @@ module batch {
     import node.* from "./../#global/types/node"
     import payload_exchange_phase.* from "./../#global/types/payload_exchange_phase"
     import payload_exchange_state.* from "./../#global/types/payload_exchange_state"
+    import record_type.* from "./../#global/types/record_type"
     import record_state.* from "./../#global/types/record_state"
     // > Messages
     import messages.* from "./../#global/messages/messages"
@@ -69,7 +70,7 @@ module batch {
     def hasSyncDelta(sender: Node, receiver: Node): bool = {
         and {
             getMessagesMessageStore(messageStore, sender).size() > 0,
-            getNodeState(nodeState, sender,receiver).messages.size() > 0,
+            //getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord).size() > 0, //FIXME: this is actually not a valid check as there don't need to be any MessageRecords available as the messages should be added at the first place at init, this could mean that the messages are infinitely many times send if not checked
         }
     }
 
@@ -82,7 +83,7 @@ module batch {
         and {
             isPeerPair(sender, receiver),
             hasSyncDelta(sender, receiver),
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == Idle,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == Idle,
         }
     }
 
@@ -95,9 +96,8 @@ module batch {
         and {
             isPeerPair(sender, receiver),
             hasSyncDelta(sender, receiver),
-            getPayloadMessages(payloadState, sender, receiver).size() != 0,
-            getNodeState(nodeState, sender,receiver).messages.size() != 0,
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == MessagesAdded,
+            getPayloadMessages(payloadState, sender, receiver).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesAdded,
         }
     }
 
@@ -109,7 +109,8 @@ module batch {
     def canReceiveMessagesPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == MessagesSent,
+            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesSent,
         }
     }
 
@@ -119,7 +120,7 @@ module batch {
     /// - @param Node receiver the node storing the messages
     /// - @returns bool the computed result
     def canStoreReceivedMessages(sender: Node, receiver: Node): bool = {
-        val state = getPayloadExchangeState(payloadExchangeState, sender,receiver)
+        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver)
 
         and {
             isPeerPair(sender, receiver),
@@ -134,7 +135,7 @@ module batch {
     /// - @param Node receiver the node determining acknowledgements
     /// - @returns bool the computed result
     def canDetermineAck(sender: Node, receiver: Node): bool = {
-        val state = getPayloadExchangeState(payloadExchangeState, sender,receiver)
+        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver)
 
         and {
             isPeerPair(sender, receiver),
@@ -149,7 +150,7 @@ module batch {
     /// - @param Node receiver the node sending the acknowledgement
     /// - @returns bool the computed result
     def canAckPayload(sender: Node, receiver: Node): bool = {
-        val state = getPayloadExchangeState(payloadExchangeState, sender,receiver)
+        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver)
 
         and {
             isPeerPair(sender, receiver),
@@ -167,18 +168,18 @@ module batch {
     def canReceiveAckPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadAcks(payloadState, sender, receiver).size() != 0,
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == AckSent,
+            getPayloadAcks(payloadState, receiver, sender).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == AckSent,
         }
     }
 
-    /// Check whether the pair may enter or remain in the idle phase.
+    /// Check whether the pair may enter or remain in the idle phase. Only allowed when they are already in the Idle phase or come from AckReceived phase.
     ///
     /// - @param Node sender the sending node
     /// - @param Node receiver the receiving node
     /// - @returns bool the computed result
     def canIdle(sender: Node, receiver: Node): bool = {
-        val phase = getPayloadExchangeState(payloadExchangeState, sender,receiver).phase
+        val phase = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase
 
         and {
             isPeerPair(sender, receiver),
@@ -225,7 +226,9 @@ module batch {
             n => n != sender
         ).oneOf()
         any {
-            //TODO: add generate messages as step
+            //TODO: add generate messages as step with createMessage which takes a message from the static messages
+            //TODO: add editMessage
+            //TODO: maybe change any/all ordering to have nested actions, but the guards take care of this already, therefore this change is not pertinent https://quint.sh/docs/lessons/hello#composing-actions
             idle(sender, receiver),
             addMessages(sender, receiver),
             sendMessagesPayload(sender, receiver),
@@ -265,7 +268,7 @@ module batch {
             ),
     }
 
-    /// Add the sender's pending messages to its payload for the receiver.
+    /// Add the sender's pending messages to its payload for the receiver and update payload exhange phase.
     ///
     /// - @param Node sender the node adding pending messages
     /// - @param Node receiver the destination peer
@@ -277,24 +280,26 @@ module batch {
         // Next state updates
         messageStore' = messageStore,
         nodeState' = nodeState,
-        payloadState' = payloadState.setBy(
+        payloadState' = payloadState.setBy( //TODO version 2?/3: multiple payloads can be in route to the same receiver thus one payload is not logical for retransmission this should be extended especially for CDSP
             sender,
-            senderPayload => senderPayload.setBy(
+            fromSenderPayloads => fromSenderPayloads.setBy(
                 receiver,
-                receiverPayload =>
-                    match receiverPayload {
+                toReceiverPayload =>
+                    match toReceiverPayload {
+                        // Payload was empty and can be filled with new messages
                         | None => Some({
                             payloadId: 0,
                             offers: Set(),
                             requests: Set(),
                             acks: Set(),
-                            messages: getNodeState(nodeState, sender, receiver).messages
+                            messages: getMessagesMessageStoreNodeStateByType(nodeState, messageStore, sender, receiver, MessageRecord) //TODO version 3: retrieve messages of the messageStore, but check which ones have already been send
                         })
+                        // Payload of a previous transfer had still messages or other state objects in the payload. Therefore, keep any messages already present when adding to an existing payload.
                         | Some(payload) => Some({
                             ...payload,
-                            // Keep any messages already present when extending an existing payload.
                             messages: payload.messages.union(
-                                getNodeState(nodeState, sender, receiver).messages
+                                getMessagesMessageStoreNodeStateByType(nodeState, messageStore, sender, receiver, MessageRecord)
+                                // getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord))
                             )
                         })
                     }
@@ -320,7 +325,20 @@ module batch {
 
         // Next state updates
         messageStore' = messageStore,
-        nodeState' = nodeState,
+        nodeState' = nodeState.setBy(
+            sender, 
+            senderNodeStates => senderNodeStates.setBy(
+                receiver, 
+                receiverNodeState => getPayloadMessages(payloadState, sender, receiver).fold(
+                    receiverNodeState, 
+                    // For interactive this is not sufficient as it will replace a record that already exist, for batch it satisfies the need as it will always be the same record of MessageRecord. With retransmission it should be modified to check if the key already exists.
+                    (updated, message) => updated.put(
+                        message.messageId, 
+                        { messageId: message.messageId, recordType: MessageRecord }
+                    )
+                )
+            )
+        ),
         payloadState' = payloadState,
         payloadExchangeState' =
             setPayloadExchangeStatePhase(
@@ -370,19 +388,7 @@ module batch {
                 getPayloadMessages(payloadState, sender, receiver)
             )
         ),
-        nodeState' = nodeState.setBy(
-            receiver,
-            receiverState => receiverState.setBy(
-                sender,
-                senderState => {
-                    ...senderState,
-                    messages: excludeMessagesById(
-                        senderState.messages,
-                        getSetMessageIds(getPayloadMessages(payloadState, sender, receiver))
-                    )
-                }
-            )
-        ),
+        nodeState' = nodeState,
         payloadState' = payloadState,
         payloadExchangeState' =
             setPayloadExchangeStateMessagesStored(
@@ -406,18 +412,24 @@ module batch {
         messageStore' = messageStore,
         nodeState' = nodeState,
         payloadState' = payloadState.setBy(
-            sender,
-            senderPayload => senderPayload.setBy(
-                receiver,
-                // Reuse the sender payload to prevent conflicting payload states.
-                receiverPayload =>
-                    match receiverPayload {
+            receiver,
+            fromReceiverPayloads => fromReceiverPayloads.setBy(
+                sender,
+                toSenderPayload =>
+                    match toSenderPayload {
                         | Some(payload) => Some({
                             ...payload,
                             // Acknowledge every message received from the sender.
-                            acks: getSetMessageIds(payload.messages)
+                            messages: Set(),
+                            acks: getSetMessageIds(getPayloadMessages(payloadState, sender, receiver))
                         })
-                        | None => None
+                        | None => Some({
+                            payloadId: 0,
+                            offers: Set(),
+                            requests: Set(),
+                            acks: getSetMessageIds(getPayloadMessages(payloadState, sender, receiver)),
+                            messages: Set()
+                        })
                     }
             )
         ),
@@ -430,7 +442,7 @@ module batch {
             ),
     }
 
-    /// Mark a determined acknowledgement payload as sent.
+    /// Mark a determined acknowledgement payload as sent and cleanup payload of sender to receiver
     ///
     /// - @param Node sender the original message sender
     /// - @param Node receiver the node sending the acknowledgement
@@ -442,7 +454,7 @@ module batch {
         // Next state updates
         messageStore' = messageStore,
         nodeState' = nodeState,
-        payloadState' = payloadState,
+        payloadState' = setPayloadToNone(payloadState, sender, receiver),
         payloadExchangeState' =
             setPayloadExchangeStatePhase(
                 payloadExchangeState,
@@ -453,7 +465,7 @@ module batch {
     }
 
 
-    /// Receive acknowledgements and remove acknowledged messages from pending state and payload.
+    /// Receive acknowledgements and clean up the received payload of the receiver node for future runs.
     /// With retransmission, the sender can now check with the offers and the acks if everything
     /// has been delivered or resend specific messages.
     ///
@@ -473,37 +485,16 @@ module batch {
                 sender,
                 senderState => senderState.setBy(
                     receiver,
-                    receiverState => {
-                        ...receiverState,
-                        // Remove the acknowledged messages from the sender's node state for the receiver, as they have been acknowledged by the receiver.
-                        messages: excludeMessagesById(receiverState.messages, ackIds)
-                    }
+                    receiverState => receiverState.mapRemoveAll(
+                        getRecordMessageIdsByType(receiverState, MessageRecord).intersect(ackIds)
+                    )
                 )
             ),
-        payloadState' =
-            val ackIds = getPayloadAcks(payloadState, sender, receiver)
-
-            payloadState.setBy(
-                sender,
-                senderPayload => senderPayload.setBy(
-                    receiver,
-                    // Remove acknowledged messages and represent a fully consumed payload as absent.
-                    receiverPayload =>
-                        match receiverPayload {
-                            | Some(payload) =>
-                                val remainingMessages = excludeMessagesById(payload.messages, ackIds)
-                                if (remainingMessages.size() == 0) {
-                                    None
-                                } else {
-                                    Some({
-                                        ...payload,
-                                        acks: Set(),
-                                        messages: remainingMessages
-                                    })
-                                }
-                            | None => None
-                        }
-                )
+        payloadState' = 
+            setPayloadToNone(
+                payloadState, 
+                receiver, 
+                sender
             ),
         payloadExchangeState' =
             setPayloadExchangeStatePhase(
@@ -592,7 +583,7 @@ module batch {
                     getPayloadMessages(payloadState, sender, receiver).forall(
                         m =>
                             // Still scheduled for this receiver
-                            m.in(getNodeState(nodeState, sender, receiver).messages)
+                            m.in(getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)))
                             or
                             // No longer scheduled because the receiver already has it
                             m.in(getMessagesMessageStore(messageStore, receiver))
@@ -632,7 +623,7 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies
-                    getNodeState(nodeState, sender, receiver).messages.forall(
+                    getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)).forall(
                         m => m.in(getMessagesMessageStore(messageStore, sender))
                     )
             )
@@ -658,7 +649,7 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == AckSent
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckSent
                         implies
                         getPayloadAcks(payloadState, sender, receiver).forall(
                             id => id.in(
@@ -698,7 +689,7 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined
                         implies
                         getPayloadAcks(payloadState, sender, receiver)
                             == payloadMessageIds(getPayload(payloadState, sender, receiver))
@@ -714,11 +705,11 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == Idle
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == Idle
                         implies
                         and {
-                            not(getPayloadExchangeState(payloadExchangeState, sender, receiver).messagesStored),
-                            not(getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined)
+                            not(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored),
+                            not(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined)
                         }
                     )
             )
@@ -732,7 +723,7 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesAdded
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesAdded
                         implies
                         getPayloadMessages(payloadState, sender, receiver).size() > 0
                     )
@@ -747,7 +738,7 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesSent
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesSent
                         implies
                         getPayloadMessages(payloadState, sender, receiver).size() > 0
                     )
@@ -762,11 +753,11 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == AckSent
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckSent
                         implies
                         and {
-                            getPayloadExchangeState(payloadExchangeState, sender, receiver).messagesStored,
-                            getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined,
+                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored,
+                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined,
                             getPayloadAcks(payloadState, sender, receiver).size() > 0
                         }
                     )
@@ -781,7 +772,7 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == AckReceived
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckReceived
                         implies
                         getPayloadAcks(payloadState, sender, receiver).size() == 0
                     )
@@ -796,9 +787,9 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined
                         implies
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
                     )
             )
         )
@@ -811,9 +802,9 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).messagesStored
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored
                         implies
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
                     )
             )
         )
@@ -919,8 +910,8 @@ module batch {
             NODES.forall(
                 sender => NODES.forall(
                     receiver => isPeerPair(sender, receiver) implies
-                        hasInFlightMessagesPayload(getPayloadExchangeState(payloadExchangeState, sender, receiver))
-                        leadsTo getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesReceived
+                        hasInFlightMessagesPayload(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver))
+                        leadsTo getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesReceived
                 )
             )
         )
@@ -935,7 +926,7 @@ module batch {
                     receiver => isPeerPair(sender, receiver) implies
                         and {
                             getPayloadMessages(payloadState, sender, receiver).size() > 0,
-                            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == MessagesSent,
+                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
                         }
                         leadsTo getPayloadAcks(payloadState, sender, receiver).size() > 0
                 )
@@ -976,14 +967,14 @@ module batch {
     //                             (
     //                                 id.in(
     //                                     getSetMessageIds(
-    //                                         getNodeState(nodeState, sender, receiver).messages
+    //                                         getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord))
     //                                     )
     //                                 )
     //                                 and next(
     //                                     not(
     //                                         id.in(
     //                                             getSetMessageIds(
-    //                                                 getNodeState(nodeState, sender, receiver).messages
+    //                                                 getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord))
     //                                             )
     //                                         )
     //                                     )
@@ -1016,9 +1007,7 @@ module batch {
                                 leadsTo (
                                     not(
                                         id.in(
-                                            getSetMessageIds(
-                                                getNodeState(nodeState, sender, receiver).messages
-                                            )
+                                            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
                                         )
                                     )
                                     and not(
@@ -1044,9 +1033,7 @@ module batch {
                         MESSAGES.keys().forall(
                             id =>
                                 id.in(
-                                    getSetMessageIds(
-                                        getNodeState(nodeState, sender, receiver).messages
-                                    )
+                                    getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
                                 )
                                 leadsTo id.in(
                                     getSetMessageIds(
@@ -1070,15 +1057,11 @@ module batch {
                         MESSAGES.keys().forall(
                             id =>
                                 id.in(
-                                    getSetMessageIds(
-                                        getNodeState(nodeState, sender, receiver).messages
-                                    )
+                                    getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
                                 )
                                 leadsTo not(
                                     id.in(
-                                        getSetMessageIds(
-                                            getNodeState(nodeState, sender, receiver).messages
-                                        )
+                                        getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
                                     )
                                 )
                         )
@@ -1101,9 +1084,9 @@ module batch {
     //                     isPeerPair(sender, receiver) implies (
     //                         (
     //                             next(
-    //                                 getPayloadExchangeState(payloadExchangeState, sender, receiver)
+    //                                 getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
     //                             )
-    //                             != getPayloadExchangeState(payloadExchangeState, sender, receiver)
+    //                             != getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
     //                             or
     //                             next(
     //                                 getPayload(payloadState, sender, receiver)
@@ -1134,7 +1117,7 @@ module batch {
                 receiver =>
                     and {
                         isPeerPair(sender, receiver),
-                        getNodeState(nodeState, sender,receiver).messages.size() > 0,
+                        getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord).size() > 0,
                     }
             )
         )
@@ -1162,7 +1145,7 @@ module batch {
                 receiver =>
                     and {
                         isPeerPair(sender, receiver),
-                        hasInFlightMessagesPayload(getPayloadExchangeState(payloadExchangeState, sender, receiver)),
+                        hasInFlightMessagesPayload(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)),
                     }
             )
         )
@@ -1190,7 +1173,7 @@ module batch {
                 receiver =>
                     and {
                         isPeerPair(sender, receiver),
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesReceived,
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesReceived,
                     }
             )
         )

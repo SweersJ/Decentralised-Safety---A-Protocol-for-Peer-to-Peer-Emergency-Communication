@@ -68,7 +68,7 @@ module batch_two_nodes {
     // ------------------------------------------------------------------------------------
     // PROTOCOL INSTANCE
     // ------------------------------------------------------------------------------------
-
+    //TODO: scenario 1, add scenario 2 and 3 and 4.
     import batch(
         NODES = TWO_NODES,
         RANDOM_MESSAGE_IDS = TWO_NODE_MESSAGE_IDS

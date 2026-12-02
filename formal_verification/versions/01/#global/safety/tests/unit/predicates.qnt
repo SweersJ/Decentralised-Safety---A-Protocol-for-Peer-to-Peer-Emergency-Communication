@@ -21,13 +21,13 @@ module safety_predicates_tests {
         val offer: RecordState = { messageId: message1.messageId, recordType: OfferRecord }
         val request: RecordState = { messageId: message1.messageId, recordType: RequestRecord }
         val selfMessageStates = emptyStates.setBy(ALICE, states => states.setBy(
-            ALICE, _ => { ...EMPTY_NODE_STATE, messages: Set(message1) }
+            ALICE, _ => Map(message1.messageId -> { messageId: message1.messageId, recordType: MessageRecord })
         ))
         val selfOfferStates = emptyStates.setBy(ALICE, states => states.setBy(
-            ALICE, _ => { ...EMPTY_NODE_STATE, offers: Set(offer) }
+            ALICE, _ => Map(offer.messageId -> offer)
         ))
         val selfRequestStates = emptyStates.setBy(ALICE, states => states.setBy(
-            ALICE, _ => { ...EMPTY_NODE_STATE, requests: Set(request) }
+            ALICE, _ => Map(request.messageId -> request)
         ))
 
         and {
@@ -61,22 +61,22 @@ module safety_predicates_tests {
             not(self_payloadState_is_always_empty_predicate(TEST_NODES, selfPayloads)),
         }
 
-    /// Check that self-directed exchange state must remain idle and unprocessed.
+    /// Check that self-directed exchange state must remain absent.
     ///
     /// - @returns bool whether the test passes
     run selfPayloadExchangeStateIsAlwaysEmptyPredicateTest =
-        val emptyExchangeStates: Node -> (Node -> PayloadExchangeState) = Map(
-            ALICE -> Map(ALICE -> EMPTY_PAYLOAD_EXCHANGE_STATE, BOB -> EMPTY_PAYLOAD_EXCHANGE_STATE),
-            BOB -> Map(ALICE -> EMPTY_PAYLOAD_EXCHANGE_STATE, BOB -> EMPTY_PAYLOAD_EXCHANGE_STATE)
+        val emptyExchangeStates: Node -> (Node -> Option[PayloadExchangeState]) = Map(
+            ALICE -> Map(ALICE -> None, BOB -> None),
+            BOB -> Map(ALICE -> None, BOB -> None)
         )
         val activeSelfStates = emptyExchangeStates.setBy(ALICE, states => states.setBy(
-            ALICE, _ => { ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent }
+            ALICE, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent })
         ))
         val storedSelfStates = emptyExchangeStates.setBy(ALICE, states => states.setBy(
-            ALICE, _ => { ...EMPTY_PAYLOAD_EXCHANGE_STATE, messagesStored: true }
+            ALICE, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, messagesStored: true })
         ))
         val determinedSelfStates = emptyExchangeStates.setBy(ALICE, states => states.setBy(
-            ALICE, _ => { ...EMPTY_PAYLOAD_EXCHANGE_STATE, ackDetermined: true }
+            ALICE, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, ackDetermined: true })
         ))
 
         and {
@@ -94,12 +94,12 @@ module safety_predicates_tests {
             ALICE -> Map(ALICE -> None, BOB -> None),
             BOB -> Map(ALICE -> None, BOB -> None)
         )
-        val idleExchangeStates: Node -> (Node -> PayloadExchangeState) = Map(
-            ALICE -> Map(ALICE -> EMPTY_PAYLOAD_EXCHANGE_STATE, BOB -> EMPTY_PAYLOAD_EXCHANGE_STATE),
-            BOB -> Map(ALICE -> EMPTY_PAYLOAD_EXCHANGE_STATE, BOB -> EMPTY_PAYLOAD_EXCHANGE_STATE)
+        val idleExchangeStates: Node -> (Node -> Option[PayloadExchangeState]) = Map(
+            ALICE -> Map(ALICE -> None, BOB -> None),
+            BOB -> Map(ALICE -> None, BOB -> None)
         )
         val activeExchangeStates = idleExchangeStates.setBy(ALICE, states => states.setBy(
-            BOB, _ => { ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent }
+            BOB, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent })
         ))
         val payload: Payload = {
             payloadId: 1,
@@ -115,10 +115,10 @@ module safety_predicates_tests {
             ALICE, _ => Some(payload)
         ))
         val reverseActiveExchangeStates = idleExchangeStates.setBy(BOB, states => states.setBy(
-            ALICE, _ => { ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent }
+            ALICE, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent })
         ))
         val concurrentExchangeStates = activeExchangeStates.setBy(BOB, states => states.setBy(
-            ALICE, _ => { ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent }
+            ALICE, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent })
         ))
         val concurrentPayloads = forwardPayloads.setBy(BOB, payloads => payloads.setBy(
             ALICE, _ => Some(payload)

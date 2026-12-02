@@ -4,5 +4,5 @@ module record_type {
     /// ! only for interactive !
     ///
     /// - @returns RecordType the record classification
-    type RecordType = OfferRecord | RequestRecord | MessageRecord | AckRecord    
+    type RecordType = OfferRecord | RequestRecord | MessageRecord | AckRecord
 }

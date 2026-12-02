@@ -7,9 +7,5 @@ module empty_node_state {
     /// Provide the default per-peer node state containing no synchronisation data.
     ///
     /// - @returns NodeState the empty node-state value
-    pure val EMPTY_NODE_STATE: NodeState = {
-        offers: Set(),
-        requests: Set(),
-        messages: Set()
-    }
+    pure val EMPTY_NODE_STATE: NodeState = Map()
 }

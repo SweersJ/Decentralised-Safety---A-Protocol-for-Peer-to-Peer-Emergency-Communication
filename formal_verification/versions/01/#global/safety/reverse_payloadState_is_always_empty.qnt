@@ -13,12 +13,12 @@ module reverse_payloadState_is_always_empty_safety {
     ///
     /// - @param Set[Node] nodes the protocol participants to check
     /// - @param Node -> (Node -> Option[Payload]) currentPayloadState the current per-peer payload state
-    /// - @param Node -> (Node -> PayloadExchangeState) currentPayloadExchangeState the current per-peer exchange state
+    /// - @param Node -> (Node -> Option[PayloadExchangeState]) currentPayloadExchangeState the current per-peer exchange state
     /// - @returns bool whether the proposition holds
     pure def reverse_payloadState_is_always_empty_predicate(
         nodes: Set[Node],
         currentPayloadState: Node -> (Node -> Option[Payload]),
-        currentPayloadExchangeState: Node -> (Node -> PayloadExchangeState)
+        currentPayloadExchangeState: Node -> (Node -> Option[PayloadExchangeState])
     ): bool =
         nodes.forall(
             sender => nodes.forall(
@@ -26,9 +26,9 @@ module reverse_payloadState_is_always_empty_safety {
                     sender != receiver implies
                     {
                         val forwardPhase =
-                            getPayloadExchangeState(currentPayloadExchangeState, sender, receiver).phase
+                            getPayloadExchangeStateOrIdle(currentPayloadExchangeState, sender, receiver).phase
                         val reversePhase =
-                            getPayloadExchangeState(currentPayloadExchangeState, receiver, sender).phase
+                            getPayloadExchangeStateOrIdle(currentPayloadExchangeState, receiver, sender).phase
                         val forwardPayload = getPayload(currentPayloadState, sender, receiver)
                         val reversePayload = getPayload(currentPayloadState, receiver, sender)
                         val forwardInactive = forwardPhase == Idle or forwardPhase == AckReceived

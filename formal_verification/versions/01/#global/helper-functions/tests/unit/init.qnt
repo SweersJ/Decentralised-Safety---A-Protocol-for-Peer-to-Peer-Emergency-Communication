@@ -3,6 +3,7 @@
 /// - @returns init_tests the instance-independent initialization unit-test module
 module init_tests {
     import unit_fixture.* from "fixture"
+    import record_type.* from "./../../../types/record_type"
     import init_helpers(INIT_NODES = TEST_NODES).* from "./../../init"
 
     /// Test node-state initialization for peer and self pairs.
@@ -12,8 +13,8 @@ module init_tests {
         val state = initNodeState(TEST_MESSAGE_IDS)
 
         and {
-            getNodeState(state, ALICE, BOB).messages == Set(message1, message2),
-            getNodeState(state, BOB, ALICE).messages == Set(message2),
+            getNodeStateFilteredRecordState(state, ALICE, BOB, MessageRecord).keys() == Set(message1.messageId, message2.messageId),
+            getNodeStateFilteredRecordState(state, BOB, ALICE, MessageRecord).keys() == Set(message2.messageId),
             getNodeState(state, ALICE, ALICE) == EMPTY_NODE_STATE,
             getNodeState(state, BOB, BOB) == EMPTY_NODE_STATE,
         }
@@ -45,10 +46,10 @@ module init_tests {
     run initPayloadExchangeStateTest =
         val state = initPayloadExchangeState
 
-        TEST_NODES.forall(sender => TEST_NODES.forall(receiver =>
-            getPayloadExchangeState(state, sender, receiver)
-                == EMPTY_PAYLOAD_EXCHANGE_STATE
-        ))
+        TEST_NODES.forall(sender => TEST_NODES.forall(receiver => and {
+            getPayloadExchangeState(state, sender, receiver) == None,
+            getPayloadExchangeStateOrIdle(state, sender, receiver) == EMPTY_PAYLOAD_EXCHANGE_STATE,
+        }))
 
     /// Test that generated identifiers cover every configured node and known message.
     ///

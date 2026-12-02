@@ -3,16 +3,14 @@
 /// - @returns getters_tests the instance-independent getter unit-test module
 module getters_tests {
     import unit_fixture.* from "fixture"
+    import record_type.* from "./../../../types/record_type"
 
     /// Test retrieval of the node state for a peer pair.
     ///
     /// - @returns bool whether the test passes
     run getNodeStateTest =
-        val expectedState: NodeState = {
-            offers: Set(),
-            requests: Set(),
-            messages: Set(message1, message2),
-        }
+        val expectedState: NodeState = Set(message1.messageId, message2.messageId)
+            .mapBy(id => { messageId: id, recordType: MessageRecord })
         val currentNodeState = Map(ALICE -> Map(BOB -> expectedState))
 
         getNodeState(currentNodeState, ALICE, BOB) == expectedState
@@ -30,9 +28,9 @@ module getters_tests {
     /// - @returns bool whether the test passes
     run getPayloadExchangeStateTest =
         val currentPayloadExchangeState = Map(
-            ALICE -> Map(BOB -> EMPTY_PAYLOAD_EXCHANGE_STATE)
+            ALICE -> Map(BOB -> Some(EMPTY_PAYLOAD_EXCHANGE_STATE))
         )
 
         getPayloadExchangeState(currentPayloadExchangeState, ALICE, BOB)
-            == EMPTY_PAYLOAD_EXCHANGE_STATE
+            == Some(EMPTY_PAYLOAD_EXCHANGE_STATE)
 }

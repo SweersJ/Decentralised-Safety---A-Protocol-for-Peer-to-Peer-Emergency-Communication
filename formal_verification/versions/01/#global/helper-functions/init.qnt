@@ -7,6 +7,7 @@ module init_helpers {
     import message_id.* from "./../types/message_id"
     import message.* from "./../types/message"
     import payload.* from "./../types/payload"
+    import record_type.* from "./../types/record_type"
     import node_state.* from "./../types/node_state"
     import node.* from "./../types/node"
     import payload_exchange_state.* from "./../types/payload_exchange_state"
@@ -25,11 +26,8 @@ module init_helpers {
     /// - @returns Node -> (Node -> NodeState) the computed result
     pure def initNodeState(randomMessageIds: Node -> Set[MessageId]): Node -> (Node -> NodeState) = {
         INIT_NODES.mapBy(
-            sender => INIT_NODES.mapBy(
-                receiver => {
-                    ...EMPTY_NODE_STATE,
-                    messages: if (sender != receiver) getMessages(randomMessageIds.get(sender)) else EMPTY_NODE_STATE.messages
-                }
+            _ => INIT_NODES.mapBy(
+                _ => EMPTY_NODE_STATE
             )
         )
     }
@@ -57,11 +55,11 @@ module init_helpers {
 
     /// Initialise every sender-receiver exchange to the empty idle state.
     ///
-    /// - @returns Node -> (Node -> PayloadExchangeState) the computed result
-    pure def initPayloadExchangeState(): Node -> (Node -> PayloadExchangeState) = {
+    /// - @returns Node -> (Node -> Option[PayloadExchangeState]) the computed result
+    pure def initPayloadExchangeState(): Node -> (Node -> Option[PayloadExchangeState]) = {
         INIT_NODES.mapBy(
             sender => INIT_NODES.mapBy(
-                receiver => EMPTY_PAYLOAD_EXCHANGE_STATE
+                receiver => if (sender == receiver) None else Some(EMPTY_PAYLOAD_EXCHANGE_STATE)
             )
         )
     }

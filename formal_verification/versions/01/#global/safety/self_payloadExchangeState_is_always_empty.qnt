@@ -10,18 +10,11 @@ module self_payloadExchangeState_is_always_empty_safety {
     /// Assert that every node's exchange state with itself remains at its default.
     ///
     /// - @param Set[Node] nodes the protocol participants to check
-    /// - @param Node -> (Node -> PayloadExchangeState) currentPayloadExchangeState the current per-peer exchange state
+    /// - @param Node -> (Node -> Option[PayloadExchangeState]) currentPayloadExchangeState the current per-peer exchange state
     /// - @returns bool whether the proposition holds
     pure def self_payloadExchangeState_is_always_empty_predicate(
         nodes: Set[Node],
-        currentPayloadExchangeState: Node -> (Node -> PayloadExchangeState)
+        currentPayloadExchangeState: Node -> (Node -> Option[PayloadExchangeState])
     ): bool =
-        nodes.forall(n => {
-            val selfState = currentPayloadExchangeState.get(n).get(n)
-            and {
-                selfState.phase == Idle,
-                not(selfState.messagesStored),
-                not(selfState.ackDetermined),
-            }
-        })
+        nodes.forall(n => currentPayloadExchangeState.get(n).get(n) == None)
 }

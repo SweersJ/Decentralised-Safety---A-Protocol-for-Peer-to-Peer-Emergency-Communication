@@ -3,15 +3,15 @@
 /// - @returns state_queries_tests the instance-independent state-query unit-test module
 module state_queries_tests {
     import unit_fixture.* from "fixture"
+    import record_type.* from "./../../../types/record_type"
 
     /// Test recognition of empty and populated node states.
     ///
     /// - @returns bool whether the test passes
     run defaultNodeStateFunctionsTest =
-        val populatedState: NodeState = {
-            ...EMPTY_NODE_STATE,
-            messages: Set(message1),
-        }
+        val populatedState: NodeState = Map(
+            message1.messageId -> { messageId: message1.messageId, recordType: MessageRecord }
+        )
 
         and {
             isDefaultNodeState(EMPTY_NODE_STATE),

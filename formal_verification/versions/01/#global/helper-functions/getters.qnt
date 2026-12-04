@@ -67,18 +67,79 @@ module getter_helpers {
             .filter(id => currentNodeState.get(id).recordType == recordType)
     }
 
-    
     /// Return outgoing IDs across the offer and message stages.
     ///
     /// -@param Nodestate currentNodeState the node state to extract the filter for pending messages
     /// -@returns Set[MessageId] the message IDs of the filtered records
-    pure def getPendingMessageIds(currentNodeState: NodeState): Set[MessageId] = {
-        getRecordMessageIdsByType(currentNodeState, OfferRecord).union(getRecordMessageIdsByType(currentNodeState, MessageRecord))
+    /// -@deprecated
+    pure def getPendingMessageIds(
+        currentNodeState: NodeState,
+        currentMessageStore: Node -> Set[Message], 
+        sender: Node
+    ): Set[MessageId] = {
+        getSetMessageIds(getMessagesMessageStore(currentMessageStore, sender)).union(
+            getRecordMessageIdsByType(currentNodeState, OfferRecord).union(
+                getRecordMessageIdsByType(currentNodeState, MessageRecord)
+            )
+        )
+    }
+    
+    /// Return outgoing IDs across the message stage.
+    ///
+    /// -@param Nodestate currentNodeState the node state to extract the filter for pending messages
+    /// -@returns Set[MessageId] the message IDs of the filtered records
+    pure def getMessagesMessagesIds(
+        currentNodeState: NodeState,
+        currentMessageStore: Node -> Set[Message], 
+        sender: Node
+    ): Set[MessageId] = {
+        getSetMessageIds(getMessagesMessageStore(currentMessageStore, sender)).union(
+            getRecordMessageIdsByType(currentNodeState, MessageRecord)
+        )
+    }
+    
+    /// Return outgoing IDs across the offer stages.
+    ///
+    /// -@param Node -> (Node -> NodeState) currentNodeState the node state to extract the filter for pending offers
+    /// -@param Node -> Set[Message] currentMessageStore the current message store state
+    /// -@param Node sender the sender node
+    /// -@param Node receiver the receiver node
+    /// -@returns Set[MessageId] the message IDs of the filtered records
+    pure def getOfferMessageIds(
+        currentNodeState: Node -> (Node -> NodeState),
+        currentMessageStore: Node -> Set[Message], 
+        sender: Node,
+        receiver: Node
+    ): Set[MessageId] = {
+        getSetMessageIds(getMessagesMessageStore(currentMessageStore, sender)).union(
+            getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), OfferRecord)
+        ).exclude(getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), MessageRecord))
+    }
+    
+    /// Return outgoing IDs across the message stage.
+    ///
+    /// -@param Nodestate currentNodeState the node state to extract the filter for pending messages
+    /// -@param Node -> (Node -> Option[Payload]) currentPayloadState the current message store state
+    /// -@param Node sender the sender node
+    /// -@param Node receiver the receiver node
+    /// -@returns Set[MessageId] the message IDs of the filtered records
+    pure def getMessagesMessageIds(
+        currentNodeState: Node -> (Node -> NodeState),
+        currentPayloadState: Node -> (Node -> Option[Payload]), 
+        sender: Node,
+        receiver: Node
+    ): Set[MessageId] = {
+        getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), MessageRecord)
+            .union(getPayloadRequests(currentPayloadState, receiver, sender))
     }
 
     /// Return messages of a specific node with a specific record type
     ///
-    /// -@param Nodestate currentNodeState the node state to extract the filter for pending messages
+    /// -@param Node -> (Node -> NodeState) currentNodeState the node state to extract the filter for pending messages
+    /// -@param Node -> Set[Message] currentMessageStore the current message store
+    /// -@param Node sender the sender node
+    /// -@param Node receiver the receiver node
+    /// -@param RecordType recordType the record type to filter on
     /// -@returns Set[MessageId] the message IDs of the filtered records
     pure def getMessagesMessageStoreNodeStateByType(
         currentNodeState: Node -> (Node -> NodeState), 

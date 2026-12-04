@@ -87,7 +87,7 @@ module batch {
         }
     }
 
-    /// Check whether the pair's populated message payload may be sent.
+    /// Check whether the pair's populated message payload may be sent and if the messages that are added are still available.
     ///
     /// - @param Node sender the node sending the payload
     /// - @param Node receiver the destination peer
@@ -97,6 +97,7 @@ module batch {
             isPeerPair(sender, receiver),
             hasSyncDelta(sender, receiver),
             getPayloadMessages(payloadState, sender, receiver).size() > 0,
+            hasPayloadMessagesInMessageStore(payloadState, messageStore, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesAdded,
         }
     }
@@ -120,7 +121,7 @@ module batch {
     /// - @param Node receiver the node storing the messages
     /// - @returns bool the computed result
     def canStoreReceivedMessages(sender: Node, receiver: Node): bool = {
-        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver)
+        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
 
         and {
             isPeerPair(sender, receiver),
@@ -196,7 +197,7 @@ module batch {
     ///
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action init() = all {
-        nodeState' = initNodeState(RANDOM_MESSAGE_IDS),
+        nodeState' = initNodeState(None),
         payloadState' = initPayloadState,
         messageStore' = initMessageStore(RANDOM_MESSAGE_IDS),
         payloadExchangeState' = initPayloadExchangeState
@@ -207,7 +208,7 @@ module batch {
     /// - @param Node -> Set[MessageId] messageIds the initial message identifiers indexed by node
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action initWithMessageIds(messageIds) = all {
-        nodeState' = initNodeState(messageIds),
+        nodeState' = initNodeState(None),
         payloadState' = initPayloadState,
         messageStore' = initMessageStore(messageIds),
         payloadExchangeState' = initPayloadExchangeState
@@ -273,46 +274,45 @@ module batch {
     /// - @param Node sender the node adding pending messages
     /// - @param Node receiver the destination peer
     /// - @returns bool whether the action is enabled and its transition constraints hold
-    action addMessages(sender, receiver) = all {
-        // Guards
-        canAddMessages(sender, receiver),
+    action addMessages(sender, receiver) = 
+        val messages = getMessagesMessageStoreNodeStateByType(nodeState, messageStore, sender, receiver, MessageRecord)
+        all {
+            // Guards
+            canAddMessages(sender, receiver),
 
-        // Next state updates
-        messageStore' = messageStore,
-        nodeState' = nodeState,
-        payloadState' = payloadState.setBy( //TODO version 2?/3: multiple payloads can be in route to the same receiver thus one payload is not logical for retransmission this should be extended especially for CDSP
-            sender,
-            fromSenderPayloads => fromSenderPayloads.setBy(
-                receiver,
-                toReceiverPayload =>
-                    match toReceiverPayload {
-                        // Payload was empty and can be filled with new messages
-                        | None => Some({
-                            payloadId: 0,
-                            offers: Set(),
-                            requests: Set(),
-                            acks: Set(),
-                            messages: getMessagesMessageStoreNodeStateByType(nodeState, messageStore, sender, receiver, MessageRecord) //TODO version 3: retrieve messages of the messageStore, but check which ones have already been send
-                        })
-                        // Payload of a previous transfer had still messages or other state objects in the payload. Therefore, keep any messages already present when adding to an existing payload.
-                        | Some(payload) => Some({
-                            ...payload,
-                            messages: payload.messages.union(
-                                getMessagesMessageStoreNodeStateByType(nodeState, messageStore, sender, receiver, MessageRecord)
-                                // getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord))
-                            )
-                        })
-                    }
-            )
-        ),
-        payloadExchangeState' =
-            setPayloadExchangeStatePhase(
-                payloadExchangeState, 
+            // Next state updates
+            messageStore' = messageStore,
+            nodeState' = nodeState,
+            payloadState' = payloadState.setBy( //TODO version 2?/3: multiple payloads can be in route to the same receiver thus one payload is not logical for retransmission this should be extended especially for CDSP
                 sender,
-                receiver,
-                MessagesAdded,
+                fromSenderPayloads => fromSenderPayloads.setBy(
+                    receiver,
+                    toReceiverPayload =>
+                        match toReceiverPayload {
+                            // Payload was empty and can be filled with new messages
+                            | None => Some({
+                                payloadId: 0,
+                                offers: Set(), //TODO: retransmission: add all offer records that are still in the nodestate to this receiving node
+                                requests: Set(), //TODO: retransmission: add all request records that are still in the nodestate to this receiving node
+                                acks: Set(),
+                                messages: messages //TODO version 3: retrieve messages of the messageStore, but check which ones have already been send
+                            })
+                            // Payload of a previous transfer had still messages or other state objects in the payload. Therefore, keep any messages already present when adding to an existing payload.
+                            | Some(payload) => Some({
+                                ...payload, //TODO: retransmission: add all records that are still in the nodestate to this receiving node
+                                messages: payload.messages.union(messages)
+                            })
+                        }
+                )
             ),
-    }
+            payloadExchangeState' =
+                setPayloadExchangeStatePhase(
+                    payloadExchangeState, 
+                    sender,
+                    receiver,
+                    MessagesAdded,
+                ),
+        }
 
     /// Mark the sender's populated message payload as sent to the receiver.
     ///
@@ -383,7 +383,6 @@ module batch {
         // Next state updates
         messageStore' = messageStore.setBy(
             receiver,
-            // With the use of union no previous messages can be removed, thus proving monotonicity.
             receiverStore => receiverStore.union(
                 getPayloadMessages(payloadState, sender, receiver)
             )
@@ -479,7 +478,7 @@ module batch {
         // Next state updates
         messageStore' = messageStore,
         nodeState' =
-            val ackIds = getPayloadAcks(payloadState, sender, receiver)
+            val ackIds = getPayloadAcks(payloadState, receiver, sender)
 
             nodeState.setBy(
                 sender,

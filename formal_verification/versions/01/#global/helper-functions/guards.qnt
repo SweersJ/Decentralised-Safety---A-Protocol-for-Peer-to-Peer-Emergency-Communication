@@ -2,7 +2,11 @@
 ///
 /// - @returns guard_helpers the shared protocol guard-helper module
 module guard_helpers {
+    import basicSpells.* from "./../../../../spells/basicSpells"
     import node.* from "./../types/node"
+    import message.* from "./../types/message"
+    import payload.* from "./../types/payload"
+    import getter_helpers.* from "./getters"
 
     /// Check whether a sender and receiver are distinct peers.
     ///
@@ -11,5 +15,23 @@ module guard_helpers {
     /// - @returns bool whether the nodes form a valid peer pair
     pure def isPeerPair(sender: Node, receiver: Node): bool = {
         sender != receiver
+    }
+
+    /// Check whether all messages in the outgoing payload are in the sender's store.
+    ///
+    /// - @param Node -> (Node -> Option[Payload]) currentPayloadState the per-peer payload state to query
+    /// - @param Node -> Set[Message] currentMessageStore the messages stored by each node
+    /// - @param Node sender the node sending the payload whose store is checked
+    /// - @param Node receiver the destination node used to select the payload
+    /// - @returns bool whether every message in the payload is in the sender's store
+    pure def hasPayloadMessagesInMessageStore(
+        currentPayloadState: Node -> (Node -> Option[Payload]),
+        currentMessageStore: Node -> Set[Message],
+        sender: Node,
+        receiver: Node
+    ): bool = {
+        getPayloadMessages(currentPayloadState, sender, receiver).subseteq(
+            getMessagesMessageStore(currentMessageStore, sender)
+        )
     }
 }

@@ -24,10 +24,14 @@ module init_helpers {
     ///
     /// - @param Node -> Set[MessageId] randomMessageIds the message identifiers assigned to each node
     /// - @returns Node -> (Node -> NodeState) the computed result
-    pure def initNodeState(randomMessageIds: Node -> Set[MessageId]): Node -> (Node -> NodeState) = {
-        INIT_NODES.mapBy(
-            _ => INIT_NODES.mapBy(
-                _ => EMPTY_NODE_STATE
+    pure def initNodeState(initialRecords: Option[Node -> (Node -> NodeState)]): Node -> (Node -> NodeState) = {
+        INIT_NODES.mapBy(sender =>
+            INIT_NODES.mapBy(receiver =>
+                if (sender == receiver) EMPTY_NODE_STATE
+                else match initialRecords {
+                    | None => EMPTY_NODE_STATE
+                    | Some(recordsBySender) => recordsBySender.get(sender).get(receiver)
+                }
             )
         )
     }

@@ -24,12 +24,9 @@ module setter_helpers {
         messageId: MessageId,
         newRecordType: RecordType
     ): NodeState = {
-        currentNodeState.setBy(
-            messageId, 
-            recordState => {
-                ...recordState,
-                recordType: newRecordType
-            }
+        currentNodeState.put(
+            messageId,
+            { messageId: messageId, recordType: newRecordType }
         )
     }
 

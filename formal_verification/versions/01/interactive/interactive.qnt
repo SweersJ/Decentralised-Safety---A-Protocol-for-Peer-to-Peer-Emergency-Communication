@@ -70,8 +70,8 @@ module interactive {
     def canAddOffers(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getNodeState(nodeState, sender, receiver).messages.size() > 0,
-            getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == Idle,
+            getMessagesMessageStore(messageStore, sender).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == Idle,
         }
     }
 
@@ -83,8 +83,14 @@ module interactive {
     def canSendOffersPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
+            getMessagesMessageStore(messageStore, sender).size() > 0,
+            getPayloadOffers(payloadState, sender, receiver).subseteq(
+                getSetMessageIds(
+                    getMessagesMessageStore(messageStore, sender)
+                )
+            ),
             getPayloadOffers(payloadState, sender, receiver).size() > 0,
-            getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == OffersAdded,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == OffersAdded,
         }
     }
 
@@ -96,7 +102,8 @@ module interactive {
     def canReceiveOffersPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == OffersSent
+            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), OfferRecord).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == OffersSent
         }
     }
 
@@ -108,7 +115,8 @@ module interactive {
     def canDetermineRequests(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == OffersReceived
+            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), OfferRecord).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == OffersReceived
         }
     }
 
@@ -120,7 +128,8 @@ module interactive {
     def canSendRequestsPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == RequestAdded
+            getPayloadRequests(payloadState, receiver, sender).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == RequestAdded
         }
     }
 
@@ -132,7 +141,8 @@ module interactive {
     def canReceiveRequestsPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == RequestSent
+            getPayloadRequests(payloadState, receiver, sender).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == RequestSent
         }
     }
 
@@ -144,7 +154,7 @@ module interactive {
     def hasSyncDelta(sender: Node, receiver: Node): bool = {
         and {
             getMessagesMessageStore(messageStore, sender).size() > 0,
-            getNodeState(nodeState, sender,receiver).messages.size() > 0,
+            // getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender).size() > 0, //FIXME: this method is not logical anymore maybe for interactive, it should ask if specific messages are available otherwise all
         }
     }
 
@@ -156,9 +166,8 @@ module interactive {
     def canAddMessages(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            hasSyncDelta(sender, receiver),
             getPayloadRequests(payloadState, sender, receiver).size() > 0,
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == RequestReceived,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == RequestReceived,
         }
     }
 
@@ -171,9 +180,9 @@ module interactive {
         and {
             isPeerPair(sender, receiver),
             hasSyncDelta(sender, receiver),
-            getPayloadMessages(payloadState, sender, receiver).size() != 0,
-            getNodeState(nodeState, sender,receiver).messages.size() != 0,
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == MessagesAdded,
+            getPayloadMessages(payloadState, sender, receiver).size() > 0,
+            hasPayloadMessagesInMessageStore(payloadState, messageStore, sender, receiver),
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesAdded,
         }
         
     }
@@ -186,7 +195,8 @@ module interactive {
     def canReceiveMessagesPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == MessagesSent,
+            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord).size() > 0,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
         }
     }
 
@@ -196,7 +206,7 @@ module interactive {
     /// - @param Node receiver the node storing the messages
     /// - @returns bool the computed result
     def canStoreReceivedMessages(sender: Node, receiver: Node): bool = {
-        val state = getPayloadExchangeState(payloadExchangeState, sender,receiver)
+        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
 
         and {
             isPeerPair(sender, receiver),
@@ -211,7 +221,7 @@ module interactive {
     /// - @param Node receiver the node determining acknowledgements
     /// - @returns bool the computed result
     def canDetermineAck(sender: Node, receiver: Node): bool = {
-        val state = getPayloadExchangeState(payloadExchangeState, sender,receiver)
+        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver)
 
         and {
             isPeerPair(sender, receiver),
@@ -226,7 +236,7 @@ module interactive {
     /// - @param Node receiver the node sending the acknowledgement
     /// - @returns bool the computed result
     def canAckPayload(sender: Node, receiver: Node): bool = {
-        val state = getPayloadExchangeState(payloadExchangeState, sender,receiver)
+        val state = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver)
 
         and {
             isPeerPair(sender, receiver),
@@ -245,7 +255,7 @@ module interactive {
         and {
             isPeerPair(sender, receiver),
             getPayloadAcks(payloadState, sender, receiver).size() != 0,
-            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == AckSent,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == AckSent,
         }
     }
 
@@ -255,11 +265,16 @@ module interactive {
     /// - @param Node receiver the receiving node
     /// - @returns bool the computed result
     def canIdle(sender: Node, receiver: Node): bool = {
-        val phase = getPayloadExchangeState(payloadExchangeState, sender,receiver).phase
+        val phase = getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase
 
         and {
             isPeerPair(sender, receiver),
-            (phase == Idle or phase == AckReceived),
+            or {
+                phase == Idle,
+                phase == AckReceived,
+                phase == RequestReceived and
+                    getPayloadRequests(payloadState, receiver, sender).size() == 0,
+            },
         }
         
     }
@@ -272,7 +287,7 @@ module interactive {
     ///
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action init() = all {
-        nodeState' = initNodeState(RANDOM_MESSAGE_IDS),
+        nodeState' = initNodeState(None),
         payloadState' = initPayloadState,
         messageStore' = initMessageStore(RANDOM_MESSAGE_IDS),
         payloadExchangeState' = initPayloadExchangeState
@@ -283,7 +298,7 @@ module interactive {
     /// - @param Node -> Set[MessageId] messageIds the initial message identifiers indexed by node
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action initWithMessageIds(messageIds) = all {
-        nodeState' = initNodeState(messageIds),
+        nodeState' = initNodeState(None),
         payloadState' = initPayloadState,
         messageStore' = initMessageStore(messageIds),
         payloadExchangeState' = initPayloadExchangeState
@@ -339,9 +354,9 @@ module interactive {
         payloadState' = payloadState,
         payloadExchangeState' = 
             setPayloadExchangeState(
-                payloadExchangeState, 
-                sender, 
-                receiver, 
+                payloadExchangeState,
+                sender,
+                receiver,
                 Idle,
                 false,
                 false,
@@ -353,43 +368,43 @@ module interactive {
     /// - @param Node sender the node adding pending offers
     /// - @param Node receiver the destination peer
     /// - @returns bool whether the action is enabled and its transition constraints hold
-    action addOffers(sender, receiver) = all {
-        // Guards
-        canAddOffers(sender, receiver),
+    action addOffers(sender, receiver) =
+        val offerIds = getOfferMessageIds(nodeState, messageStore, sender, receiver)
+        all {
+            // Guards
+            canAddOffers(sender, receiver),
 
-        // Next state updates
-        messageStore' = messageStore,
-        nodeState' = nodeState,
-        payloadState' = payloadState.setBy(
-            sender,
-            senderPayload => senderPayload.setBy(
-                receiver,
-                receiverPayload =>
-                    match receiverPayload {
-                        | None => Some({
-                            payloadId: 0,
-                            acks: Set(),
-                            offers: getSetMessageIds(getNodeState(nodeState, sender, receiver).messages),
-                            requests: Set(),
-                            messages: Set()
-                        })
-                        | Some(payload) => Some({
-                            ...payload,
-                            offers: payload.offers.union(
-                                getSetMessageIds(getNodeState(nodeState, sender, receiver).messages)
-                            )
-                        })
-                    }
-            )
-        ),
-        payloadExchangeState' = 
-            setPayloadExchangeStatePhase(
-                payloadExchangeState, 
+            // Next state updates
+            messageStore' = messageStore,
+            nodeState' = nodeState,
+            payloadState' = payloadState.setBy(
                 sender,
-                receiver,
-                OffersAdded,
+                senderPayload => senderPayload.setBy(
+                    receiver,
+                    receiverPayload =>
+                        match receiverPayload {
+                            | None => Some({
+                                payloadId: 0,
+                                acks: Set(),
+                                offers: offerIds, //TODO: retransmission: add all offer records that are still in the nodestate to this receiving node
+                                requests: Set(), //TODO: retransmission: add all request records that are still in the nodestate to this receiving node
+                                messages: Set()
+                            })
+                            | Some(payload) => Some({
+                                ...payload, //TODO: retransmission: add all records that are still in the nodestate to this receiving node
+                                offers: offerIds
+                            })
+                        }
+                )
             ),
-    }
+            payloadExchangeState' = 
+                setPayloadExchangeStatePhase(
+                    payloadExchangeState, 
+                    sender,
+                    receiver,
+                    OffersAdded,
+                ),
+        }
 
     /// Mark the populated offer payload as sent to the receiver.
     ///
@@ -397,22 +412,32 @@ module interactive {
     /// - @param Node receiver the destination peer
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action sendOffersPayload(sender, receiver) = all {
+        // Guards
         canSendOffersPayload(sender, receiver),
+
+        // Next state updates
         messageStore' = messageStore,
         nodeState' = nodeState.setBy(
-            sender,
-            senderState => senderState.setBy(
-                receiver,
-                receiverState => {
-                    ...receiverState,
-                    offers: receiverState.offers.union(
-                        getSetMessageIds(receiverState.messages).map(
-                            id => { messageId: id, recordType: OfferRecord }
-                        )
-                    )
-                }
-            )
-        ),
+            sender, 
+            senderNodeStates => senderNodeStates.setBy(
+                receiver, 
+                receiverNodeState => getPayloadOffers(payloadState, sender, receiver).fold(
+                    receiverNodeState, 
+                    (updated, id) => {
+                        val offerRecord = { messageId: id, recordType: OfferRecord }
+
+                        if (updated.has(id)) {
+                            val existing = updated.get(id)
+                            if (existing.recordType != MessageRecord)
+                                updated.put(id, offerRecord)
+                            else
+                                updated
+                        } else {
+                            updated.put(id, offerRecord)
+                        }
+                    }
+                )
+            )),
         payloadState' = payloadState,
         payloadExchangeState' = 
             setPayloadExchangeStatePhase(
@@ -429,7 +454,10 @@ module interactive {
     /// - @param Node receiver the node receiving the offers
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action receiveOffersPayload(sender, receiver) = all {
+        // Guards
         canReceiveOffersPayload(sender, receiver),
+
+        // Next state updates
         messageStore' = messageStore,
         nodeState' = nodeState,
         payloadState' = payloadState,
@@ -448,34 +476,36 @@ module interactive {
     /// - @param Node receiver the node selecting requests
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action determineRequests(sender, receiver) = all {
+        // Guards
         canDetermineRequests(sender, receiver),
+
+        // Next state updates
         messageStore' = messageStore,
-        nodeState' =
-            val requestIds = getPayloadOffers(payloadState, sender, receiver)
-                .exclude(getSetMessageIds(getMessagesMessageStore(messageStore, receiver)))
-            nodeState.setBy(
-                receiver,
-                receiverState => receiverState.setBy(
-                    sender,
-                    senderState => {
-                        ...senderState,
-                        requests: senderState.requests.union(
-                            requestIds.map(id => { messageId: id, recordType: RequestRecord })
-                        )
-                    }
-                )
-            ),
+        nodeState' = nodeState,
         payloadState' =
             val requestIds = getPayloadOffers(payloadState, sender, receiver)
                 .exclude(getSetMessageIds(getMessagesMessageStore(messageStore, receiver)))
             payloadState.setBy(
                 sender,
-                senderPayload => senderPayload.setBy(
+                senderPayloads => senderPayloads.setBy(
                     receiver,
                     receiverPayload =>
                         match receiverPayload {
-                            | Some(payload) => Some({ ...payload, requests: requestIds })
-                            | None => None
+                            | Some(payload) => Some(
+                                { 
+                                    ...payload,  //TODO: retransmission: add all records that are still in the nodestate to this receiving node
+                                    requests: payload.requests.union(requestIds)
+                                }
+                            )
+                            | None => Some(
+                                {
+                                    payloadId: 0,
+                                    offers: Set(),//TODO: retransmission: add all offer records that are still in the nodestate to this receiving node
+                                    requests: requestIds, //TODO: retransmission: add all request records that are still in the nodestate to this receiving node
+                                    messages: Set(), //TODO: retransmission: add all message records that are still in the nodestate to this receiving node
+                                    acks: Set()
+                                }
+                            )
                         }
                 )
             ),
@@ -494,9 +524,24 @@ module interactive {
     /// - @param Node receiver the node returning requests
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action sendRequestsPayload(sender, receiver) = all {
+        // Guards
         canSendRequestsPayload(sender, receiver),
+
+        // Next state updates
         messageStore' = messageStore,
-        nodeState' = nodeState,
+        nodeState' = 
+            val requestIds = getPayloadOffers(payloadState, sender, receiver)
+                .exclude(getSetMessageIds(getMessagesMessageStore(messageStore, receiver)))
+            nodeState.setBy(
+                receiver,
+                receiverStates => receiverStates.setBy(
+                    sender,
+                    senderState => requestIds.exclude(senderState.keys())
+                        .fold(senderState, (state, id) =>
+                            state.put(id, { messageId: id, recordType: RequestRecord })
+                        )
+                )
+            ),
         payloadState' = payloadState,
         payloadExchangeState' =  
             setPayloadExchangeStatePhase(
@@ -513,11 +558,14 @@ module interactive {
     /// - @param Node receiver the node that selected them
     /// - @returns bool whether the action is enabled and its transition constraints hold
     action receiveRequestsPayload(sender, receiver) = all {
+        // Guards
         canReceiveRequestsPayload(sender, receiver),
+
+        // Next state updates
         messageStore' = messageStore,
         nodeState' = nodeState,
         payloadState' = payloadState,
-        payloadExchangeState' = 
+        payloadExchangeState' =
             setPayloadExchangeStatePhase(
                 payloadExchangeState, 
                 sender, 
@@ -531,47 +579,44 @@ module interactive {
     /// - @param Node sender the node adding pending messages
     /// - @param Node receiver the destination peer
     /// - @returns bool whether the action is enabled and its transition constraints hold
-    action addMessages(sender, receiver) = all {
-        // Guards
-        canAddMessages(sender, receiver),
+    action addMessages(sender, receiver) =
+        val messageIds = getMessagesMessageIds(nodeState, payloadState, sender, receiver)
+        all {
+            // Guards
+            canAddMessages(sender, receiver),
         
-        // Next state updates
-        messageStore' = messageStore,
-        nodeState' = nodeState,
-        payloadState' = payloadState.setBy(
-            sender,
-            senderPayload => senderPayload.setBy(
-                receiver,
-                receiverPayload =>
-                    match receiverPayload {
-                        | None => Some({
-                            payloadId: 0,
-                            acks: Set(),
-                            offers: Set(),
-                            requests: Set(),
-                            messages: getNodeState(nodeState, sender, receiver).messages.filter(
-                                message => message.messageId.in(getPayloadRequests(payloadState, sender, receiver))
-                            )
-                        })
-                        | Some(payload) => Some({
-                            ...payload,
-                            messages: payload.messages.union(
-                                getNodeState(nodeState, sender, receiver).messages.filter(
-                                    message => message.messageId.in(payload.requests)
-                                )
-                            )
-                        })
-                    }
-            )
-        ),
-        payloadExchangeState' =  
-            setPayloadExchangeStatePhase(
-                payloadExchangeState, 
-                sender, 
-                receiver, 
-                MessagesAdded,
+            // Next state updates
+            messageStore' = messageStore,
+            nodeState' = nodeState,
+            payloadState' = payloadState.setBy(
+                sender,
+                senderPayload => senderPayload.setBy(
+                    receiver,
+                    receiverPayload =>
+                        match receiverPayload {
+                            | None => Some({
+                                payloadId: 0,
+                                acks: Set(),
+                                offers: Set(), //TODO: retransmission: add all offer records that are still in the nodestate to this receiving node
+                                requests: Set(), //TODO: retransmission: add all request records that are still in the nodestate to this receiving node
+                                messages: getMessages(messageIds) //TODO: retransmission: add all message records that are still in the nodestate to this receiving node
+                            })
+                            | Some(payload) => Some({
+                                ...payload,
+                                offers: payload.offers.exclude(messageIds),
+                                messages: getMessages(messageIds)
+                            })
+                        }
+                )
             ),
-    }
+            payloadExchangeState' =  
+                setPayloadExchangeStatePhase(
+                    payloadExchangeState, 
+                    sender, 
+                    receiver, 
+                    MessagesAdded,
+                ),
+        }
 
     /// Mark the sender's populated message payload as sent to the receiver.
     ///
@@ -584,7 +629,33 @@ module interactive {
         
         // Next state updates
         messageStore' = messageStore,
-        nodeState' = nodeState,
+        nodeState' = nodeState.setBy(
+            sender, 
+            senderNodeStates => senderNodeStates.setBy(
+                receiver, 
+                receiverNodeState => getPayloadMessages(payloadState, sender, receiver).fold(
+                    receiverNodeState,
+                    (updated, message) => {
+                        val id = message.messageId
+                        val messageRecord = { messageId: id, recordType: MessageRecord }
+
+                        if (updated.has(id)) {
+                            val existing = updated.get(id)
+                            if (existing.recordType == OfferRecord)
+                                updated.put(id, messageRecord)
+                            else
+                                if (existing.recordType == RequestRecord)
+                                    // Remove the request record to this receiving node as the sending node is now sending it. Therefore, it doesn't need to be requested.
+                                    updated.mapRemove(id)
+                                else
+                                    updated
+                        } else {
+                            updated.put(id, messageRecord)
+                        }
+                    }
+                )
+            )
+        ),
         payloadState' = payloadState,
         payloadExchangeState' =  
             setPayloadExchangeStatePhase(
@@ -606,22 +677,7 @@ module interactive {
         
         // Next state updates
         messageStore' = messageStore,
-        nodeState' = nodeState.setBy(
-            receiver,
-            receiverState => receiverState.setBy(
-                sender,
-                senderState => {
-                    ...senderState,
-                    requests: senderState.requests.filter(
-                        request => not(
-                            request.messageId.in(
-                                getSetMessageIds(getPayloadMessages(payloadState, sender, receiver))
-                            )
-                        )
-                    )
-                }
-            )
-        ),
+        nodeState' = nodeState,
         payloadState' = payloadState,
         payloadExchangeState' =  
             setPayloadExchangeStatePhase(
@@ -644,7 +700,6 @@ module interactive {
         // Next state updates
         messageStore' = messageStore.setBy(
             receiver,
-            // With the use of union no previous messages can be removed, thus proving monotonicity.
             receiverStore => receiverStore.union(
                 getPayloadMessages(payloadState, sender, receiver)
             )
@@ -653,13 +708,18 @@ module interactive {
             receiver,
             receiverState => receiverState.setBy(
                 sender,
-                senderState => {
-                    ...senderState,
-                    messages: excludeMessagesById(
-                        senderState.messages,
-                        getSetMessageIds(getPayloadMessages(payloadState, sender, receiver))
+                senderState => senderState.mapRemoveAll(
+                    getSetMessageIds(
+                        getPayloadMessages(payloadState, sender, receiver)
+                    ).intersect(
+                        getNodeStateFilteredRecordState(
+                            nodeState, 
+                            receiver, 
+                            sender, 
+                            RequestRecord
+                        ).keys()
                     )
-                }
+                )
             )
         ),
         payloadState' = payloadState,
@@ -685,18 +745,24 @@ module interactive {
         messageStore' = messageStore,
         nodeState' = nodeState,
         payloadState' = payloadState.setBy(
-            sender,
-            senderPayload => senderPayload.setBy(
-                receiver,
-                // Reuse the sender payload to prevent conflicting payload states.
-                receiverPayload =>
-                    match receiverPayload {
+            receiver,
+            fromReceiverPayloads => fromReceiverPayloads.setBy(
+                sender,
+                toSenderPayload =>
+                    match toSenderPayload {
                         | Some(payload) => Some({
                             ...payload,
                             // Acknowledge every message received from the sender.
-                            acks: getSetMessageIds(payload.messages)
+                            messages: Set(),
+                            acks: getSetMessageIds(getPayloadMessages(payloadState, sender, receiver))
                         })
-                        | None => None
+                        | None => Some({
+                            payloadId: 0,
+                            offers: Set(),
+                            requests: Set(),
+                            acks: getSetMessageIds(getPayloadMessages(payloadState, sender, receiver)),
+                            messages: Set()
+                        })
                     }
             )
         ),
@@ -721,7 +787,7 @@ module interactive {
         // Next state updates
         messageStore' = messageStore,
         nodeState' = nodeState,
-        payloadState' = payloadState,
+        payloadState' = setPayloadToNone(payloadState, sender, receiver),
         payloadExchangeState' = 
             setPayloadExchangeStatePhase(
                 payloadExchangeState,
@@ -746,43 +812,22 @@ module interactive {
         // Next state updates
         messageStore' = messageStore,
         nodeState' = 
-            val ackIds = getPayloadAcks(payloadState, sender, receiver)
+            val ackIds = getPayloadAcks(payloadState, receiver, sender)
 
             nodeState.setBy(
                 sender,
                 senderState => senderState.setBy(
                     receiver,
-                    receiverState => {
-                        ...receiverState,
-                        // Remove the acknowledged messages from the sender's node state for the receiver, as they have been acknowledged by the receiver.
-                        messages: excludeMessagesById(receiverState.messages, ackIds)
-                    }
+                    receiverState => receiverState.mapRemoveAll(
+                        getRecordMessageIdsByType(receiverState, MessageRecord).intersect(ackIds)
+                    )
                 )
             ),
         payloadState' = 
-            val ackIds = getPayloadAcks(payloadState, sender, receiver)
-            
-            payloadState.setBy(
-                sender,
-                senderPayload => senderPayload.setBy(
-                    receiver,
-                    // Remove acknowledged messages and represent a fully consumed payload as absent.
-                    receiverPayload =>
-                        match receiverPayload {
-                            | Some(payload) =>
-                                val remainingMessages = excludeMessagesById(payload.messages, ackIds)
-                                if (remainingMessages.size() == 0) {
-                                    None
-                                } else {
-                                    Some({
-                                        ...payload,
-                                        acks: Set(),
-                                        messages: remainingMessages
-                                    })
-                                }
-                            | None => None
-                        }
-                )
+            setPayloadToNone(
+                payloadState, 
+                receiver, 
+                sender
             ),
         payloadExchangeState' = 
             setPayloadExchangeStatePhase(
@@ -870,7 +915,7 @@ module interactive {
                     getPayloadMessages(payloadState, sender, receiver).forall(
                         m =>
                             // Still scheduled for this receiver
-                            m.in(getNodeState(nodeState, sender, receiver).messages)
+                            m.in(getMessages(getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)))
                             or 
                             // No longer scheduled because the receiver already has it
                             m.in(getMessagesMessageStore(messageStore, receiver))
@@ -910,7 +955,7 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies
-                    getNodeState(nodeState, sender, receiver).messages.forall(
+                    getMessages(getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)).forall(
                         m => m.in(getMessagesMessageStore(messageStore, sender))
                     )
             )
@@ -936,7 +981,7 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == AckSent
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckSent
                         implies
                         getPayloadAcks(payloadState, sender, receiver).forall(
                             id => id.in(
@@ -976,7 +1021,7 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined
                         implies
                         getPayloadAcks(payloadState, sender, receiver)
                             == payloadMessageIds(getPayload(payloadState, sender, receiver))
@@ -992,11 +1037,11 @@ module interactive {
             sender => NODES.forall(
                 receiver => 
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == Idle
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == Idle
                         implies
                         and {
-                            not(getPayloadExchangeState(payloadExchangeState, sender, receiver).messagesStored),
-                            not(getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined)
+                            not(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored),
+                            not(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined)
                         }
                     )
             )
@@ -1010,7 +1055,7 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesAdded
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesAdded
                         implies
                         getPayloadMessages(payloadState, sender, receiver).size() > 0
                     )
@@ -1025,7 +1070,7 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesSent
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesSent
                         implies
                         getPayloadMessages(payloadState, sender, receiver).size() > 0
                     )
@@ -1040,11 +1085,11 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == AckSent
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckSent
                         implies
                         and {
-                            getPayloadExchangeState(payloadExchangeState, sender, receiver).messagesStored,
-                            getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined,
+                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored,
+                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined,
                             getPayloadAcks(payloadState, sender, receiver).size() > 0
                         }
                     )
@@ -1059,7 +1104,7 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == AckReceived
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckReceived
                         implies
                         getPayloadAcks(payloadState, sender, receiver).size() == 0
                     )
@@ -1074,9 +1119,9 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).ackDetermined
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined
                         implies
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
                     )
             )
         )
@@ -1089,9 +1134,9 @@ module interactive {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).messagesStored
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored
                         implies
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
                     )
             )
         )
@@ -1196,8 +1241,8 @@ module interactive {
             NODES.forall(
                 sender => NODES.forall(
                     receiver => isPeerPair(sender, receiver) implies
-                        hasInFlightPayload(getPayloadExchangeState(payloadExchangeState, sender, receiver))
-                        leadsTo getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesReceived
+                        hasInFlightPayload(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver))
+                        leadsTo getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesReceived
                 )
             )
         )
@@ -1212,7 +1257,7 @@ module interactive {
                     receiver => isPeerPair(sender, receiver) implies
                         and {
                             getPayloadMessages(payloadState, sender, receiver).size() > 0,
-                            getPayloadExchangeState(payloadExchangeState, sender,receiver).phase == MessagesSent,
+                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
                         }
                         leadsTo getPayloadAcks(payloadState, sender, receiver).size() > 0
                 )
@@ -1253,14 +1298,14 @@ module interactive {
     //                             (
     //                                 id.in(
     //                                     getSetMessageIds(
-    //                                         getNodeState(nodeState, sender, receiver).messages
+    //                                         getMessages(getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender))
     //                                     )
     //                                 )
     //                                 and next(
     //                                     not(
     //                                         id.in(
     //                                             getSetMessageIds(
-    //                                                 getNodeState(nodeState, sender, receiver).messages
+    //                                                 getMessages(getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender))
     //                                             )
     //                                         )
     //                                     )
@@ -1293,9 +1338,7 @@ module interactive {
                                 leadsTo (
                                     not(
                                         id.in(
-                                            getSetMessageIds(
-                                                getNodeState(nodeState, sender, receiver).messages
-                                            )
+                                            getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)
                                         )
                                     )
                                     and not(
@@ -1321,9 +1364,7 @@ module interactive {
                         MESSAGES.keys().forall(
                             id =>
                                 id.in(
-                                    getSetMessageIds(
-                                        getNodeState(nodeState, sender, receiver).messages
-                                    )
+                                    getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)
                                 )
                                 leadsTo id.in(
                                     getSetMessageIds(
@@ -1347,15 +1388,11 @@ module interactive {
                         MESSAGES.keys().forall(
                             id =>
                                 id.in(
-                                    getSetMessageIds(
-                                        getNodeState(nodeState, sender, receiver).messages
-                                    )
+                                    getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)
                                 )
                                 leadsTo not(
                                     id.in(
-                                        getSetMessageIds(
-                                            getNodeState(nodeState, sender, receiver).messages
-                                        )
+                                        getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)
                                     )
                                 )
                         )
@@ -1378,9 +1415,9 @@ module interactive {
     //                     isPeerPair(sender, receiver) implies (
     //                         (
     //                             next(
-    //                                 getPayloadExchangeState(payloadExchangeState, sender, receiver)
+    //                                 getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
     //                             )
-    //                             != getPayloadExchangeState(payloadExchangeState, sender, receiver)
+    //                             != getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
     //                             or
     //                             next(
     //                                 getPayload(payloadState, sender, receiver)
@@ -1411,7 +1448,7 @@ module interactive {
                 receiver => 
                     and {
                         isPeerPair(sender, receiver),
-                        getNodeState(nodeState, sender,receiver).messages.size() > 0,
+                        getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender).size() > 0,
                     }
             )
         )
@@ -1439,7 +1476,7 @@ module interactive {
                 receiver => 
                     and {
                         isPeerPair(sender, receiver),
-                        hasInFlightPayload(getPayloadExchangeState(payloadExchangeState, sender, receiver)),
+                        hasInFlightPayload(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)),
                     }
             )
         )
@@ -1467,7 +1504,7 @@ module interactive {
                 receiver => 
                     and {
                         isPeerPair(sender, receiver),
-                        getPayloadExchangeState(payloadExchangeState, sender, receiver).phase == MessagesReceived,
+                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesReceived,
                     }
             )
         )

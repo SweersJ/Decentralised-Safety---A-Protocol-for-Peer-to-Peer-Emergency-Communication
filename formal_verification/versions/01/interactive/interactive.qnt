@@ -128,7 +128,7 @@ module interactive {
     def canSendRequestsPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadRequests(payloadState, receiver, sender).size() > 0,
+            // getPayloadRequests(payloadState, receiver, sender).size() > 0, //FIXME: when the payload doesn't have any requests it can't proceed with the session. This happens when all offers are already known by the receiving node with CDSP acks need to be send in case of these things
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == RequestAdded
         }
     }
@@ -141,7 +141,7 @@ module interactive {
     def canReceiveRequestsPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadRequests(payloadState, receiver, sender).size() > 0,
+            // getPayloadRequests(payloadState, receiver, sender).size() > 0, //FIXME: when the payload doesn't have any requests it can't proceed with the session. This happens when all offers are already known by the receiving node with CDSP acks need to be send in case of these things
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == RequestSent
         }
     }
@@ -166,7 +166,7 @@ module interactive {
     def canAddMessages(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadRequests(payloadState, sender, receiver).size() > 0,
+            getPayloadRequests(payloadState, receiver, sender).size() > 0,
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == RequestReceived,
         }
     }
@@ -254,7 +254,7 @@ module interactive {
     def canReceiveAckPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadAcks(payloadState, sender, receiver).size() != 0,
+            getPayloadAcks(payloadState, receiver, sender).size() != 0,
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == AckSent,
         }
     }
@@ -486,11 +486,11 @@ module interactive {
             val requestIds = getPayloadOffers(payloadState, sender, receiver)
                 .exclude(getSetMessageIds(getMessagesMessageStore(messageStore, receiver)))
             payloadState.setBy(
-                sender,
-                senderPayloads => senderPayloads.setBy(
-                    receiver,
-                    receiverPayload =>
-                        match receiverPayload {
+                receiver,
+                receiverPayloads => receiverPayloads.setBy(
+                    sender,
+                    senderPayload =>
+                        match senderPayload {
                             | Some(payload) => Some(
                                 { 
                                     ...payload,  //TODO: retransmission: add all records that are still in the nodestate to this receiving node
@@ -542,7 +542,7 @@ module interactive {
                         )
                 )
             ),
-        payloadState' = payloadState,
+        payloadState' = setPayloadToNone(payloadState, sender, receiver),
         payloadExchangeState' =  
             setPayloadExchangeStatePhase(
                 payloadExchangeState, 
@@ -656,7 +656,7 @@ module interactive {
                 )
             )
         ),
-        payloadState' = payloadState,
+        payloadState' = setPayloadToNone(payloadState, receiver, sender),
         payloadExchangeState' =  
             setPayloadExchangeStatePhase(
                 payloadExchangeState, 

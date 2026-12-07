@@ -26,7 +26,8 @@ module batch {
     import setter_helpers.* from "./../#global/helper-functions/setters"
     import state_query_helpers.* from "./../#global/helper-functions/state_queries"
     // > Safety propositions
-    import each_node_has_at_most_one_message_store_safety.* from "./../#global/safety/each_node_has_at_most_one_message_store"
+    import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
+    import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
     import self_nodeState_is_always_empty_safety.* from "./../#global/safety/self_nodeState_is_always_empty"
     import self_payloadState_is_always_empty_safety.* from "./../#global/safety/self_payloadState_is_always_empty"
     import reverse_payloadState_is_not_always_empty_safety.* from "./../#global/safety/reverse_payloadState_is_not_always_empty"
@@ -528,9 +529,21 @@ module batch {
     // SAFETY PROPOSITIONS
     // -------------------------------------------------------------------------------------
 
-    /// Assert that each configured node has at most one message store.
-    val each_node_has_at_most_one_message_store =
-        each_node_has_at_most_one_message_store_predicate(NODES, messageStore)
+    /// Assert that each configured node has exactly one message store.
+    val each_node_has_exactly_one_message_store =
+        each_node_has_exactly_one_message_store_predicate(NODES, messageStore)
+
+    /// Assert that each ordered node pair has exactly one nodeState entry.
+    val nodeState_has_exactly_one_entry_per_node_pair =
+        exactly_one_state_entry_per_node_pair(NODES, nodeState)
+
+    /// Assert that each ordered node pair has exactly one payloadState entry.
+    val payloadState_has_exactly_one_entry_per_node_pair =
+        exactly_one_state_entry_per_node_pair(NODES, payloadState)
+
+    /// Assert that each ordered node pair has exactly one payloadExchangeState entry.
+    val payloadExchangeState_has_exactly_one_entry_per_node_pair =
+        exactly_one_state_entry_per_node_pair(NODES, payloadExchangeState)
 
     /// Assert that every node's synchronisation state for itself remains empty.
     ///

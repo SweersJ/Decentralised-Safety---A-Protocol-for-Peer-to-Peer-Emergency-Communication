@@ -15,7 +15,7 @@ module batch_two_nodes {
     import payload_exchange_state.* from "./../#global/types/payload_exchange_state"
     import record_state.* from "./../#global/types/record_state"
     // > Messages
-    import messages.* from "./../#global/messages/messages"
+    import messages as fixtureMessages from "./../#global/messages/messages"
     // > Helper functions
     import getter_helpers.* from "./../#global/helper-functions/getters"
     // > Constant values
@@ -31,15 +31,15 @@ module batch_two_nodes {
     ///
     /// - @returns Set[MessageId] Alice's deterministic initial message identifiers
     pure val ALICE_MESSAGE_IDS: Set[MessageId] = Set(
-        message1.messageId,
-        message2.messageId
+        fixtureMessages::message1.messageId,
+        fixtureMessages::message2.messageId
     )
 
     /// Select the messages initially stored by Bob.
     ///
     /// - @returns Set[MessageId] Bob's deterministic initial message identifiers
     pure val BOB_MESSAGE_IDS: Set[MessageId] = Set(
-        message3.messageId
+        fixtureMessages::message3.messageId
     )
 
     /// Assign the configured initial messages to both protocol nodes.
@@ -53,16 +53,16 @@ module batch_two_nodes {
     ///
     /// - @returns Node -> Set[MessageId] the fixed message identifiers for the synchronisation scenario
     pure val MESSAGES_TO_SYNC_IDS: Node -> Set[MessageId] = Map(
-        ALICE -> Set(message1.messageId),
-        BOB -> Set(message2.messageId)
+        ALICE -> Set(fixtureMessages::message1.messageId),
+        BOB -> Set(fixtureMessages::message2.messageId)
     )
 
     /// Assign Alice's messages as a subset of Bob's so no synchronisation delta exists.
     ///
     /// - @returns Node -> Set[MessageId] the fixed message identifiers for the already-synchronised scenario
     pure val MESSAGES_ALREADY_SYNCED_IDS: Node -> Set[MessageId] = Map(
-        ALICE -> Set(message1.messageId),
-        BOB -> Set(message1.messageId, message2.messageId)
+        ALICE -> Set(fixtureMessages::message1.messageId),
+        BOB -> Set(fixtureMessages::message1.messageId, fixtureMessages::message2.messageId)
     )
 
     // ------------------------------------------------------------------------------------

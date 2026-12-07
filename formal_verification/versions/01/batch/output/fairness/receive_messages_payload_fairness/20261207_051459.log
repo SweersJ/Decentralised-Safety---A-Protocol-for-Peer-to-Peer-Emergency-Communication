@@ -1,0 +1,21 @@
+Starting Apalache server on port 8822...
+# Usage statistics is OFF. We care about your privacy.
+# If you want to help our project, consider enabling statistics with config --enable-stats=true.
+
+Output directory: ...\DecSaf\formal_verification\versions\01\batch\_apalache-out\server\2026-12-07T05-15-02_6682215230144532008
+# APALACHE version: v0.59.0-2-gfe7c1642a | build: v0.59.0-2-gfe7c1642a I@05:15:02.812
+Starting checker server on port 8822...                           I@05:15:02.819
+The Apalache server is running on port 8822. Press Ctrl-C to stop.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Running verification for "batch_two_nodes.qnt" with arguments " --temporal receive_messages_payload_fairness --out-itf output\fairness\receive_messages_payload_fairness\20261207_051459.itf.json"...
+
+ Error [QNT404]: Type alias 'PayloadExchangePhase' not found
+
+  at .../OneDrive - Info Support B.V/Documents/Master Thesis (obsidian)/thesis_repo/DecSaf/formal_verification/versions/01/#global/types/payload_exchange_state.qnt:11:16
+
+error: name resolution failed
+Auto-closing Apalache server on port 8822...
+[FAIL]  exit 1

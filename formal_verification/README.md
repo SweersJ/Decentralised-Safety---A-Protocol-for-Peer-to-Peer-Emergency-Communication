@@ -36,7 +36,7 @@ In this project their has been chosen for quint as formal verification tool as i
 3. node
     > For installing quint npm package.
 4. Java JDK >=17
-    > For installing quint npm package.
+    > For installing quint npm package and running quint tooling.
 5. [quint (npm package)](https://www.npmjs.com/package/@informalsystems/quint)
     > This provides the quint language to run quint files with the '.qnt' extension. Miminal version 6.0.0-dev with chooseSome implementation. TODO: check if the version is merged in the actual code.
 
@@ -63,7 +63,7 @@ In this project their has been chosen for quint as formal verification tool as i
 	sudo apt install npm
 	```
 4. Java
-    > For installing quint npm package.
+    > For installing quint npm package and running quint tooling.
 	```bash
 	sudo apt install openjdk
 	# If it response with an installation error try then

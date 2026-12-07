@@ -144,6 +144,7 @@ module batch_two_nodes {
     run payloadMessagesWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
+            .then(sendMessagesPayload(ALICE, BOB))
             .expect(
                 and {
                     can_have_pending_messages,

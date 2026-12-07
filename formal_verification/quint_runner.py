@@ -512,6 +512,7 @@ class QuintRunner(tk.Tk):
         ttk.Button(btn_row, text="View file", command=self._open_file_viewer).pack(side="left", padx=2)
         ttk.Button(btn_row, text="View compiled file", command=self._open_compiled_file_viewer).pack(side="left", padx=2)
         ttk.Button(btn_row, text="Clear", command=self._log_clear).pack(side="right", padx=2)
+        ttk.Button(btn_row, text="Save output", command=self._save_output).pack(side="right", padx=2)
 
         out_inner = ttk.Frame(out_frame)
         out_inner.pack(fill="both", expand=True)
@@ -1078,6 +1079,25 @@ class QuintRunner(tk.Tk):
             self.output_text.insert("end", text)
         self.output_text.see("end")
         self.output_text.configure(state="disabled")
+
+    def _save_output(self) -> None:
+        if self._qnt_path is None:
+            messagebox.showinfo("Save output", "Scan a Quint file first.", parent=self)
+            return
+
+        output = self.output_text.get("1.0", "end-1c")
+        out_dir = self._qnt_path.parent / "output" / "terminal"
+        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        path = out_dir / f"terminal-{timestamp}.txt"
+        try:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            with path.open("x", encoding="utf-8", newline="") as log_file:
+                log_file.write(output)
+        except OSError as exc:
+            messagebox.showerror("Could not save output", str(exc), parent=self)
+            return
+
+        messagebox.showinfo("Output saved", str(path), parent=self)
 
     def _log_clear(self) -> None:
         self.output_text.configure(state="normal")

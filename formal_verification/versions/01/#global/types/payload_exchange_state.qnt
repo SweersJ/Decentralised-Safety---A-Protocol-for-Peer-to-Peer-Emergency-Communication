@@ -3,6 +3,7 @@
 /// - @returns payload_exchange_state the payload exchange state type module
 module payload_exchange_state {
     import payload_exchange_phase.* from "./payload_exchange_phase"
+    export payload_exchange_phase.*
 
     /// Track the lifecycle phase and processing flags of a payload exchange.
     ///

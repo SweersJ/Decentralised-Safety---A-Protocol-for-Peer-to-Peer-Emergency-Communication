@@ -1,7 +1,7 @@
 /// Define the safety predicate for reverse-direction payload state.
 ///
-/// - @returns reverse_payloadState_is_always_empty_safety the shared safety-predicate module
-module reverse_payloadState_is_always_empty_safety {
+/// - @returns reverse_payloadState_is_not_always_empty_safety the shared safety-predicate module
+module reverse_payloadState_is_not_always_empty_safety {
     import basicSpells.* from "./../../../../spells/basicSpells"
     import getter_helpers.* from "./../helper-functions/getters"
     import node.* from "./../types/node"
@@ -15,7 +15,7 @@ module reverse_payloadState_is_always_empty_safety {
     /// - @param Node -> (Node -> Option[Payload]) currentPayloadState the current per-peer payload state
     /// - @param Node -> (Node -> Option[PayloadExchangeState]) currentPayloadExchangeState the current per-peer exchange state
     /// - @returns bool whether the proposition holds
-    pure def reverse_payloadState_is_always_empty_predicate(
+    pure def reverse_payloadState_is_not_always_empty_predicate(
         nodes: Set[Node],
         currentPayloadState: Node -> (Node -> Option[Payload]),
         currentPayloadExchangeState: Node -> (Node -> Option[PayloadExchangeState])

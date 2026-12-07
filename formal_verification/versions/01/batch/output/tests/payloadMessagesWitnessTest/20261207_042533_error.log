@@ -1,0 +1,32 @@
+
+  batch_two_nodes
+    1) payloadMessagesWitnessTest failed after 1 test(s)
+
+  1 failed
+
+  1) payloadMessagesWitnessTest:
+       Error [QNT508]: Expect condition does not hold true
+        at ...\DecSaf\formal_verification\versions\01\batch\batch_two_nodes.qnt:145:9
+        145:         initWithMessagesToSyncTwoNodes
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        146:             .then(addMessages(ALICE, BOB))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        147:             .expect(
+             ^^^^^^^^^^^^^^^^^^^^^
+        148:                 and {
+             ^^^^^^^^^^^^^^^^^^^^^^
+        149:                     can_have_pending_messages,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        150:                     can_have_payload_messages,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        151:                 }
+             ^^^^^^^^^^^^^^^^^^
+        152:             )
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Use --seed=0x2ca475bc1f6307c3 --match=payloadMessagesWitnessTest to repeat.
+
+
+  Use --verbosity=3 to show executions.
+  Further debug with: quint test --verbosity=3 batch_two_nodes.qnt
+error: Tests failed
+[FAIL]  exit 1

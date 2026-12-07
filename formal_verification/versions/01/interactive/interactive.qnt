@@ -179,7 +179,7 @@ module interactive {
     def canReceiveMessagesPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord).size() > 0,
+            hasMessageRecords(nodeState, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
         }
     }

@@ -29,6 +29,15 @@ module guard_helpers {
         getPayloadMessages(currentPayloadState, sender, receiver).size() > 0
     }
 
+    /// Check whether the sender has recorded any messages for the receiver.
+    pure def hasMessageRecords(
+        currentNodeState: Node -> (Node -> NodeState),
+        sender: Node,
+        receiver: Node
+    ): bool = {
+        getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), MessageRecord).size() > 0
+    }
+
     /// Check whether the sender has recorded any offers for the receiver.
     pure def hasOfferRecords(
         currentNodeState: Node -> (Node -> NodeState),

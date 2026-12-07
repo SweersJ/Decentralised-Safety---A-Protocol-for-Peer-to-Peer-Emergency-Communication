@@ -6,6 +6,7 @@ module guard_helpers {
     import node.* from "./../types/node"
     import message.* from "./../types/message"
     import payload.* from "./../types/payload"
+    import messages.* from "./../messages/messages"
     import getter_helpers.* from "./getters"
 
     /// Check whether a sender and receiver are distinct peers.
@@ -38,6 +39,18 @@ module guard_helpers {
     /// Check whether the node's message store contains at least one message.
     pure def hasMessagesInMessageStore(currentMessageStore: Node -> Set[Message], node: Node): bool = {
         getMessagesMessageStore(currentMessageStore, node).size() > 0
+    }
+
+    /// Check whether all outgoing offers refer to messages in the sender's store.
+    pure def hasPayloadOffersInMessageStore(
+        currentPayloadState: Node -> (Node -> Option[Payload]),
+        currentMessageStore: Node -> Set[Message],
+        sender: Node,
+        receiver: Node
+    ): bool = {
+        getPayloadOffers(currentPayloadState, sender, receiver).subseteq(
+            getSetMessageIds(getMessagesMessageStore(currentMessageStore, sender))
+        )
     }
 
     /// Check whether all messages in the outgoing payload are in the sender's store.

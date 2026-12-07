@@ -84,11 +84,7 @@ module interactive {
         and {
             isPeerPair(sender, receiver),
             hasMessagesInMessageStore(messageStore, sender),
-            getPayloadOffers(payloadState, sender, receiver).subseteq(
-                getSetMessageIds(
-                    getMessagesMessageStore(messageStore, sender)
-                )
-            ),
+            hasPayloadOffersInMessageStore(payloadState, messageStore, sender, receiver),
             hasPayloadOffers(payloadState, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == OffersAdded,
         }

@@ -1,0 +1,1759 @@
+Starting Apalache server on port 8822...
+# Usage statistics is OFF. We care about your privacy.
+# If you want to help our project, consider enabling statistics with config --enable-stats=true.
+
+Output directory: ...\DecSaf\formal_verification\versions\01\batch\_apalache-out\server\2026-12-07T05-51-22_9445066911984340046
+# APALACHE version: v0.59.0-2-gfe7c1642a | build: v0.59.0-2-gfe7c1642a I@05:51:22.313
+Starting checker server on port 8822...                           I@05:51:22.323
+The Apalache server is running on port 8822. Press Ctrl-C to stop.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Running verification for "batch_two_nodes.qnt" with arguments " --temporal acknowledged_messages_are_eventually_removed --out-itf output\liveness\acknowledged_messages_are_eventually_removed\20261207_055118.itf.json --backend tlc"...
+[TLC] Compiling to TLA+ (via Apalache)...
+dec 07, 2026 5:51:29 A.M. com.google.protobuf.GeneratedMessage warnPre22Gencode
+WARNING: Vulnerable protobuf generated type in use: io.grpc.reflection.v1alpha.ServerReflectionRequest
+As of 2022/09/29 (release 21.7) makeExtensionsImmutable should not be called from protobuf gencode. If you are seeing this message, your gencode is vulnerable to a denial of service attack. You should regenerate your code using protobuf 25.6 or later. Use the latest version that meets your needs. However, if you understand the risks and wish to continue with vulnerable gencode, you can set the system property `-Dcom.google.protobuf.use_unsafe_pre22_gencode` on the command line to silence this warning. You also can set `-Dcom.google.protobuf.error_on_unsafe_pre22_gencode` to throw an error instead. See security vulnerability: https://github.com/protocolbuffers/protobuf/security/advisories/GHSA-h4h5-3hr4-j3g2
+PASS #0: SanyParser                                               I@05:51:30.417
+[TLC] Running TLC model checker...
+
+TLC2 Version 2026.12.07.045132
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 26 and seed -747258523520293000 with 20 workers on 20 cores with 8192MB heap and 64MB offheap memory [pid: 22648] (Windows 11 10.0 amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <tmp>\quint-tlc-rVRosQ\batch_two_nodes.tla
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\Integers.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\Sequences.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\FiniteSets.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\TLC.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\Apalache.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\Variants.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\_TLCTrace.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\Naturals.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>\quint-tlc-rVRosQ\tlc-1201700373707654318\TLCExt.tla (jar:file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module batch_two_nodes
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module batch_two_nodes
+Starting... (2026-12-07 05:51:32)
+Implied-temporal checking--satisfiability problem has 10 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-07 05:51:33.
+Progress(28) at 2026-12-07 05:51:35: 3.139 states generated, 1.516 distinct states found, 0 states left on queue.
+Checking 10 branches of temporal properties for the complete state space with 15160 total distinct states at (2026-12-07 05:51:35)
+Error: Temporal property q_temporalProps was violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ batch_two_nodes_batch_nodeState = [ Alice |-> [Alice |-> <<>>, Bob |-> <<>>],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 2: <batch_two_nodes_batch_addMessages("Alice","Bob") line 1469, col 3 to line 1534, col 117 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |-> [Alice |-> <<>>, Bob |-> <<>>],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ] } ] ] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [MessagesAdded |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 3: <batch_two_nodes_batch_sendMessagesPayload("Alice","Bob") line 1166, col 3 to line 1234, col 116 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ] } ] ] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [MessagesSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 4: <batch_two_nodes_batch_receiveMessagesPayload("Alice","Bob") line 1240, col 3 to line 1247, col 120 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ] } ] ] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 5: <batch_two_nodes_batch_storeReceivedMessages("Alice","Bob") line 1253, col 3 to line 1280, col 84 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ] } ] ] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> FALSE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 6: <batch_two_nodes_batch_determineAck("Alice","Bob") line 1286, col 3 to line 1358, col 84 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ] } ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c" },
+                    messages |-> {} ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 7: <batch_two_nodes_batch_sendAckPayload("Alice","Bob") line 1364, col 3 to line 1372, col 111 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c" },
+                    messages |-> {} ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 8: <batch_two_nodes_batch_addMessages("Bob","Alice") line 1469, col 3 to line 1534, col 117 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c" },
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesAdded |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 9: <batch_two_nodes_batch_sendMessagesPayload("Bob","Alice") line 1166, col 3 to line 1234, col 116 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c" },
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 10: <batch_two_nodes_batch_receiveMessagesPayload("Bob","Alice") line 1240, col 3 to line 1247, col 120 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c" },
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 11: <batch_two_nodes_batch_storeReceivedMessages("Bob","Alice") line 1253, col 3 to line 1280, col 84 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c" },
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 12: <batch_two_nodes_batch_determineAck("Bob","Alice") line 1286, col 3 to line 1358, col 84 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" },
+                    messages |-> {} ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c" },
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 13: <batch_two_nodes_batch_sendAckPayload("Bob","Alice") line 1364, col 3 to line 1372, col 111 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" },
+                    messages |-> {} ] ] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 14: <batch_two_nodes_batch_receiveAckPayload("Bob","Alice") line 1378, col 3 to line 1429, col 115 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [AckReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 15: <batch_two_nodes_batch_idle("Bob","Alice") line 1435, col 3 to line 1442, col 20 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [Idle |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 16: <batch_two_nodes_batch_addMessages("Bob","Alice") line 1469, col 3 to line 1534, col 117 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |-> [Alice |-> <<>>, Bob |-> <<>>] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesAdded |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 17: <batch_two_nodes_batch_sendMessagesPayload("Bob","Alice") line 1166, col 3 to line 1234, col 116 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 18: <batch_two_nodes_batch_receiveMessagesPayload("Bob","Alice") line 1240, col 3 to line 1247, col 120 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> FALSE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 19: <batch_two_nodes_batch_determineAck("Bob","Alice") line 1286, col 3 to line 1358, col 84 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" },
+                    messages |-> {} ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> FALSE,
+                    ackDetermined |-> TRUE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+State 20: <batch_two_nodes_batch_storeReceivedMessages("Bob","Alice") line 1253, col 3 to line 1280, col 84 of module batch_two_nodes>
+/\ batch_two_nodes_batch_nodeState = [ Alice |->
+      [ Alice |-> <<>>,
+        Bob |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ] ],
+  Bob |->
+      [ Alice |->
+            [ 741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75 |->
+                  [ messageId |->
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c |->
+                  [ messageId |->
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ],
+              4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1 |->
+                  [ messageId |->
+                        "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    recordType |-> [MessageRecord |-> [tag |-> "UNIT"]] ] ],
+        Bob |-> <<>> ] ]
+/\ batch_two_nodes_batch_payloadState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |->
+                        { "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" },
+                    messages |-> {} ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ payloadId |-> 0,
+                    offers |-> {},
+                    requests |-> {},
+                    acks |-> {},
+                    messages |->
+                        { [ messageId |->
+                                "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Need insulin at shelter A" ],
+                          [ messageId |->
+                                "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                            groupId |-> "group-alpha",
+                            timestamp |-> 1751966400,
+                            body |-> "Offer: 2L water near station" ],
+                          [ messageId |->
+                                "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                            groupId |-> "group-bravo",
+                            timestamp |-> 1751966400,
+                            body |-> "Request: flashlight batteries" ] } ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_payloadExchangeState = [ Alice |->
+      [ Alice |-> [None |-> [tag |-> "UNIT"]],
+        Bob |->
+            [ Some |->
+                  [ phase |-> [AckSent |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ] ],
+  Bob |->
+      [ Alice |->
+            [ Some |->
+                  [ phase |-> [MessagesReceived |-> [tag |-> "UNIT"]],
+                    messagesStored |-> TRUE,
+                    ackDetermined |-> TRUE ] ],
+        Bob |-> [None |-> [tag |-> "UNIT"]] ] ]
+/\ batch_two_nodes_batch_messageStore = [ Alice |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] },
+  Bob |->
+      { [ messageId |->
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Need insulin at shelter A" ],
+        [ messageId |->
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+          groupId |-> "group-alpha",
+          timestamp |-> 1751966400,
+          body |-> "Offer: 2L water near station" ],
+        [ messageId |->
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+          groupId |-> "group-bravo",
+          timestamp |-> 1751966400,
+          body |-> "Request: flashlight batteries" ] } ]
+
+Back to state 13: <batch_two_nodes_batch_sendAckPayload("Bob","Alice") line 1364, col 3 to line 1372, col 111 of module batch_two_nodes>
+
+Finished checking temporal properties in 00s at 2026-12-07 05:51:35
+3139 states generated, 1516 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 28.
+Finished in 03s at (2026-12-07 05:51:35)
+Trace exploration spec path: <tmp>\quint-tlc-rVRosQ\batch_two_nodes_TTrace_1796619092.tla
+
+[violation] Found an issue (3602ms).
+error: found a counterexample
+Auto-closing Apalache server on port 8822...
+[FAIL]  exit 1

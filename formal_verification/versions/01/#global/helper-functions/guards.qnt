@@ -35,7 +35,7 @@ module guard_helpers {
         sender: Node,
         receiver: Node
     ): bool = {
-        getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), MessageRecord).size() > 0
+        getMessageRecordIds(currentNodeState, sender, receiver).size() > 0
     }
 
     /// Check whether the sender has recorded any offers for the receiver.
@@ -44,7 +44,7 @@ module guard_helpers {
         sender: Node,
         receiver: Node
     ): bool = {
-        getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), OfferRecord).size() > 0
+        getOfferRecordIds(currentNodeState, sender, receiver).size() > 0
     }
 
     /// Check whether the outgoing payload contains at least one offer.

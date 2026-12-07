@@ -180,7 +180,7 @@ module interactive {
         and {
             isPeerPair(sender, receiver),
             hasSyncDelta(sender, receiver),
-            getPayloadMessages(payloadState, sender, receiver).size() > 0,
+            hasPayloadMessages(payloadState, sender, receiver),
             hasPayloadMessagesInMessageStore(payloadState, messageStore, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesAdded,
         }
@@ -1009,7 +1009,7 @@ module interactive {
         NODES.forall(
             sender => NODES.forall(
                 receiver => getPayloadAcks(payloadState, sender, receiver).size() > 0
-                    implies getPayloadMessages(payloadState, sender, receiver).size() > 0
+                    implies hasPayloadMessages(payloadState, sender, receiver)
             )
         )
     
@@ -1057,7 +1057,7 @@ module interactive {
                     isPeerPair(sender, receiver) implies (
                         getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesAdded
                         implies
-                        getPayloadMessages(payloadState, sender, receiver).size() > 0
+                        hasPayloadMessages(payloadState, sender, receiver)
                     )
             )
         )
@@ -1072,7 +1072,7 @@ module interactive {
                     isPeerPair(sender, receiver) implies (
                         getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesSent
                         implies
-                        getPayloadMessages(payloadState, sender, receiver).size() > 0
+                        hasPayloadMessages(payloadState, sender, receiver)
                     )
             )
         )
@@ -1256,7 +1256,7 @@ module interactive {
                 sender => NODES.forall(
                     receiver => isPeerPair(sender, receiver) implies
                         and {
-                            getPayloadMessages(payloadState, sender, receiver).size() > 0,
+                            hasPayloadMessages(payloadState, sender, receiver),
                             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
                         }
                         leadsTo getPayloadAcks(payloadState, sender, receiver).size() > 0
@@ -1462,7 +1462,7 @@ module interactive {
                 receiver => 
                     and {
                         isPeerPair(sender, receiver),
-                        getPayloadMessages(payloadState, sender, receiver).size() > 0,
+                        hasPayloadMessages(payloadState, sender, receiver),
                     }
             )
         )

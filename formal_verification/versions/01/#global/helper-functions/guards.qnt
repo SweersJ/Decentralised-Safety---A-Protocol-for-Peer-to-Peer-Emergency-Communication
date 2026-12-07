@@ -17,6 +17,15 @@ module guard_helpers {
         sender != receiver
     }
 
+    /// Check whether the outgoing payload contains at least one message.
+    pure def hasPayloadMessages(
+        currentPayloadState: Node -> (Node -> Option[Payload]),
+        sender: Node,
+        receiver: Node
+    ): bool = {
+        getPayloadMessages(currentPayloadState, sender, receiver).size() > 0
+    }
+
     /// Check whether all messages in the outgoing payload are in the sender's store.
     ///
     /// - @param Node -> (Node -> Option[Payload]) currentPayloadState the per-peer payload state to query

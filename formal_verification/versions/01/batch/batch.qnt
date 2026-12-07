@@ -96,7 +96,7 @@ module batch {
         and {
             isPeerPair(sender, receiver),
             hasSyncDelta(sender, receiver),
-            getPayloadMessages(payloadState, sender, receiver).size() > 0,
+            hasPayloadMessages(payloadState, sender, receiver),
             hasPayloadMessagesInMessageStore(payloadState, messageStore, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesAdded,
         }
@@ -676,7 +676,7 @@ module batch {
         NODES.forall(
             sender => NODES.forall(
                 receiver => getPayloadAcks(payloadState, sender, receiver).size() > 0
-                    implies getPayloadMessages(payloadState, sender, receiver).size() > 0
+                    implies hasPayloadMessages(payloadState, sender, receiver)
             )
         )
 
@@ -724,7 +724,7 @@ module batch {
                     isPeerPair(sender, receiver) implies (
                         getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesAdded
                         implies
-                        getPayloadMessages(payloadState, sender, receiver).size() > 0
+                        hasPayloadMessages(payloadState, sender, receiver)
                     )
             )
         )
@@ -739,7 +739,7 @@ module batch {
                     isPeerPair(sender, receiver) implies (
                         getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesSent
                         implies
-                        getPayloadMessages(payloadState, sender, receiver).size() > 0
+                        hasPayloadMessages(payloadState, sender, receiver)
                     )
             )
         )
@@ -924,7 +924,7 @@ module batch {
                 sender => NODES.forall(
                     receiver => isPeerPair(sender, receiver) implies
                         and {
-                            getPayloadMessages(payloadState, sender, receiver).size() > 0,
+                            hasPayloadMessages(payloadState, sender, receiver),
                             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
                         }
                         leadsTo getPayloadAcks(payloadState, sender, receiver).size() > 0
@@ -1130,7 +1130,7 @@ module batch {
                 receiver =>
                     and {
                         isPeerPair(sender, receiver),
-                        getPayloadMessages(payloadState, sender, receiver).size() > 0,
+                        hasPayloadMessages(payloadState, sender, receiver),
                     }
             )
         )

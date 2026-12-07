@@ -124,7 +124,7 @@ module interactive {
     def canSendRequestsPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            // getPayloadRequests(payloadState, receiver, sender).size() > 0, //FIXME: when the payload doesn't have any requests it can't proceed with the session. This happens when all offers are already known by the receiving node with CDSP acks need to be send in case of these things
+            // hasPayloadRequests(payloadState, receiver, sender), //FIXME: when the payload doesn't have any requests it can't proceed with the session. This happens when all offers are already known by the receiving node with CDSP acks need to be send in case of these things
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == RequestAdded
         }
     }
@@ -137,7 +137,7 @@ module interactive {
     def canReceiveRequestsPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            // getPayloadRequests(payloadState, receiver, sender).size() > 0, //FIXME: when the payload doesn't have any requests it can't proceed with the session. This happens when all offers are already known by the receiving node with CDSP acks need to be send in case of these things
+            // hasPayloadRequests(payloadState, receiver, sender), //FIXME: when the payload doesn't have any requests it can't proceed with the session. This happens when all offers are already known by the receiving node with CDSP acks need to be send in case of these things
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == RequestSent
         }
     }
@@ -150,7 +150,7 @@ module interactive {
     def canAddMessages(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadRequests(payloadState, receiver, sender).size() > 0,
+            hasPayloadRequests(payloadState, receiver, sender),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == RequestReceived,
         }
     }
@@ -257,7 +257,7 @@ module interactive {
                 phase == Idle,
                 phase == AckReceived,
                 phase == RequestReceived and
-                    getPayloadRequests(payloadState, receiver, sender).size() == 0,
+                    not(hasPayloadRequests(payloadState, receiver, sender)),
             },
         }
         

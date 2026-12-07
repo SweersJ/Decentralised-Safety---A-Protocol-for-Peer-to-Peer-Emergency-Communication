@@ -4,6 +4,8 @@
 module guard_helpers {
     import basicSpells.* from "./../../../../spells/basicSpells"
     import node.* from "./../types/node"
+    import node_state.* from "./../types/node_state"
+    import record_type.* from "./../types/record_type"
     import message.* from "./../types/message"
     import payload.* from "./../types/payload"
     import messages.* from "./../messages/messages"
@@ -25,6 +27,15 @@ module guard_helpers {
         receiver: Node
     ): bool = {
         getPayloadMessages(currentPayloadState, sender, receiver).size() > 0
+    }
+
+    /// Check whether the sender has recorded any offers for the receiver.
+    pure def hasOfferRecords(
+        currentNodeState: Node -> (Node -> NodeState),
+        sender: Node,
+        receiver: Node
+    ): bool = {
+        getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), OfferRecord).size() > 0
     }
 
     /// Check whether the outgoing payload contains at least one offer.

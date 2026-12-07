@@ -70,7 +70,7 @@ module interactive {
     def canAddOffers(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getMessagesMessageStore(messageStore, sender).size() > 0,
+            hasMessagesInMessageStore(messageStore, sender),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == Idle,
         }
     }
@@ -83,7 +83,7 @@ module interactive {
     def canSendOffersPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getMessagesMessageStore(messageStore, sender).size() > 0,
+            hasMessagesInMessageStore(messageStore, sender),
             getPayloadOffers(payloadState, sender, receiver).subseteq(
                 getSetMessageIds(
                     getMessagesMessageStore(messageStore, sender)
@@ -146,18 +146,6 @@ module interactive {
         }
     }
 
-    /// Check whether a sender-receiver pair has messages available for synchronisation.
-    ///
-    /// - @param Node sender the node whose messages are synchronized
-    /// - @param Node receiver the destination peer
-    /// - @returns bool the computed result
-    def hasSyncDelta(sender: Node, receiver: Node): bool = {
-        and {
-            getMessagesMessageStore(messageStore, sender).size() > 0,
-            // getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender).size() > 0, //FIXME: this method is not logical anymore maybe for interactive, it should ask if specific messages are available otherwise all
-        }
-    }
-
     /// Check whether pending messages may be added to the pair's payload.
     ///
     /// - @param Node sender the node adding messages
@@ -179,7 +167,7 @@ module interactive {
     def canSendMessagesPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            hasSyncDelta(sender, receiver),
+            hasMessagesInMessageStore(messageStore, sender),
             hasPayloadMessages(payloadState, sender, receiver),
             hasPayloadMessagesInMessageStore(payloadState, messageStore, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesAdded,

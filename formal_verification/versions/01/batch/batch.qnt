@@ -62,18 +62,6 @@ module batch {
 
     // > GUARD FUNCTIONS
 
-    /// Check whether a sender-receiver pair has messages available for synchronisation.
-    ///
-    /// - @param Node sender the node whose messages are synchronized
-    /// - @param Node receiver the destination peer
-    /// - @returns bool the computed result
-    def hasSyncDelta(sender: Node, receiver: Node): bool = {
-        and {
-            getMessagesMessageStore(messageStore, sender).size() > 0,
-            //getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord).size() > 0, //FIXME: this is actually not a valid check as there don't need to be any MessageRecords available as the messages should be added at the first place at init, this could mean that the messages are infinitely many times send if not checked
-        }
-    }
-
     /// Check whether pending messages may be added to the pair's payload.
     ///
     /// - @param Node sender the node adding messages
@@ -82,7 +70,7 @@ module batch {
     def canAddMessages(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            hasSyncDelta(sender, receiver),
+            hasMessagesInMessageStore(messageStore, sender),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == Idle,
         }
     }
@@ -95,7 +83,7 @@ module batch {
     def canSendMessagesPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            hasSyncDelta(sender, receiver),
+            hasMessagesInMessageStore(messageStore, sender),
             hasPayloadMessages(payloadState, sender, receiver),
             hasPayloadMessagesInMessageStore(payloadState, messageStore, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesAdded,

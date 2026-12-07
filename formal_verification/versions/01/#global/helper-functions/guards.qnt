@@ -47,6 +47,15 @@ module guard_helpers {
         getPayloadOffers(currentPayloadState, sender, receiver).size() > 0
     }
 
+    /// Check whether the outgoing payload contains at least one request.
+    pure def hasPayloadRequests(
+        currentPayloadState: Node -> (Node -> Option[Payload]),
+        fromNode: Node,
+        toNode: Node
+    ): bool = {
+        getPayloadRequests(currentPayloadState, fromNode, toNode).size() > 0
+    }
+
     /// Check whether the node's message store contains at least one message.
     pure def hasMessagesInMessageStore(currentMessageStore: Node -> Set[Message], node: Node): bool = {
         getMessagesMessageStore(currentMessageStore, node).size() > 0

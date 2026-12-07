@@ -626,7 +626,7 @@ module batch {
     val ack_ids_match_payload_messages =
         NODES.forall(
             sender => NODES.forall(
-                receiver => getPayloadAcks(payloadState, sender, receiver).forall(
+                receiver => getPayloadAcks(payloadState, receiver, sender).forall(
                     id => id.in(payloadMessageIds(getPayload(payloadState, sender, receiver)))
                 )
             )
@@ -642,7 +642,7 @@ module batch {
                     isPeerPair(sender, receiver) implies (
                         getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckSent
                         implies
-                        getPayloadAcks(payloadState, sender, receiver).forall(
+                        getPayloadAcks(payloadState, receiver, sender).forall(
                             id => id.in(
                                 getSetMessageIds(messageStore.get(receiver))
                             )
@@ -667,7 +667,7 @@ module batch {
     val pending_acks_imply_nonempty_payload =
         NODES.forall(
             sender => NODES.forall(
-                receiver => hasPayloadAcks(payloadState, sender, receiver)
+                receiver => hasPayloadAcks(payloadState, receiver, sender)
                     implies hasPayloadMessages(payloadState, sender, receiver)
             )
         )
@@ -682,7 +682,7 @@ module batch {
                     isPeerPair(sender, receiver) implies (
                         getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined
                         implies
-                        getPayloadAcks(payloadState, sender, receiver)
+                        getPayloadAcks(payloadState, receiver, sender)
                             == payloadMessageIds(getPayload(payloadState, sender, receiver))
                     )
             )
@@ -994,7 +994,7 @@ module batch {
                         isPeerPair(sender, receiver) implies
                         MESSAGES.keys().forall(
                             id =>
-                                id.in(getPayloadAcks(payloadState, sender, receiver))
+                                id.in(getPayloadAcks(payloadState, receiver, sender))
                                 leadsTo (
                                     not(
                                         id.in(

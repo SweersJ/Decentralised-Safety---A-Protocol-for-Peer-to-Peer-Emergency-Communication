@@ -569,7 +569,12 @@ module batch {
                     getPayloadMessages(payloadState, sender, receiver).forall(
                         m =>
                             // Still scheduled for this receiver
-                            m.in(getMessages(getMessageRecordIds(nodeState, sender, receiver)))
+                            (
+                                (
+                                    getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesAdded and m.in(getMessagesMessageStore(messageStore, sender))
+                                )
+                                or m.messageId.in(getMessageRecordIds(nodeState, sender, receiver))
+                            )
                             or
                             // No longer scheduled because the receiver already has it
                             m.in(getMessagesMessageStore(messageStore, receiver))

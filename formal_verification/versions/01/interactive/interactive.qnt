@@ -98,7 +98,7 @@ module interactive {
     def canReceiveOffersPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), OfferRecord).size() > 0,
+            hasOfferRecords(nodeState, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == OffersSent
         }
     }
@@ -111,7 +111,7 @@ module interactive {
     def canDetermineRequests(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), OfferRecord).size() > 0,
+            hasOfferRecords(nodeState, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == OffersReceived
         }
     }

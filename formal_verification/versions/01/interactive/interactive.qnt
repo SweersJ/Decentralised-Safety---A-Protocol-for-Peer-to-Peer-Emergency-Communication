@@ -797,14 +797,13 @@ module interactive {
         messageStore' = messageStore,
         nodeState' = 
             val ackIds = getPayloadAcks(payloadState, receiver, sender)
+            val acknowledgedMessageIds = getMessageRecordIds(nodeState, sender, receiver).intersect(ackIds)
 
             nodeState.setBy(
                 sender,
                 senderState => senderState.setBy(
                     receiver,
-                    receiverState => receiverState.mapRemoveAll(
-                        getRecordMessageIdsByType(receiverState, MessageRecord).intersect(ackIds)
-                    )
+                    receiverState => receiverState.mapRemoveAll(acknowledgedMessageIds)
                 )
             ),
         payloadState' = 

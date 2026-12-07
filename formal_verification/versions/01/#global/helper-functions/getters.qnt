@@ -67,6 +67,52 @@ module getter_helpers {
             .filter(id => currentNodeState.get(id).recordType == recordType)
     }
 
+    /// Return the message IDs of the given record type for a sender and receiver.
+    pure def getPeerRecordIdsByType(
+        currentNodeState: Node -> (Node -> NodeState),
+        sender: Node,
+        receiver: Node,
+        recordType: RecordType
+    ): Set[MessageId] = {
+        getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), recordType)
+    }
+
+    /// Return the message IDs tracked by message records for a sender and receiver.
+    pure def getMessageRecordIds(
+        currentNodeState: Node -> (Node -> NodeState),
+        sender: Node,
+        receiver: Node
+    ): Set[MessageId] = {
+        getPeerRecordIdsByType(currentNodeState, sender, receiver, MessageRecord)
+    }
+
+    /// Return the message IDs tracked by offer records for a sender and receiver.
+    pure def getOfferRecordIds(
+        currentNodeState: Node -> (Node -> NodeState),
+        sender: Node,
+        receiver: Node
+    ): Set[MessageId] = {
+        getPeerRecordIdsByType(currentNodeState, sender, receiver, OfferRecord)
+    }
+
+    /// Return the message IDs tracked by request records for a sender and receiver.
+    pure def getRequestRecordIds(
+        currentNodeState: Node -> (Node -> NodeState),
+        sender: Node,
+        receiver: Node
+    ): Set[MessageId] = {
+        getPeerRecordIdsByType(currentNodeState, sender, receiver, RequestRecord)
+    }
+
+    /// Return the message IDs tracked by acknowledgement records for a sender and receiver.
+    pure def getAckRecordIds(
+        currentNodeState: Node -> (Node -> NodeState),
+        sender: Node,
+        receiver: Node
+    ): Set[MessageId] = {
+        getPeerRecordIdsByType(currentNodeState, sender, receiver, AckRecord)
+    }
+
     /// Return outgoing IDs across the offer and message stages.
     ///
     /// -@param Nodestate currentNodeState the node state to extract the filter for pending messages
@@ -112,8 +158,8 @@ module getter_helpers {
         receiver: Node
     ): Set[MessageId] = {
         getSetMessageIds(getMessagesMessageStore(currentMessageStore, sender)).union(
-            getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), OfferRecord)
-        ).exclude(getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), MessageRecord))
+            getOfferRecordIds(currentNodeState, sender, receiver)
+        ).exclude(getMessageRecordIds(currentNodeState, sender, receiver))
     }
     
     /// Return outgoing IDs across the message stage.
@@ -129,7 +175,7 @@ module getter_helpers {
         sender: Node,
         receiver: Node
     ): Set[MessageId] = {
-        getRecordMessageIdsByType(getNodeState(currentNodeState, sender, receiver), MessageRecord)
+        getMessageRecordIds(currentNodeState, sender, receiver)
             .union(getPayloadRequests(currentPayloadState, receiver, sender))
     }
 
@@ -150,10 +196,7 @@ module getter_helpers {
     ): Set[Message] = {
         getMessagesMessageStore(currentMessageStore, sender).union(
             getMessages(
-                getRecordMessageIdsByType(
-                    getNodeState(currentNodeState, sender, receiver), 
-                    recordType
-                )
+                getPeerRecordIdsByType(currentNodeState, sender, receiver, recordType)
             )
         )
     }

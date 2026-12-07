@@ -467,14 +467,13 @@ module batch {
         messageStore' = messageStore,
         nodeState' =
             val ackIds = getPayloadAcks(payloadState, receiver, sender)
+            val acknowledgedMessageIds = getMessageRecordIds(nodeState, sender, receiver).intersect(ackIds)
 
             nodeState.setBy(
                 sender,
                 senderState => senderState.setBy(
                     receiver,
-                    receiverState => receiverState.mapRemoveAll(
-                        getRecordMessageIdsByType(receiverState, MessageRecord).intersect(ackIds)
-                    )
+                    receiverState => receiverState.mapRemoveAll(acknowledgedMessageIds)
                 )
             ),
         payloadState' = 
@@ -570,7 +569,7 @@ module batch {
                     getPayloadMessages(payloadState, sender, receiver).forall(
                         m =>
                             // Still scheduled for this receiver
-                            m.in(getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)))
+                            m.in(getMessages(getMessageRecordIds(nodeState, sender, receiver)))
                             or
                             // No longer scheduled because the receiver already has it
                             m.in(getMessagesMessageStore(messageStore, receiver))
@@ -610,7 +609,7 @@ module batch {
             sender => NODES.forall(
                 receiver =>
                     isPeerPair(sender, receiver) implies
-                    getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)).forall(
+                    getMessages(getMessageRecordIds(nodeState, sender, receiver)).forall(
                         m => m.in(getMessagesMessageStore(messageStore, sender))
                     )
             )
@@ -954,14 +953,14 @@ module batch {
     //                             (
     //                                 id.in(
     //                                     getSetMessageIds(
-    //                                         getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord))
+    //                                         getMessages(getMessageRecordIds(nodeState, sender, receiver))
     //                                     )
     //                                 )
     //                                 and next(
     //                                     not(
     //                                         id.in(
     //                                             getSetMessageIds(
-    //                                                 getMessages(getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord))
+    //                                                 getMessages(getMessageRecordIds(nodeState, sender, receiver))
     //                                             )
     //                                         )
     //                                     )
@@ -994,7 +993,7 @@ module batch {
                                 leadsTo (
                                     not(
                                         id.in(
-                                            getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
+                                            getMessageRecordIds(nodeState, sender, receiver)
                                         )
                                     )
                                     and not(
@@ -1020,7 +1019,7 @@ module batch {
                         MESSAGES.keys().forall(
                             id =>
                                 id.in(
-                                    getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
+                                    getMessageRecordIds(nodeState, sender, receiver)
                                 )
                                 leadsTo id.in(
                                     getSetMessageIds(
@@ -1044,11 +1043,11 @@ module batch {
                         MESSAGES.keys().forall(
                             id =>
                                 id.in(
-                                    getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
+                                    getMessageRecordIds(nodeState, sender, receiver)
                                 )
                                 leadsTo not(
                                     id.in(
-                                        getRecordMessageIdsByType(getNodeState(nodeState, sender, receiver), MessageRecord)
+                                        getMessageRecordIds(nodeState, sender, receiver)
                                     )
                                 )
                         )
@@ -1110,7 +1109,7 @@ module batch {
         )
 
     /// Witness that a reachable state may contain messages in a payload.
-    ///
+    /// 
     /// - @returns bool whether the proposition holds
     val can_have_payload_messages =
         NODES.exists(

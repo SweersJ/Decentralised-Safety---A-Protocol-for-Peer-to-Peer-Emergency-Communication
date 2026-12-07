@@ -89,7 +89,7 @@ module interactive {
                     getMessagesMessageStore(messageStore, sender)
                 )
             ),
-            getPayloadOffers(payloadState, sender, receiver).size() > 0,
+            hasPayloadOffers(payloadState, sender, receiver),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == OffersAdded,
         }
     }

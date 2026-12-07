@@ -65,6 +65,15 @@ module guard_helpers {
         getPayloadRequests(currentPayloadState, fromNode, toNode).size() > 0
     }
 
+    /// Check whether the outgoing payload contains at least one acknowledgement.
+    pure def hasPayloadAcks(
+        currentPayloadState: Node -> (Node -> Option[Payload]),
+        fromNode: Node,
+        toNode: Node
+    ): bool = {
+        getPayloadAcks(currentPayloadState, fromNode, toNode).size() > 0
+    }
+
     /// Check whether the node's message store contains at least one message.
     pure def hasMessagesInMessageStore(currentMessageStore: Node -> Set[Message], node: Node): bool = {
         getMessagesMessageStore(currentMessageStore, node).size() > 0

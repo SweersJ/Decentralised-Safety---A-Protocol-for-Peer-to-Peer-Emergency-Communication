@@ -238,7 +238,7 @@ module interactive {
     def canReceiveAckPayload(sender: Node, receiver: Node): bool = {
         and {
             isPeerPair(sender, receiver),
-            getPayloadAcks(payloadState, receiver, sender).size() != 0,
+            hasPayloadAcks(payloadState, receiver, sender),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == AckSent,
         }
     }
@@ -992,7 +992,7 @@ module interactive {
     val pending_acks_imply_nonempty_payload =
         NODES.forall(
             sender => NODES.forall(
-                receiver => getPayloadAcks(payloadState, sender, receiver).size() > 0
+                receiver => hasPayloadAcks(payloadState, sender, receiver)
                     implies hasPayloadMessages(payloadState, sender, receiver)
             )
         )
@@ -1074,7 +1074,7 @@ module interactive {
                         and {
                             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored,
                             getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined,
-                            getPayloadAcks(payloadState, sender, receiver).size() > 0
+                            hasPayloadAcks(payloadState, sender, receiver)
                         }
                     )
             )
@@ -1090,7 +1090,7 @@ module interactive {
                     isPeerPair(sender, receiver) implies (
                         getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckReceived
                         implies
-                        getPayloadAcks(payloadState, sender, receiver).size() == 0
+                        not(hasPayloadAcks(payloadState, sender, receiver))
                     )
             )
         )
@@ -1243,7 +1243,7 @@ module interactive {
                             hasPayloadMessages(payloadState, sender, receiver),
                             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
                         }
-                        leadsTo getPayloadAcks(payloadState, sender, receiver).size() > 0
+                        leadsTo hasPayloadAcks(payloadState, sender, receiver)
                 )
             )
         )
@@ -1256,8 +1256,8 @@ module interactive {
             NODES.forall(
                 sender => NODES.forall(
                     receiver => isPeerPair(sender, receiver) implies
-                        getPayloadAcks(payloadState, sender, receiver).size() > 0
-                        leadsTo getPayloadAcks(payloadState, sender, receiver).size() == 0
+                        hasPayloadAcks(payloadState, sender, receiver)
+                        leadsTo not(hasPayloadAcks(payloadState, sender, receiver))
                 )
             )
         )
@@ -1474,7 +1474,7 @@ module interactive {
                 receiver => 
                     and {
                         isPeerPair(sender, receiver),
-                        getPayloadAcks(payloadState, sender, receiver).size() > 0,
+                        hasPayloadAcks(payloadState, sender, receiver),
                     }
             )
         )

@@ -607,10 +607,10 @@ class QuintRunner(tk.Tk):
         ttk.Label(verify_tab, text="--backend").grid(
             row=0, column=0, sticky="w", pady=2)
         self.opt_backend = tk.StringVar(value="apalache")
-        ttk.Radiobutton(verify_tab, text="apalache  (default)",
+        ttk.Radiobutton(verify_tab, text="Apalache (default, bounded symbolic model checking)",
                         variable=self.opt_backend, value="apalache").grid(
             row=1, column=0, columnspan=2, sticky="w")
-        ttk.Radiobutton(verify_tab, text="tlc  (supports temporal properties)",
+        ttk.Radiobutton(verify_tab, text="TLC (exhaustive finite-state model checking, supports temporal properties)",
                         variable=self.opt_backend, value="tlc").grid(
             row=2, column=0, columnspan=2, sticky="w")
 

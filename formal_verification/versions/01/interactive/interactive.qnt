@@ -28,7 +28,7 @@ module interactive {
     // > Safety propositions
     import self_nodeState_is_always_empty_safety.* from "./../#global/safety/self_nodeState_is_always_empty"
     import self_payloadState_is_always_empty_safety.* from "./../#global/safety/self_payloadState_is_always_empty"
-    import reverse_payloadState_is_always_empty_safety.* from "./../#global/safety/reverse_payloadState_is_always_empty"
+    import reverse_payloadState_is_not_always_empty_safety.* from "./../#global/safety/reverse_payloadState_is_not_always_empty"
     import self_payloadExchangeState_is_always_empty_safety.* from "./../#global/safety/self_payloadExchangeState_is_always_empty"
     // > State variables
     import message_store.* from "./../#global/state-variables/message_store"
@@ -888,8 +888,8 @@ module interactive {
     /// Assert that the unused reverse-direction payload remains empty during an exchange.
     ///
     /// - @returns bool whether the proposition holds
-    val reverse_payloadState_is_always_empty =
-        reverse_payloadState_is_always_empty_predicate(
+    val reverse_payloadState_is_not_always_empty =
+        reverse_payloadState_is_not_always_empty_predicate(
             NODES,
             payloadState,
             payloadExchangeState

@@ -5,7 +5,7 @@ module safety_predicates_tests {
     import unit_fixture.* from "./../../../helper-functions/tests/unit/fixture"
     import record_state.* from "./../../../types/record_state"
     import record_type.* from "./../../../types/record_type"
-    import reverse_payloadState_is_always_empty_safety.* from "./../../reverse_payloadState_is_always_empty"
+    import reverse_payloadState_is_not_always_empty_safety.* from "./../../reverse_payloadState_is_not_always_empty"
     import self_nodeState_is_always_empty_safety.* from "./../../self_nodeState_is_always_empty"
     import self_payloadExchangeState_is_always_empty_safety.* from "./../../self_payloadExchangeState_is_always_empty"
     import self_payloadState_is_always_empty_safety.* from "./../../self_payloadState_is_always_empty"
@@ -125,11 +125,11 @@ module safety_predicates_tests {
         ))
 
         and {
-            reverse_payloadState_is_always_empty_predicate(TEST_NODES, emptyPayloads, idleExchangeStates),
-            not(reverse_payloadState_is_always_empty_predicate(TEST_NODES, emptyPayloads, activeExchangeStates)),
-            reverse_payloadState_is_always_empty_predicate(TEST_NODES, forwardPayloads, activeExchangeStates),
-            not(reverse_payloadState_is_always_empty_predicate(TEST_NODES, reversePayloads, activeExchangeStates)),
-            reverse_payloadState_is_always_empty_predicate(TEST_NODES, reversePayloads, reverseActiveExchangeStates),
-            reverse_payloadState_is_always_empty_predicate(TEST_NODES, concurrentPayloads, concurrentExchangeStates),
+            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, emptyPayloads, idleExchangeStates),
+            not(reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, emptyPayloads, activeExchangeStates)),
+            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, forwardPayloads, activeExchangeStates),
+            not(reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, reversePayloads, activeExchangeStates)),
+            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, reversePayloads, reverseActiveExchangeStates),
+            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, concurrentPayloads, concurrentExchangeStates),
         }
 }

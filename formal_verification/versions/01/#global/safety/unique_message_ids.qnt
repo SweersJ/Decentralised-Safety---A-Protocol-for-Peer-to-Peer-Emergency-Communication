@@ -4,10 +4,10 @@ module unique_message_ids_safety {
     import message.* from "./../types/message"
     import node.* from "./../types/node"
     import payload.* from "./../types/payload"
-    import messages as message_helpers from "./../messages/messages"
+    import messages.* from "./../messages/messages"
 
     pure def has_unique_message_ids(entries: Set[Message]): bool =
-        message_helpers::getSetMessageIds(entries).size() == entries.size()
+        getSetMessageIds(entries).size() == entries.size()
 
     pure def message_stores_have_unique_message_ids_predicate(
         currentMessageStore: Node -> Set[Message]

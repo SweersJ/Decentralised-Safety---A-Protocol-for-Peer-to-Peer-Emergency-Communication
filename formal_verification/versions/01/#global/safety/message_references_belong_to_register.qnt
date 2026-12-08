@@ -4,17 +4,17 @@ module message_references_belong_to_register_safety {
     import node.* from "./../types/node"
     import node_state.* from "./../types/node_state"
     import payload.* from "./../types/payload"
-    import messages as register from "./../messages/messages"
+    import messages.* from "./../messages/messages"
 
     pure def message_references_belong_to_register_predicate(
         currentMessageStore: Node -> Set[Message],
         currentNodeState: Node -> (Node -> NodeState),
         currentPayloadState: Node -> (Node -> Option[Payload])
     ): bool = {
-        val knownIds = register::MESSAGES.keys()
+        val knownIds = MESSAGES.keys()
         and {
             currentMessageStore.keys().forall(node =>
-                register::getSetMessageIds(currentMessageStore.get(node)).subseteq(knownIds)
+                getSetMessageIds(currentMessageStore.get(node)).subseteq(knownIds)
             ),
             currentNodeState.keys().forall(sender => {
                 val stateByReceiver = currentNodeState.get(sender)
@@ -31,7 +31,7 @@ module message_references_belong_to_register_safety {
                     match payloadsByReceiver.get(receiver) {
                         | None => true
                         | Some(payload) => and {
-                            register::getSetMessageIds(payload.messages).subseteq(knownIds),
+                            getSetMessageIds(payload.messages).subseteq(knownIds),
                             payload.offers.subseteq(knownIds),
                             payload.requests.subseteq(knownIds),
                             payload.acks.subseteq(knownIds),

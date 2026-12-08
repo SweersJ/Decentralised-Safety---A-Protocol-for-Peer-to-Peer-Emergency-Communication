@@ -113,7 +113,7 @@ module interactive_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Interactive.
     run messageStoreSyncTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -158,7 +158,7 @@ module interactive_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Interactive.
     run addMessagesDoesNotFailWhenNoSyncDeltaTest =
         initWithoutMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -173,7 +173,7 @@ module interactive_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Interactive.
     run payloadMessagesWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -194,7 +194,7 @@ module interactive_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Interactive.
     run inFlightPayloadWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -211,7 +211,7 @@ module interactive_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Interactive.
     run pendingAckWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -235,7 +235,7 @@ module interactive_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Interactive.
     run storeReceivedMessagesPreservesExistingMessagesTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))

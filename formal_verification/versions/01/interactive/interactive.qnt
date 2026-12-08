@@ -972,7 +972,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val payload_messages_are_pending_or_known_by_receiver =
         NODES.forall(
             sender => NODES.forall(
@@ -993,7 +993,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val payload_messages_belong_to_sender =
         NODES.forall(
             sender => NODES.forall(
@@ -1009,7 +1009,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val payload_message_invariant = 
         and {
             payload_messages_are_pending_or_known_by_receiver,
@@ -1021,7 +1021,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val pending_messages_belong_to_sender =
         NODES.forall(
             sender => NODES.forall(
@@ -1046,7 +1046,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val sent_ack_ids_match_stored_messages  =
         NODES.forall(
             sender => NODES.forall(
@@ -1067,7 +1067,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val sent_acks_are_sound = 
         and {
             sent_ack_ids_match_stored_messages,
@@ -1079,7 +1079,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val pending_acks_imply_nonempty_payload =
         NODES.forall(
             sender => NODES.forall(
@@ -1122,7 +1122,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val when_AckSent_messagesStored_ackDetermined_acks_non_empty =
         NODES.forall(
             sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
@@ -1143,7 +1143,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val when_AckReceived_acks_empty = 
         NODES.forall(
             sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
@@ -1177,7 +1177,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
     temporal receive_messages_payload_fairness =
         someReceiveMessagesPayload.weakFair(Set(payloadExchangeState))
 
@@ -1185,7 +1185,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
     temporal determine_ack_fairness =
         someDetermineAck.weakFair(Set(payloadState))
 
@@ -1193,7 +1193,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
     temporal receive_ack_payload_fairness =
         someReceiveAckPayload.weakFair(Set(nodeState))
 
@@ -1201,7 +1201,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness.
     temporal protocol_fairness =
         delivery_fairness
         and acknowledgement_fairness
@@ -1218,7 +1218,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
     temporal delivery_fairness =
         NODES.forall(
             sender => NODES.forall(
@@ -1238,7 +1238,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
     temporal acknowledgement_fairness =
         NODES.forall(
             sender => NODES.forall(
@@ -1277,7 +1277,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
     temporal in_flight_payload_is_eventually_received =
         receive_messages_payload_fairness implies (
             NODES.forall(
@@ -1293,7 +1293,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
     temporal pending_payload_is_eventually_acknowledged =
         (receive_messages_payload_fairness and determine_ack_fairness) implies (
             NODES.forall(
@@ -1312,7 +1312,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
     temporal pending_ack_is_eventually_cleared =
         (delivery_fairness and acknowledgement_fairness) implies (
             NODES.forall(
@@ -1373,7 +1373,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
     temporal acknowledged_messages_are_eventually_removed =
         (delivery_fairness and acknowledgement_fairness) implies (
             NODES.forall(
@@ -1404,7 +1404,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
     temporal pending_messages_are_eventually_delivered =
         delivery_fairness implies (
             NODES.forall(
@@ -1430,7 +1430,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
     temporal pending_messages_are_eventually_cleared =
         protocol_fairness implies (
             NODES.forall(
@@ -1495,7 +1495,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Reachability Witnesses.
     val can_have_pending_messages =
         NODES.exists(
             sender => NODES.exists(
@@ -1511,7 +1511,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Reachability Witnesses.
     val can_have_payload_messages =
         NODES.exists(
             sender => NODES.exists(
@@ -1527,7 +1527,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Reachability Witnesses.
     val can_have_in_flight_payload =
         NODES.exists(
             sender => NODES.exists(
@@ -1543,7 +1543,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Reachability Witnesses.
     val can_have_pending_acks =
         NODES.exists(
             sender => NODES.exists(
@@ -1559,7 +1559,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Reachability Witnesses.
     val can_have_delivered_payload =
         NODES.exists(
             sender => NODES.exists(

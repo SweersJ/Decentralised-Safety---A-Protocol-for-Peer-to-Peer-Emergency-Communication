@@ -1,0 +1,89 @@
+sequenceDiagram
+    autonumber
+    participant MessageStore_Alice@{ "type" : "database" } as Message store (Alice)
+    participant NodeState_Alice@{ "type" : "database" } as Node state (Alice)
+    participant PayloadState_Alice@{ "type" : "database" } as Payload state (Alice)
+
+    participant Alice
+    participant Network
+    participant Bob
+    participant PayloadState_Bob@{ "type" : "database" } as Payload state (Bob)
+    participant NodeState_Bob@{ "type" : "database" } as Node state (Bob)
+    participant MessageStore_Bob@{ "type" : "database" } as Message store (Bob)
+
+    Note over Alice,Bob: Interactive exchange for (sender = Alice, receiver = Bob)
+    Note over Alice,Bob: Phase = Idle, messagesStored = false, ackDetermined = false
+
+    Alice->>Alice: addOffers(Alice, Bob)
+    Alice->>MessageStore_Alice: Read Alice's stored messages
+    MessageStore_Alice-->>Alice: Stored messages
+    Alice->>NodeState_Alice: Read OfferRecord and MessageRecord IDs for Bob
+    NodeState_Alice-->>Alice: OfferRecord and MessageRecord IDs
+    Alice->>PayloadState_Alice: Set offers to stored and offered IDs, excluding MessageRecord IDs
+    Note over Alice,Bob: Phase = OffersAdded
+
+    Alice->>NodeState_Alice: Put OfferRecords for the offered IDs, preserving existing MessageRecords
+    Alice->>Network: sendOffersPayload(Alice, Bob)
+    Note over Alice,Bob: Phase = OffersSent
+
+    Network->>Bob: receiveOffersPayload(Alice, Bob)
+    Note over Alice,Bob: Phase = OffersReceived
+
+    Bob->>Bob: determineRequests(Alice, Bob)
+    Bob->>PayloadState_Alice: Read offered IDs
+    PayloadState_Alice-->>Bob: Offered IDs
+    Bob->>PayloadState_Bob: Create or extend requests with the offered IDs
+    Note over Alice,Bob: Phase = RequestAdded
+
+    Bob->>NodeState_Bob: Put RequestRecords for the offered IDs
+    Bob->>Network: sendRequestsPayload(Alice, Bob)
+    Bob->>PayloadState_Alice: Clear Alice-to-Bob payload
+    Note over Alice,Bob: Phase = RequestSent
+
+    Network->>Alice: receiveRequestsPayload(Alice, Bob)
+    Note over Alice,Bob: Phase = RequestReceived
+
+    Alice->>Alice: addMessages(Alice, Bob)
+    Alice->>NodeState_Alice: Read MessageRecord IDs for Bob
+    NodeState_Alice-->>Alice: MessageRecord IDs for Bob
+    Alice->>PayloadState_Bob: Read requested IDs
+    PayloadState_Bob-->>Alice: Requested IDs
+    Alice->>PayloadState_Alice: Set messages resolved from both ID sets and remove those IDs from existing offers
+    Note over Alice,Bob: Phase = MessagesAdded
+
+    Alice->>NodeState_Alice: Record new sent IDs, convert matching OfferRecords, and remove matching RequestRecords
+    Alice->>Network: sendMessagesPayload(Alice, Bob)
+    Alice->>PayloadState_Bob: Clear Bob-to-Alice payload
+    Note over Alice,Bob: Phase = MessagesSent
+
+
+    Network->>Bob: receiveMessagesPayload(Alice, Bob)
+    Note over Alice,Bob: Phase = MessagesReceived
+
+    par storeReceivedMessages(Alice, Bob)
+        Bob->>PayloadState_Alice: Read Alice-to-Bob payload messages
+        PayloadState_Alice-->>Bob: Payload messages
+        Bob->>MessageStore_Bob: Union received messages into Bob's store
+        Bob->>NodeState_Bob: Remove RequestRecords for received message IDs
+        Note over Bob: messagesStored = true
+    and determineAck(Alice, Bob)
+        Bob->>PayloadState_Alice: Read Alice-to-Bob payload message IDs
+        PayloadState_Alice-->>Bob: Payload message IDs
+        Bob->>PayloadState_Bob: Set Bob-to-Alice ACKs to those IDs and empty its message set
+        Note over Bob: ackDetermined = true
+    end
+
+    Note over Alice,Bob: Both flags must be true before sending the ACK
+    Bob-->>Network: sendAckPayload(Alice, Bob)
+    Bob->>PayloadState_Alice: Clear Alice-to-Bob payload
+    Note over Alice,Bob: Phase = AckSent
+
+    Network-->>Alice: receiveAckPayload(Alice, Bob)
+    Alice->>PayloadState_Bob: Read Bob-to-Alice ACK IDs
+    PayloadState_Bob-->>Alice: ACK IDs
+    Alice->>NodeState_Alice: Remove MessageRecords for Bob whose IDs were acknowledged
+    Alice->>PayloadState_Bob: Clear Bob-to-Alice payload
+    Note over Alice,Bob: Phase = AckReceived
+
+    Alice->>Alice: idle(Alice, Bob)
+    Note over Alice,Bob: Phase = Idle, messagesStored = false, ackDetermined = false

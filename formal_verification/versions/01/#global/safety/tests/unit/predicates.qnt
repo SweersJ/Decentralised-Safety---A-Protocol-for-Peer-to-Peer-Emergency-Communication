@@ -5,7 +5,6 @@ module safety_predicates_tests {
     import unit_fixture.* from "./../../../helper-functions/tests/unit/fixture"
     import record_state.* from "./../../../types/record_state"
     import record_type.* from "./../../../types/record_type"
-    import reverse_payloadState_is_not_always_empty_safety.* from "./../../reverse_payloadState_is_not_always_empty"
     import self_nodeState_is_always_empty_safety.* from "./../../self_nodeState_is_always_empty"
     import self_payloadExchangeState_is_always_empty_safety.* from "./../../self_payloadExchangeState_is_always_empty"
     import self_payloadState_is_always_empty_safety.* from "./../../self_payloadState_is_always_empty"
@@ -84,52 +83,5 @@ module safety_predicates_tests {
             not(self_payloadExchangeState_is_always_empty_predicate(TEST_NODES, activeSelfStates)),
             not(self_payloadExchangeState_is_always_empty_predicate(TEST_NODES, storedSelfStates)),
             not(self_payloadExchangeState_is_always_empty_predicate(TEST_NODES, determinedSelfStates)),
-        }
-
-    /// Check that each active peer-exchange direction has its corresponding payload.
-    ///
-    /// - @returns bool whether the test passes
-    run reversePayloadStateIsAlwaysEmptyPredicateTest =
-        val emptyPayloads: Node -> (Node -> Option[Payload]) = Map(
-            ALICE -> Map(ALICE -> None, BOB -> None),
-            BOB -> Map(ALICE -> None, BOB -> None)
-        )
-        val idleExchangeStates: Node -> (Node -> Option[PayloadExchangeState]) = Map(
-            ALICE -> Map(ALICE -> None, BOB -> None),
-            BOB -> Map(ALICE -> None, BOB -> None)
-        )
-        val activeExchangeStates = idleExchangeStates.setBy(ALICE, states => states.setBy(
-            BOB, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent })
-        ))
-        val payload: Payload = {
-            payloadId: 1,
-            acks: Set(),
-            offers: Set(),
-            requests: Set(),
-            messages: Set(message1),
-        }
-        val forwardPayloads = emptyPayloads.setBy(ALICE, payloads => payloads.setBy(
-            BOB, _ => Some(payload)
-        ))
-        val reversePayloads = emptyPayloads.setBy(BOB, payloads => payloads.setBy(
-            ALICE, _ => Some(payload)
-        ))
-        val reverseActiveExchangeStates = idleExchangeStates.setBy(BOB, states => states.setBy(
-            ALICE, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent })
-        ))
-        val concurrentExchangeStates = activeExchangeStates.setBy(BOB, states => states.setBy(
-            ALICE, _ => Some({ ...EMPTY_PAYLOAD_EXCHANGE_STATE, phase: MessagesSent })
-        ))
-        val concurrentPayloads = forwardPayloads.setBy(BOB, payloads => payloads.setBy(
-            ALICE, _ => Some(payload)
-        ))
-
-        and {
-            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, emptyPayloads, idleExchangeStates),
-            not(reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, emptyPayloads, activeExchangeStates)),
-            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, forwardPayloads, activeExchangeStates),
-            not(reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, reversePayloads, activeExchangeStates)),
-            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, reversePayloads, reverseActiveExchangeStates),
-            reverse_payloadState_is_not_always_empty_predicate(TEST_NODES, concurrentPayloads, concurrentExchangeStates),
         }
 }

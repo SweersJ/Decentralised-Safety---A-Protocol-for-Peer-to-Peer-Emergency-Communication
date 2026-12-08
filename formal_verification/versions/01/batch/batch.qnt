@@ -749,17 +749,17 @@ module batch {
     /// - @returns bool whether the proposition holds
     val when_AckSent_messagesStored_ackDetermined_acks_non_empty =
         NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckSent
-                        implies
-                        and {
-                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored,
-                            getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined,
-                            hasPayloadAcks(payloadState, sender, receiver)
-                        }
-                    )
+            sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
+                receiver => {
+                    val exchange = getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
+                    exchange.phase == AckSent
+                    implies
+                    and {
+                        exchange.messagesStored,
+                        exchange.ackDetermined,
+                        hasPayloadAcks(payloadState, receiver, sender)
+                    }
+                }
             )
         )
 
@@ -768,13 +768,12 @@ module batch {
     /// - @returns bool whether the proposition holds
     val when_AckReceived_acks_empty =
         NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckReceived
-                        implies
-                        not(hasPayloadAcks(payloadState, sender, receiver))
-                    )
+            sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
+                receiver => (
+                    getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckReceived
+                    implies
+                    not(hasPayloadAcks(payloadState, receiver, sender))
+                )
             )
         )
 

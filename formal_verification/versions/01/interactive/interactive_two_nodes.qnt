@@ -99,6 +99,8 @@ module interactive_two_nodes {
     /// Assert that the model contains exactly Alice and Bob.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val two_nodes_only =
         NODES.size() == 2
 
@@ -110,6 +112,8 @@ module interactive_two_nodes {
     /// Test that a complete exchange synchronises Alice's messages to Bob.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run messageStoreSyncTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -153,6 +157,8 @@ module interactive_two_nodes {
     /// Test that an already-synchronised receiver requests no offered messages.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run addMessagesDoesNotFailWhenNoSyncDeltaTest =
         initWithoutMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -166,6 +172,8 @@ module interactive_two_nodes {
     /// Test that adding messages produces pending messages and a nonempty payload.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run payloadMessagesWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -185,6 +193,8 @@ module interactive_two_nodes {
     /// Test that sending a message payload produces an in-flight payload.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run inFlightPayloadWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -200,6 +210,8 @@ module interactive_two_nodes {
     /// Test that acknowledgement determination produces pending acknowledgements.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run pendingAckWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
@@ -222,6 +234,8 @@ module interactive_two_nodes {
     /// Test that storing received messages preserves every message already stored.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run storeReceivedMessagesPreservesExistingMessagesTest =
         initWithMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))

@@ -98,6 +98,8 @@ module batch_two_nodes {
     /// Assert that the model contains exactly Alice and Bob.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val two_nodes_only =
         NODES.size() == 2
 
@@ -109,6 +111,8 @@ module batch_two_nodes {
     /// Test that a complete exchange synchronises Alice's messages to Bob.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run messageStoreSyncTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -143,6 +147,8 @@ module batch_two_nodes {
     /// messages to Bob when Bob already has all of them.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run addMessagesDoesNotFailWhenNoSyncDeltaTest =
         initWithoutMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -150,6 +156,8 @@ module batch_two_nodes {
     /// Test that adding messages produces pending messages and a nonempty payload.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run payloadMessagesWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -164,6 +172,8 @@ module batch_two_nodes {
     /// Test that sending a message payload produces an in-flight payload.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run inFlightPayloadWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -173,6 +183,8 @@ module batch_two_nodes {
     /// Test that acknowledgement determination produces pending acknowledgements.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run pendingAckWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -189,6 +201,8 @@ module batch_two_nodes {
     /// Test that storing received messages preserves every message already stored.
     ///
     /// - @returns bool whether the test passes
+    ///
+    /// CHECK: SRQ3 explanation missing
     run storeReceivedMessagesPreservesExistingMessagesTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))

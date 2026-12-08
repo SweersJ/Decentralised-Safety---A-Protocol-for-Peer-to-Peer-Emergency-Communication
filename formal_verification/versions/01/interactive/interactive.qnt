@@ -27,8 +27,14 @@ module interactive {
     import state_query_helpers.* from "./../#global/helper-functions/state_queries"
     // > Safety propositions
     import when_idle_not_messageStored_and_not_ackDetermined_safety.* from "./../#global/safety/when_idle_not_messageStored_and_not_ackDetermined"
+    import when_AckReceived_acks_empty_safety.* from "./../#global/safety/when_AckReceived_acks_empty"
+    import when_AckSent_messagesStored_ackDetermined_acks_non_empty_safety.* from "./../#global/safety/when_AckSent_messagesStored_ackDetermined_acks_non_empty"
     import message_payload_phases_safety.* from "./../#global/safety/message_payload_phases"
     import exchange_flag_phases_safety.* from "./../#global/safety/exchange_flag_phases"
+    import pending_messages_belong_to_sender_safety.* from "./../#global/safety/pending_messages_belong_to_sender"
+    import payload_message_invariant_safety.* from "./../#global/safety/payload_message_invariant"
+    import payload_messages_are_pending_or_known_by_receiver_safety.* from "./../#global/safety/payload_messages_are_pending_or_known_by_receiver"
+    import payload_messages_belong_to_sender_safety.* from "./../#global/safety/payload_messages_belong_to_sender"
     import sent_acks_are_sound_safety.* from "./../#global/safety/sent_acks_are_sound"
     import sent_ack_ids_match_stored_messages_safety.* from "./../#global/safety/sent_ack_ids_match_stored_messages"
     import ack_ids_match_payload_messages_safety.* from "./../#global/safety/ack_ids_match_payload_messages"
@@ -975,21 +981,14 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification. (different)
     val payload_messages_are_pending_or_known_by_receiver =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies
-                    getPayloadMessages(payloadState, sender, receiver).forall(
-                        m =>
-                            // Still scheduled for this receiver
-                            m.in(getMessages(getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)))
-                            or 
-                            // No longer scheduled because the receiver already has it
-                            m.in(getMessagesMessageStore(messageStore, receiver))
-                    )
-            )
+        payload_messages_are_pending_or_known_by_receiver_predicate(
+            NODES,
+            messageStore,
+            payloadState,
+            (sender, receiver, message) =>
+                message.in(getMessages(getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)))
         )
 
     /// Assert that every payload message exists in the sender's message store.
@@ -998,42 +997,30 @@ module interactive {
     ///
     /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val payload_messages_belong_to_sender =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies
-                    getPayloadMessages(payloadState, sender, receiver).forall(
-                        m => m.in(getMessagesMessageStore(messageStore, sender))
-                    )
-            )
-        )
+        payload_messages_belong_to_sender_predicate(NODES, messageStore, payloadState)
 
     /// Combine the payload-message ownership and receiver-knowledge safety properties.
     ///
     /// - @returns bool whether the proposition holds
     ///
     /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
-    val payload_message_invariant = 
-        and {
+    val payload_message_invariant =
+        payload_message_invariant_predicate(
             payload_messages_are_pending_or_known_by_receiver,
             payload_messages_belong_to_sender,
-            pending_messages_belong_to_sender,
-        }
+            pending_messages_belong_to_sender
+        )
 
     /// Assert that every message pending for a receiver belongs to the sender.
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification. (different)
     val pending_messages_belong_to_sender =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies
-                    getMessages(getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)).forall(
-                        m => m.in(getMessagesMessageStore(messageStore, sender))
-                    )
-            )
+        pending_messages_belong_to_sender_predicate(
+            NODES,
+            messageStore,
+            (sender, receiver) => getPendingMessageIds(getNodeState(nodeState, sender, receiver), messageStore, sender)
         )
 
     /// Assert that acknowledgement identifiers refer to messages in the same payload.
@@ -1105,36 +1092,15 @@ module interactive {
     ///
     /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val when_AckSent_messagesStored_ackDetermined_acks_non_empty =
-        NODES.forall(
-            sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
-                receiver => {
-                    val exchange = getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
-                    exchange.phase == AckSent
-                    implies
-                    and {
-                        exchange.messagesStored,
-                        exchange.ackDetermined,
-                        hasPayloadAcks(payloadState, receiver, sender)
-                    }
-                }
-            )
-        )
+        when_AckSent_messagesStored_ackDetermined_acks_non_empty_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that acknowledgement receipt leaves the acknowledgement set empty.
     ///
     /// - @returns bool whether the proposition holds
     ///
     /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
-    val when_AckReceived_acks_empty = 
-        NODES.forall(
-            sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
-                receiver => (
-                    getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckReceived
-                    implies
-                    not(hasPayloadAcks(payloadState, receiver, sender))
-                )
-            )
-        )
+    val when_AckReceived_acks_empty =
+        when_AckReceived_acks_empty_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that acknowledgement determination occurs only in compatible exchange phases.
     ///

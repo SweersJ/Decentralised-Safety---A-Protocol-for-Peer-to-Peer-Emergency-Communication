@@ -1,4 +1,4 @@
-/// Check that distinct messages within a store or payload have distinct IDs.
+/// Check message identity within and across stores and payloads.
 module unique_message_ids_safety {
     import basicSpells.* from "./../../../../spells/basicSpells"
     import message.* from "./../types/message"
@@ -28,4 +28,25 @@ module unique_message_ids_safety {
                 }
             )
         })
+
+
+    /// Require each message ID to identify a single record across stores and payloads.
+    pure def message_ids_identify_consistent_messages_predicate(
+        currentMessageStore: Node -> Set[Message],
+        currentPayloadState: Node -> (Node -> Option[Payload])
+    ): bool = {
+        val storedMessages = currentMessageStore.keys().fold(Set(), (entries, node) =>
+            entries.union(currentMessageStore.get(node))
+        )
+        val payloadMessages = currentPayloadState.keys().fold(Set(), (entries, sender) => {
+            val payloadsByReceiver = currentPayloadState.get(sender)
+            payloadsByReceiver.keys().fold(entries, (messages, receiver) =>
+                match payloadsByReceiver.get(receiver) {
+                    | None => messages
+                    | Some(payload) => messages.union(payload.messages)
+                }
+            )
+        })
+        has_unique_message_ids(storedMessages.union(payloadMessages))
+    }
 }

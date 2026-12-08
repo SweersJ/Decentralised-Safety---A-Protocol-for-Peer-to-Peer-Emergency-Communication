@@ -564,6 +564,10 @@ module batch {
     val payloads_have_unique_message_ids =
         payloads_have_unique_message_ids_predicate(payloadState)
 
+    /// Assert that messages with the same ID agree across stores and payloads.
+    val message_ids_identify_consistent_messages =
+        message_ids_identify_consistent_messages_predicate(messageStore, payloadState)
+
     /// Assert that every node's synchronisation state for itself remains empty.
     ///
     /// - @returns bool whether the proposition holds

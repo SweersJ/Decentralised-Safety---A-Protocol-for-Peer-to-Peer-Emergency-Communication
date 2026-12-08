@@ -1,0 +1,278 @@
+Starting Apalache server on port 8822...
+# Usage statistics is OFF. We care about your privacy.
+# If you want to help our project, consider enabling statistics with config --enable-stats=true.
+
+Output directory: ...\DecSaf\formal_verification\versions\01\interactive\_apalache-out\server\2026-12-08T07-57-48_1209744752358115715
+# APALACHE version: v0.59.0-2-gfe7c1642a | build: v0.59.0-2-gfe7c1642a I@07:57:48.474
+Starting checker server on port 8822...                           I@07:57:48.479
+The Apalache server is running on port 8822. Press Ctrl-C to stop.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Running verification for "interactive_two_nodes.qnt" with arguments " --temporal pending_ack_is_eventually_cleared --out-itf output\liveness\pending_ack_is_eventually_cleared\20261208_075745.itf.json --backend tlc"...
+module payload_id {
+  type PayloadId = int
+}
+module node {
+  type Node = str
+}
+module payload_exchange_phase {
+  type PayloadExchangePhase = (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived)
+  val Idle: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("Idle", Tup())
+  val OffersAdded: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("OffersAdded", Tup())
+  val OffersSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("OffersSent", Tup())
+  val OffersReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("OffersReceived", Tup())
+  val RequestAdded: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("RequestAdded", Tup())
+  val RequestSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("RequestSent", Tup())
+  val RequestReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("RequestReceived", Tup())
+  val MessagesAdded: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("MessagesAdded", Tup())
+  val MessagesSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("MessagesSent", Tup())
+  val MessagesReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("MessagesReceived", Tup())
+  val AckSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("AckSent", Tup())
+  val AckReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("AckReceived", Tup())
+}
+module record_type {
+  type RecordType = (OfferRecord | RequestRecord | MessageRecord | AckRecord)
+  val OfferRecord: (OfferRecord | RequestRecord | MessageRecord | AckRecord) = variant("OfferRecord", Tup())
+  val RequestRecord: (OfferRecord | RequestRecord | MessageRecord | AckRecord) = variant("RequestRecord", Tup())
+  val MessageRecord: (OfferRecord | RequestRecord | MessageRecord | AckRecord) = variant("MessageRecord", Tup())
+  val AckRecord: (OfferRecord | RequestRecord | MessageRecord | AckRecord) = variant("AckRecord", Tup())
+}
+module basicSpells {
+  type Option[a] = (Some(a) | None)
+  def Some: (a) => (Some(a) | None) = ((__SomeParam_514) => variant("Some", __SomeParam_514))
+  val None: (Some(a) | None) = variant("None", Tup())
+  pure def require: (bool) => bool = ((cond_524) => cond_524)
+  pure def requires: (bool, str) => str = ((cond_535, error_535) => ite(cond_535, "", error_535))
+  pure def max: (int, int) => int = ((i_548, j_548) => ite(igt(i_548, j_548), i_548, j_548))
+  pure def min: (int, int) => int = ((i_561, j_561) => ite(ilt(i_561, j_561), i_561, j_561))
+  pure def abs: (int) => int = ((i_573) => ite(ilt(i_573, 0), iuminus(i_573), i_573))
+  pure def setRemove: (Set[a], a) => Set[a] = ((s_586, elem_586) => exclude(s_586, Set(elem_586)))
+  pure def setAdd: (Set[a], a) => Set[a] = ((s_599, elem_599) => union(s_599, Set(elem_599)))
+  pure def has: ((a -> b), a) => bool = ((m_612, key_612) => contains(keys(m_612), key_612))
+  pure def mapRemoveAll: ((a -> b), Set[a]) => (a -> b) = ((m_674, ks_674) => mapBy(exclude(keys(m_674), ks_674), ((k_672) => get(m_674, k_672))))
+  pure def values: ((a -> b)) => Set[b] = ((m_690) => map(keys(m_690), ((k_688) => get(m_690, k_688))))
+  pure def empty: (Set[a]) => bool = ((s_699) => eq(s_699, Set()))
+  pure def transformValues: ((a -> b), (b) => c) => (a -> c) = ((m_787, f_787) => mapBy(keys(m_787), ((k_785) => f_787(get(m_787, k_785)))))
+  pure def listMap: (List[a], (a) => b) => List[b] = ((l_813, f_813) => foldl(range(0, length(l_813)), List(), ((acc_811, i_811) => append(acc_811, f_813(nth(l_813, i_811))))))
+  pure def last: (List[a]) => a = ((v_825) => nth(v_825, isub(length(v_825), 1)))
+  pure def decreasingRange: (int, int) => List[int] = ((start_847, end_847) => foldl(range(end_847, iadd(start_847, 1)), List(), ((acc_845, i_845) => concat(List(i_845), acc_845))))
+  pure def isPrefixOf: (List[a], List[a]) => bool = ((l1_918, l2_918) => ite(igt(length(l1_918), length(l2_918)), false, forall(indices(l1_918), ((i_915) => eq(nth(l1_918, i_915), nth(l2_918, i_915))))))
+  pure def getOrElse: ((a -> b), a, b) => b = ((m_631, key_631, default_631) => ite(has(m_631, key_631), get(m_631, key_631), default_631))
+  pure def mapRemove: ((a -> b), a) => (a -> b) = ((m_652, key_652) => mapBy(setRemove(keys(m_652), key_652), ((k_650) => get(m_652, k_650))))
+  pure def takeWhile: (List[a], (a) => bool) => List[a] = ((l_890, cond_890) => pure val result = foldl(l_890, Tup(List(), true), ((acc_883, e_883) => ite(and(item(acc_883, 2), cond_890(e_883)), Tup(append(item(acc_883, 1), e_883), true), Tup(item(acc_883, 1), false)))) { item(result, 1) })
+  pure def find = ((s_934, f_934) => fold(s_934, None, ((a_932, i_932) => ite(f_934(i_932), Some(i_932), a_932))))
+  pure def findFirst = ((l_954, f_954) => foldl(l_954, None, ((a_952, i_952) => ite(and(eq(a_952, None), f_954(i_952)), Some(i_952), a_952))))
+  pure def setByWithDefault: ((a -> b), a, (b) => b, b) => (a -> b) = ((m_986, k_986, op_986, default_986) => ite(has(m_986, k_986), setBy(m_986, k_986, op_986), setBy(put(m_986, k_986, default_986), k_986, op_986)))
+  pure def sortList: (List[a], (a, a) => bool) => List[a] = ((list_765, lt_765) => pure def insertInOrder: (List[a], a) => List[a] = ((sortedList_753, num_753) => matchVariant(findFirst(range(0, length(sortedList_753)), ((i_729) => not(lt_765(nth(sortedList_753, i_729), num_753)))), "None", ((__748) => append(sortedList_753, num_753)), "Some", ((index_751) => concat(append(slice(sortedList_753, 0, index_751), num_753), slice(sortedList_753, index_751, length(sortedList_753)))))) { foldl(list_765, List(), ((sortedList_762, num_762) => insertInOrder(sortedList_762, num_762))) })
+}
+module message_id {
+  type MessageId = str
+}
+module payload_exchange_state {
+  val Idle: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("Idle", Tup())
+  val OffersAdded: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("OffersAdded", Tup())
+  val OffersSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("OffersSent", Tup())
+  val OffersReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("OffersReceived", Tup())
+  val RequestAdded: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("RequestAdded", Tup())
+  val RequestSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("RequestSent", Tup())
+  val RequestReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("RequestReceived", Tup())
+  val MessagesAdded: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("MessagesAdded", Tup())
+  val MessagesSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("MessagesSent", Tup())
+  val MessagesReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("MessagesReceived", Tup())
+  val AckSent: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("AckSent", Tup())
+  val AckReceived: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived) = variant("AckReceived", Tup())
+  type PayloadExchangeState = { phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }
+}
+module record_state {
+  type RecordState = { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }
+}
+module two_nodes {
+  pure val ALICE: str = "Alice"
+  pure val BOB: str = "Bob"
+  pure val TWO_NODES: Set[str] = Set(ALICE, BOB)
+}
+module exactly_one_state_entry_per_node_pair_safety {
+  pure def exactly_one_state_entry_per_node_pair: (Set[str], (str -> (str -> a))) => bool = ((nodes_4921, currentState_4921) => val senders = keys(currentState_4921) { and(eq(senders, nodes_4921), forall(senders, ((sender_4917) => eq(keys(get(currentState_4921, sender_4917)), nodes_4921)))) })
+}
+module message {
+  type Message = { messageId: str, groupId: str, timestamp: int, body: str }
+}
+module payload {
+  type Payload = { payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }
+}
+module node_state {
+  type NodeState = (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) })
+}
+module messages {
+  pure val EMPTY_MESSAGE: { messageId: str, groupId: str, timestamp: int, body: str } = Rec("messageId", "", "groupId", "", "timestamp", 0, "body", "")
+  pure val message1: { messageId: str, groupId: str, timestamp: int, body: str } = Rec("messageId", "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Need insulin at shelter A")
+  pure val message2: { messageId: str, groupId: str, timestamp: int, body: str } = Rec("messageId", "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Offer: 2L water near station")
+  pure val message3: { messageId: str, groupId: str, timestamp: int, body: str } = Rec("messageId", "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1", "groupId", "group-bravo", "timestamp", 1751966400, "body", "Request: flashlight batteries")
+  pure val message4: { messageId: str, groupId: str, timestamp: int, body: str } = Rec("messageId", "f576172d148bd27bc56a66d62d5d6222914be28552da8ceba08727c25524ee9e", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Road blocked at bridge")
+  pure val message5: { messageId: str, groupId: str, timestamp: int, body: str } = Rec("messageId", "2700c2ae2062a6b61de69659da7cb274c61237d2bca13ab2c9d732835ba71541", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Medic available at checkpoint")
+  pure def getSetMessageIds: (Set[{ messageId: str, groupId: str, timestamp: int, body: str }]) => Set[str] = ((messages_1255) => map(messages_1255, ((message_1253) => field(message_1253, "messageId"))))
+  pure def excludeMessagesById: (Set[{ messageId: str, groupId: str, timestamp: int, body: str }], Set[str]) => Set[{ messageId: str, groupId: str, timestamp: int, body: str }] = ((messages_1275, ids_1275) => filter(messages_1275, ((message_1273) => not(in(field(message_1273, "messageId"), ids_1275)))))
+  pure val MESSAGES: (str -> { messageId: str, groupId: str, timestamp: int, body: str }) = Map(Tup(field(message1, "messageId"), message1), Tup(field(message2, "messageId"), message2), Tup(field(message3, "messageId"), message3), Tup(field(message4, "messageId"), message4), Tup(field(message5, "messageId"), message5))
+  pure def has = ((m_612, key_612) => contains(keys(m_612), key_612))
+  pure def getOrElse = ((m_631, key_631, default_631) => ite(has(m_631, key_631), get(m_631, key_631), default_631))
+  pure def getMessage: (str) => { messageId: str, groupId: str, timestamp: int, body: str } = ((messageId_1216) => getOrElse(MESSAGES, messageId_1216, EMPTY_MESSAGE))
+  pure def getMessageIdsPowerset: Set[Set[str]] = powerset(keys(MESSAGES))
+  pure def getMessages: (Set[str]) => Set[{ messageId: str, groupId: str, timestamp: int, body: str }] = ((messageIds_1229) => map(messageIds_1229, ((id_1227) => getMessage(id_1227))))
+  pure def getRandomMessageIds: Set[str] = chooseSome(getMessageIdsPowerset)
+}
+module empty_payload_exchange_state {
+  val Idle = variant("Idle", Tup())
+  pure val EMPTY_PAYLOAD_EXCHANGE_STATE: { phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool } = Rec("phase", Idle, "messagesStored", false, "ackDetermined", false)
+}
+module each_node_has_exactly_one_message_store_safety {
+  pure def each_node_has_exactly_one_message_store_predicate: (Set[str], (str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }])) => bool = ((nodes_4939, currentMessageStore_4939) => eq(keys(currentMessageStore_4939), nodes_4939))
+}
+module distinct_node_pairs_have_payload_exchange_state_safety {
+  pure def has = ((m_612, key_612) => contains(keys(m_612), key_612))
+  pure def getOrElse = ((m_631, key_631, default_631) => ite(has(m_631, key_631), get(m_631, key_631), default_631))
+  val None = variant("None", Tup())
+  pure def distinct_node_pairs_have_payload_exchange_state_predicate: (Set[str], (str -> (str -> (Some({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) | None)))) => bool = ((nodes_5520, currentPayloadExchangeState_5520) => forall(nodes_5520, ((sender_5518) => val exchangesByReceiver = getOrElse(currentPayloadExchangeState_5520, sender_5518, Map()) { forall(filter(nodes_5520, ((receiver_5506) => neq(receiver_5506, sender_5518))), ((receiver_5515) => neq(getOrElse(exchangesByReceiver, receiver_5515, None), None))) })))
+}
+module self_payloadExchangeState_is_always_empty_safety {
+  val None = variant("None", Tup())
+  pure def self_payloadExchangeState_is_always_empty_predicate: (Set[str], (str -> (str -> (Some({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) | None)))) => bool = ((nodes_5550, currentPayloadExchangeState_5550) => forall(nodes_5550, ((n_5548) => eq(get(get(currentPayloadExchangeState_5550, n_5548), n_5548), None))))
+}
+module message_store {
+  var messageStore: (str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }])
+}
+module payload_exchange_state_variable {
+  var payloadExchangeState: (str -> (str -> (Some({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) | None)))
+}
+module getter_helpers {
+  pure def getMessagesMessageStore: ((str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]), str) => Set[{ messageId: str, groupId: str, timestamp: int, body: str }] = ((currentMessageStore_1301, node_1301) => get(currentMessageStore_1301, node_1301))
+  pure def getNodeState: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), str, str) => (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }) = ((currentNodeState_1319, sender_1319, receiver_1319) => get(get(currentNodeState_1319, sender_1319), receiver_1319))
+  pure def getRecordMessageIdsByType: ((str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }), (OfferRecord | RequestRecord | MessageRecord | AckRecord)) => Set[str] = ((currentNodeState_1369, recordType_1369) => filter(keys(currentNodeState_1369), ((id_1367) => eq(field(get(currentNodeState_1369, id_1367), "recordType"), recordType_1369))))
+  pure def getPayload: ((str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None))), str, str) => (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None) = ((currentPayloadState_1630, currentNode_1630, toNode_1630) => get(get(currentPayloadState_1630, currentNode_1630), toNode_1630))
+  pure def getPayloadExchangeState: ((str -> (str -> (Some({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) | None))), str, str) => (Some({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) | None) = ((currentPayloadExchangeState_1776, sender_1776, receiver_1776) => get(get(currentPayloadExchangeState_1776, sender_1776), receiver_1776))
+  pure def getRecordStateMessageIds: (Set[{ messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }]) => Set[str] = ((recordStates_1818) => map(recordStates_1818, ((recordState_1816) => field(recordState_1816, "messageId"))))
+  pure def getPeerRecordIdsByType: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), str, str, (OfferRecord | RequestRecord | MessageRecord | AckRecord)) => Set[str] = ((currentNodeState_1391, sender_1391, receiver_1391, recordType_1391) => getRecordMessageIdsByType(getNodeState(currentNodeState_1391, sender_1391, receiver_1391), recordType_1391))
+  pure def getSetMessageIds = ((messages_1255) => map(messages_1255, ((message_1253) => field(message_1253, "messageId"))))
+  val OfferRecord = variant("OfferRecord", Tup())
+  val MessageRecord = variant("MessageRecord", Tup())
+  pure def getPendingMessageIds: ((str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }), (str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]), str) => Set[str] = ((currentNodeState_1492, currentMessageStore_1492, sender_1492) => union(getSetMessageIds(getMessagesMessageStore(currentMessageStore_1492, sender_1492)), union(getRecordMessageIdsByType(currentNodeState_1492, OfferRecord), getRecordMessageIdsByType(currentNodeState_1492, MessageRecord))))
+  pure def getMessagesMessagesIds: ((str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }), (str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]), str) => Set[str] = ((currentNodeState_1513, currentMessageStore_1513, sender_1513) => union(getSetMessageIds(getMessagesMessageStore(currentMessageStore_1513, sender_1513)), getRecordMessageIdsByType(currentNodeState_1513, MessageRecord)))
+  pure def getPayloadMessages: ((str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None))), str, str) => Set[{ messageId: str, groupId: str, timestamp: int, body: str }] = ((currentPayloadState_1661, fromNode_1661, toNode_1661) => matchVariant(getPayload(currentPayloadState_1661, fromNode_1661, toNode_1661), "Some", ((payload_1656) => field(payload_1656, "messages")), "None", ((__1659) => Set())))
+  pure def getPayloadAcks: ((str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None))), str, str) => Set[str] = ((currentPayloadState_1692, sender_1692, receiver_1692) => matchVariant(getPayload(currentPayloadState_1692, sender_1692, receiver_1692), "Some", ((payload_1687) => field(payload_1687, "acks")), "None", ((__1690) => Set())))
+  pure def getPayloadOffers: ((str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None))), str, str) => Set[str] = ((currentPayloadState_1723, sender_1723, receiver_1723) => matchVariant(getPayload(currentPayloadState_1723, sender_1723, receiver_1723), "Some", ((payload_1718) => field(payload_1718, "offers")), "None", ((__1721) => Set())))
+  pure def getPayloadRequests: ((str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None))), str, str) => Set[str] = ((currentPayloadState_1754, sender_1754, receiver_1754) => matchVariant(getPayload(currentPayloadState_1754, sender_1754, receiver_1754), "Some", ((payload_1749) => field(payload_1749, "requests")), "None", ((__1752) => Set())))
+  val Idle = variant("Idle", Tup())
+  pure val EMPTY_PAYLOAD_EXCHANGE_STATE = Rec("phase", Idle, "messagesStored", false, "ackDetermined", false)
+  pure def getPayloadExchangeStateOrIdle: ((str -> (str -> (Some({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) | None))), str, str) => { phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool } = ((currentPayloadExchangeState_1804, sender_1804, receiver_1804) => matchVariant(getPayloadExchangeState(currentPayloadExchangeState_1804, sender_1804, receiver_1804), "Some", ((state_1799) => state_1799), "None", ((__1802) => EMPTY_PAYLOAD_EXCHANGE_STATE)))
+  pure def getNodeStateFilteredRecordState: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), str, str, (OfferRecord | RequestRecord | MessageRecord | AckRecord)) => (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }) = ((currentNodeState_1349, sender_1349, receiver_1349, recordType_1349) => val state = getNodeState(currentNodeState_1349, sender_1349, receiver_1349) { mapBy(getRecordMessageIdsByType(state, recordType_1349), ((id_1346) => get(state, id_1346))) })
+  pure def getMessageRecordIds: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), str, str) => Set[str] = ((currentNodeState_1410, sender_1410, receiver_1410) => getPeerRecordIdsByType(currentNodeState_1410, sender_1410, receiver_1410, MessageRecord))
+  pure def getOfferRecordIds: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), str, str) => Set[str] = ((currentNodeState_1429, sender_1429, receiver_1429) => getPeerRecordIdsByType(currentNodeState_1429, sender_1429, receiver_1429, OfferRecord))
+  val RequestRecord = variant("RequestRecord", Tup())
+  pure def getRequestRecordIds: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), str, str) => Set[str] = ((currentNodeState_1448, sender_1448, receiver_1448) => getPeerRecordIdsByType(currentNodeState_1448, sender_1448, receiver_1448, RequestRecord))
+  val AckRecord = variant("AckRecord", Tup())
+  pure def getAckRecordIds: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), str, str) => Set[str] = ((currentNodeState_1467, sender_1467, receiver_1467) => getPeerRecordIdsByType(currentNodeState_1467, sender_1467, receiver_1467, AckRecord))
+  pure def has = ((m_612, key_612) => contains(keys(m_612), key_612))
+  pure def getOrElse = ((m_631, key_631, default_631) => ite(has(m_631, key_631), get(m_631, key_631), default_631))
+  pure val message1 = Rec("messageId", "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Need insulin at shelter A")
+  pure val message2 = Rec("messageId", "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Offer: 2L water near station")
+  pure val message3 = Rec("messageId", "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1", "groupId", "group-bravo", "timestamp", 1751966400, "body", "Request: flashlight batteries")
+  pure val message4 = Rec("messageId", "f576172d148bd27bc56a66d62d5d6222914be28552da8ceba08727c25524ee9e", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Road blocked at bridge")
+  pure val message5 = Rec("messageId", "2700c2ae2062a6b61de69659da7cb274c61237d2bca13ab2c9d732835ba71541", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Medic available at checkpoint")
+  pure val MESSAGES = Map(Tup(field(message1, "messageId"), message1), Tup(field(message2, "messageId"), message2), Tup(field(message3, "messageId"), message3), Tup(field(message4, "messageId"), message4), Tup(field(message5, "messageId"), message5))
+  pure val EMPTY_MESSAGE = Rec("messageId", "", "groupId", "", "timestamp", 0, "body", "")
+  pure def getMessage = ((messageId_1216) => getOrElse(MESSAGES, messageId_1216, EMPTY_MESSAGE))
+  pure def getMessages = ((messageIds_1229) => map(messageIds_1229, ((id_1227) => getMessage(id_1227))))
+  pure def getMessagesMessageStoreNodeStateByType: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), (str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]), str, str, (OfferRecord | RequestRecord | MessageRecord | AckRecord)) => Set[{ messageId: str, groupId: str, timestamp: int, body: str }] = ((currentNodeState_1608, currentMessageStore_1608, sender_1608, receiver_1608, recordType_1608) => union(getMessagesMessageStore(currentMessageStore_1608, sender_1608), getMessages(getPeerRecordIdsByType(currentNodeState_1608, sender_1608, receiver_1608, recordType_1608))))
+  pure def getOfferMessageIds: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), (str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]), str, str) => Set[str] = ((currentNodeState_1546, currentMessageStore_1546, sender_1546, receiver_1546) => exclude(union(getSetMessageIds(getMessagesMessageStore(currentMessageStore_1546, sender_1546)), getOfferRecordIds(currentNodeState_1546, sender_1546, receiver_1546)), getMessageRecordIds(currentNodeState_1546, sender_1546, receiver_1546)))
+  pure def getMessagesMessageIds: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), (str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None))), str, str) => Set[str] = ((currentNodeState_1577, currentPayloadState_1577, sender_1577, receiver_1577) => union(getMessageRecordIds(currentNodeState_1577, sender_1577, receiver_1577), getPayloadRequests(currentPayloadState_1577, receiver_1577, sender_1577)))
+}
+module empty_node_state {
+  pure val EMPTY_NODE_STATE: (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }) = Map()
+}
+module state_query_helpers {
+  pure def isDefaultNodeState: ((str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) })) => bool = ((state_4524) => eq(size(keys(state_4524)), 0))
+  val None = variant("None", Tup())
+  pure def isDefaultPayloadState: ((Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None)) => bool = ((payload_4534) => eq(payload_4534, None))
+  val Idle = variant("Idle", Tup())
+  pure def isDefaultPayloadExchangeState: ({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) => bool = ((state_4553) => and(eq(field(state_4553, "phase"), Idle), not(field(state_4553, "messagesStored")), not(field(state_4553, "ackDetermined"))))
+  pure def getSetMessageIds = ((messages_1255) => map(messages_1255, ((message_1253) => field(message_1253, "messageId"))))
+  pure def payloadMessageIds: ((Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None)) => Set[str] = ((payload_4574) => matchVariant(payload_4574, "Some", ((value_4569) => getSetMessageIds(field(value_4569, "messages"))), "None", ((__4572) => Set())))
+  val MessagesSent = variant("MessagesSent", Tup())
+  pure def hasInFlightMessagesPayload: ({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) => bool = ((state_4584) => eq(field(state_4584, "phase"), MessagesSent))
+  val AckSent = variant("AckSent", Tup())
+  pure def hasInFlightPayload: ({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) => bool = ((state_4600) => or(eq(field(state_4600, "phase"), MessagesSent), eq(field(state_4600, "phase"), AckSent)))
+}
+module nodeState_record_keys_match_message_ids_safety {
+  pure def nodeState_record_keys_match_message_ids_predicate: ((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) })))) => bool = ((currentNodeState_4983) => forall(keys(currentNodeState_4983), ((sender_4981) => val stateByReceiver = get(currentNodeState_4983, sender_4981) { forall(keys(stateByReceiver), ((receiver_4978) => val records = get(stateByReceiver, receiver_4978) { forall(keys(records), ((messageId_4975) => eq(field(get(records, messageId_4975), "messageId"), messageId_4975))) })) })))
+}
+module message_references_belong_to_register_safety {
+  pure val register::message1 = Rec("messageId", "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Need insulin at shelter A")
+  pure val register::message2 = Rec("messageId", "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Offer: 2L water near station")
+  pure val register::message3 = Rec("messageId", "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1", "groupId", "group-bravo", "timestamp", 1751966400, "body", "Request: flashlight batteries")
+  pure val register::message4 = Rec("messageId", "f576172d148bd27bc56a66d62d5d6222914be28552da8ceba08727c25524ee9e", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Road blocked at bridge")
+  pure val register::message5 = Rec("messageId", "2700c2ae2062a6b61de69659da7cb274c61237d2bca13ab2c9d732835ba71541", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Medic available at checkpoint")
+  pure val register::MESSAGES = Map(Tup(field(register::message1, "messageId"), register::message1), Tup(field(register::message2, "messageId"), register::message2), Tup(field(register::message3, "messageId"), register::message3), Tup(field(register::message4, "messageId"), register::message4), Tup(field(register::message5, "messageId"), register::message5))
+  pure def register::getSetMessageIds = ((register::messages_1255) => map(register::messages_1255, ((register::message_1253) => field(register::message_1253, "messageId"))))
+  pure def message_references_belong_to_register_predicate: ((str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]), (str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))), (str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None)))) => bool = ((currentMessageStore_5111, currentNodeState_5111, currentPayloadState_5111) => val knownIds = keys(register::MESSAGES) { and(forall(keys(currentMessageStore_5111), ((node_5023) => subseteq(register::getSetMessageIds(get(currentMessageStore_5111, node_5023)), knownIds))), forall(keys(currentNodeState_5111), ((sender_5059) => val stateByReceiver = get(currentNodeState_5111, sender_5059) { forall(keys(stateByReceiver), ((receiver_5056) => val records = get(stateByReceiver, receiver_5056) { forall(keys(records), ((id_5053) => and(in(id_5053, knownIds), in(field(get(records, id_5053), "messageId"), knownIds)))) })) })), forall(keys(currentPayloadState_5111), ((sender_5107) => val payloadsByReceiver = get(currentPayloadState_5111, sender_5107) { forall(keys(payloadsByReceiver), ((receiver_5104) => matchVariant(get(payloadsByReceiver, receiver_5104), "None", ((__5099) => true), "Some", ((payload_5102) => and(subseteq(register::getSetMessageIds(field(payload_5102, "messages")), knownIds), subseteq(field(payload_5102, "offers"), knownIds), subseteq(field(payload_5102, "requests"), knownIds), subseteq(field(payload_5102, "acks"), knownIds)))))) }))) })
+}
+module unique_message_ids_safety {
+  pure def message_helpers::getSetMessageIds = ((message_helpers::messages_1255) => map(message_helpers::messages_1255, ((message_helpers::message_1253) => field(message_helpers::message_1253, "messageId"))))
+  pure def has_unique_message_ids: (Set[{ messageId: str, groupId: str, timestamp: int, body: str }]) => bool = ((entries_5129) => eq(size(message_helpers::getSetMessageIds(entries_5129)), size(entries_5129)))
+  pure def message_stores_have_unique_message_ids_predicate: ((str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }])) => bool = ((currentMessageStore_5146) => forall(keys(currentMessageStore_5146), ((node_5144) => has_unique_message_ids(get(currentMessageStore_5146, node_5144)))))
+  pure def payloads_have_unique_message_ids_predicate: ((str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None)))) => bool = ((currentPayloadState_5187) => forall(keys(currentPayloadState_5187), ((sender_5185) => val payloadsByReceiver = get(currentPayloadState_5187, sender_5185) { forall(keys(payloadsByReceiver), ((receiver_5182) => matchVariant(get(payloadsByReceiver, receiver_5182), "None", ((__5177) => true), "Some", ((payload_5180) => has_unique_message_ids(field(payload_5180, "messages")))))) })))
+  pure def message_ids_identify_consistent_messages_predicate: ((str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]), (str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None)))) => bool = ((currentMessageStore_5258, currentPayloadState_5258) => val storedMessages = fold(keys(currentMessageStore_5258), Set(), ((entries_5213, node_5213) => union(entries_5213, get(currentMessageStore_5258, node_5213)))) { val payloadMessages = fold(keys(currentPayloadState_5258), Set(), ((entries_5249, sender_5249) => val payloadsByReceiver = get(currentPayloadState_5258, sender_5249) { fold(keys(payloadsByReceiver), entries_5249, ((messages_5246, receiver_5246) => matchVariant(get(payloadsByReceiver, receiver_5246), "None", ((__5241) => messages_5246), "Some", ((payload_5244) => union(messages_5246, field(payload_5244, "messages")))))) })) { has_unique_message_ids(union(storedMessages, payloadMessages)) } })
+}
+module self_nodeState_is_always_empty_safety {
+  pure def self_nodeState_is_always_empty_predicate: (Set[str], (str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) })))) => bool = ((nodes_5290, currentNodeState_5290) => forall(nodes_5290, ((n_5288) => val selfState = get(get(currentNodeState_5290, n_5288), n_5288) { eq(size(keys(selfState)), 0) })))
+}
+module self_payloadState_is_always_empty_safety {
+  val None = variant("None", Tup())
+  pure def self_payloadState_is_always_empty_predicate: (Set[str], (str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None)))) => bool = ((nodes_5476, currentPayloadState_5476) => forall(nodes_5476, ((n_5474) => eq(get(get(currentPayloadState_5476, n_5474), n_5474), None))))
+}
+module node_state_variable {
+  var nodeState: (str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) })))
+}
+module payload_state {
+  var payloadState: (str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None)))
+}
+module init_helpers {
+  const INIT_NODES: Set[str]
+  pure val EMPTY_NODE_STATE = Map()
+  pure def initNodeState: ((Some((str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) })))) | None)) => (str -> (str -> (str -> { messageId: str, recordType: (OfferRecord | RequestRecord | MessageRecord | AckRecord) }))) = ((initialRecords_3979) => mapBy(INIT_NODES, ((sender_3977) => mapBy(INIT_NODES, ((receiver_3975) => ite(eq(sender_3977, receiver_3975), EMPTY_NODE_STATE, matchVariant(initialRecords_3979, "None", ((__3969) => EMPTY_NODE_STATE), "Some", ((recordsBySender_3972) => get(get(recordsBySender_3972, sender_3977), receiver_3975)))))))))
+  val None = variant("None", Tup())
+  pure def initPayloadState: (str -> (str -> (Some({ payloadId: int, acks: Set[str], offers: Set[str], requests: Set[str], messages: Set[{ messageId: str, groupId: str, timestamp: int, body: str }] }) | None))) = mapBy(INIT_NODES, ((__3995) => mapBy(INIT_NODES, ((__3993) => None))))
+  pure def has = ((m_612, key_612) => contains(keys(m_612), key_612))
+  pure def getOrElse = ((m_631, key_631, default_631) => ite(has(m_631, key_631), get(m_631, key_631), default_631))
+  pure val register::message1 = Rec("messageId", "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Need insulin at shelter A")
+  pure val register::message2 = Rec("messageId", "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c", "groupId", "group-alpha", "timestamp", 1751966400, "body", "Offer: 2L water near station")
+  pure val register::message3 = Rec("messageId", "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1", "groupId", "group-bravo", "timestamp", 1751966400, "body", "Request: flashlight batteries")
+  pure val register::message4 = Rec("messageId", "f576172d148bd27bc56a66d62d5d6222914be28552da8ceba08727c25524ee9e", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Road blocked at bridge")
+  pure val register::message5 = Rec("messageId", "2700c2ae2062a6b61de69659da7cb274c61237d2bca13ab2c9d732835ba71541", "groupId", "group-charlie", "timestamp", 1751966400, "body", "Medic available at checkpoint")
+  pure val MESSAGES = Map(Tup(field(message1, "messageId"), message1), Tup(field(message2, "messageId"), message2), Tup(field(message3, "messageId"), message3), Tup(field(message4, "messageId"), message4), Tup(field(message5, "messageId"), message5))
+  pure val EMPTY_MESSAGE = Rec("messageId", "", "groupId", "", "timestamp", 0, "body", "")
+  pure def getMessage = ((messageId_1216) => getOrElse(MESSAGES, messageId_1216, EMPTY_MESSAGE))
+  pure def getMessages = ((messageIds_1229) => map(messageIds_1229, ((id_1227) => getMessage(id_1227))))
+  pure def initMessageStore: ((str -> Set[str])) => (str -> Set[{ messageId: str, groupId: str, timestamp: int, body: str }]) = ((randomMessageIds_4015) => mapBy(INIT_NODES, ((node_4013) => getMessages(get(randomMessageIds_4015, node_4013)))))
+  def Some = ((__SomeParam_514) => variant("Some", __SomeParam_514))
+  val Idle = variant("Idle", Tup())
+  pure val EMPTY_PAYLOAD_EXCHANGE_STATE = Rec("phase", Idle, "messagesStored", false, "ackDetermined", false)
+  pure def initPayloadExchangeState: (str -> (str -> (Some({ phase: (Idle | OffersAdded | OffersSent | OffersReceived | RequestAdded | RequestSent | RequestReceived | MessagesAdded | MessagesSent | MessagesReceived | AckSent | AckReceived), messagesStored: bool, ackDetermined: bool }) | None))) = mapBy(INIT_NODES, ((sender_4037) => mapBy(INIT_NODES, ((receiver_4035) => ite(eq(sender_4037, receiver_4035), None, Some(EMPTY_PAYLOAD_EXCHANGE_STATE))))))
+  pure def getMessageIdsPowerset = powerset(keys(MESSAGES))
+  pure def getRandomMessageIds = chooseSome(getMessageIdsPowerset)
+  pure def initRandomMessageIds: (str -> Set[str]) = mapBy(INIT_NODES, ((n_4047) => getRandomMessageIds))
+}
+...\AppData\Roaming\npm\node_modules\@informalsystems\quint\dist\src\flattening\fullFlattener.js:90
+        throw new Error('Internal error while flattening ' + result.errors.map(quintError_1.quintErrorToString));
+              ^
+
+Error: Internal error while flattening [QNT404] Name 'message1' not found,[QNT404] Name 'message1' not found,[QNT404] Name 'message2' not found,[QNT404] Name 'message2' not found,[QNT404] Name 'message3' not found,[QNT404] Name 'message3' not found,[QNT404] Name 'message4' not found,[QNT404] Name 'message4' not found,[QNT404] Name 'message5' not found,[QNT404] Name 'message5' not found
+    at resolveNamesOrThrow (...\AppData\Roaming\npm\node_modules\@informalsystems\quint\dist\src\flattening\fullFlattener.js:90:15)
+    at flattenModules (...\AppData\Roaming\npm\node_modules\@informalsystems\quint\dist\src\flattening\fullFlattener.js:62:35)
+    at compile (...\AppData\Roaming\npm\node_modules\@informalsystems\quint\dist\src\cliCommands.js:475:104)
+    at EitherConstructor.asyncChain (...\AppData\Roaming\npm\node_modules\@informalsystems\quint\node_modules\@sweet-monads\either\cjs\index.js:125:16)
+    at ...\AppData\Roaming\npm\node_modules\@informalsystems\quint\dist\src\cli.js:58:39
+
+Node.js v26.14.0
+Auto-closing Apalache server on port 8822...
+[FAIL]  exit 1

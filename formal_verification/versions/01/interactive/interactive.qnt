@@ -870,68 +870,98 @@ module interactive {
     // -------------------------------------------------------------------------------------
 
     /// Assert that each configured node has exactly one message store.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val each_node_has_exactly_one_message_store =
         each_node_has_exactly_one_message_store_predicate(NODES, messageStore)
 
     /// Assert that each ordered node pair has exactly one nodeState entry.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val nodeState_has_exactly_one_entry_per_node_pair =
         exactly_one_state_entry_per_node_pair(NODES, nodeState)
 
     /// Assert that each ordered node pair has exactly one payloadState entry.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val payloadState_has_exactly_one_entry_per_node_pair =
         exactly_one_state_entry_per_node_pair(NODES, payloadState)
 
     /// Assert that each ordered node pair has exactly one payloadExchangeState entry.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val payloadExchangeState_has_exactly_one_entry_per_node_pair =
         exactly_one_state_entry_per_node_pair(NODES, payloadExchangeState)
 
     /// Assert that each distinct ordered node pair has an exchange state.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val distinct_node_pairs_have_payload_exchange_state =
         distinct_node_pairs_have_payload_exchange_state_predicate(NODES, payloadExchangeState)
 
     /// Assert that each stored record carries the message ID used as its key.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val nodeState_record_keys_match_message_ids =
         nodeState_record_keys_match_message_ids_predicate(nodeState)
 
     /// Assert that each node stores at most one message per message ID.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val message_stores_have_unique_message_ids =
         message_stores_have_unique_message_ids_predicate(messageStore)
 
     /// Assert that each payload contains at most one message per message ID.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val payloads_have_unique_message_ids =
         payloads_have_unique_message_ids_predicate(payloadState)
 
     /// Assert that messages with the same ID agree across stores and payloads.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val message_ids_identify_consistent_messages =
         message_ids_identify_consistent_messages_predicate(messageStore, payloadState)
 
     /// Assert that every message reference uses an ID from the register.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val message_references_belong_to_register =
         message_references_belong_to_register_predicate(messageStore, nodeState, payloadState)
 
     /// Assert that every node's synchronisation state for itself remains empty.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val self_nodeState_is_always_empty =
         self_nodeState_is_always_empty_predicate(NODES, nodeState)
 
     /// Assert that every node's payload addressed to itself remains empty.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val self_payloadState_is_always_empty =
         self_payloadState_is_always_empty_predicate(NODES, payloadState)
 
     /// Assert that only one exchange between two nodes can be active.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val node_pairs_have_at_most_one_active_session =
         node_pairs_have_at_most_one_active_session_predicate(NODES, payloadExchangeState)
 
     /// Require empty payload contents in both directions when both sessions are idle.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val idle_node_pairs_have_no_pending_payload_contents =
         idle_node_pairs_have_no_pending_payload_contents_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that every node's exchange state with itself remains at its default.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
     val self_payloadExchangeState_is_always_empty =
         self_payloadExchangeState_is_always_empty_predicate(
             NODES,
@@ -941,6 +971,8 @@ module interactive {
     /// Assert that every payload message is pending or already known by the receiver.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val payload_messages_are_pending_or_known_by_receiver =
         NODES.forall(
             sender => NODES.forall(
@@ -960,6 +992,8 @@ module interactive {
     /// Assert that every payload message exists in the sender's message store.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val payload_messages_belong_to_sender =
         NODES.forall(
             sender => NODES.forall(
@@ -974,6 +1008,8 @@ module interactive {
     /// Combine the payload-message ownership and receiver-knowledge safety properties.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val payload_message_invariant = 
         and {
             payload_messages_are_pending_or_known_by_receiver,
@@ -984,6 +1020,8 @@ module interactive {
     /// Assert that every message pending for a receiver belongs to the sender.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val pending_messages_belong_to_sender =
         NODES.forall(
             sender => NODES.forall(
@@ -999,12 +1037,16 @@ module interactive {
     /// Note: check inclusion instead of equality like with determined_ack_covers_payload
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val ack_ids_match_payload_messages =
         ack_ids_match_payload_messages_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that sent acknowledgement identifiers refer to messages stored by the receiver.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val sent_ack_ids_match_stored_messages  =
         NODES.forall(
             sender => NODES.forall(
@@ -1024,6 +1066,8 @@ module interactive {
     /// Combine the acknowledgement soundness safety properties.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val sent_acks_are_sound = 
         and {
             sent_ack_ids_match_stored_messages,
@@ -1034,6 +1078,8 @@ module interactive {
     /// Assert that a nonempty acknowledgement set implies a nonempty message payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val pending_acks_imply_nonempty_payload =
         NODES.forall(
             sender => NODES.forall(
@@ -1043,30 +1089,40 @@ module interactive {
         )
     
     /// Require exact acknowledgement coverage while the received payload is kept.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val determined_ack_covers_payload =
         determined_ack_covers_payload_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that the idle phase has neither stored-message nor determined-ack flags set.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val when_idle_not_messageStored_and_not_ackDetermined =
         when_idle_not_messageStored_and_not_ackDetermined_predicate(NODES, payloadExchangeState)
 
     /// Assert that the MessagesAdded phase always has a nonempty message payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val when_MessagesAdded_payload_messages_non_empty =
         phase_requires_nonempty_message_payload(NODES, payloadState, payloadExchangeState, MessagesAdded)
 
     /// Assert that the MessagesSent phase always has a nonempty message payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val when_MessagesSent_payload_messages_non_empty =
         phase_requires_nonempty_message_payload(NODES, payloadState, payloadExchangeState, MessagesSent)
 
     /// Assert that AckSent follows storage and acknowledgement determination with nonempty acknowledgements.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val when_AckSent_messagesStored_ackDetermined_acks_non_empty =
         NODES.forall(
             sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
@@ -1086,6 +1142,8 @@ module interactive {
     /// Assert that acknowledgement receipt leaves the acknowledgement set empty.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val when_AckReceived_acks_empty = 
         NODES.forall(
             sender => NODES.filter(receiver => isPeerPair(sender, receiver)).forall(
@@ -1100,10 +1158,14 @@ module interactive {
     /// Assert that acknowledgement determination occurs only in compatible exchange phases.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val when_ackDetermined =
         when_ackDetermined_predicate(NODES, payloadExchangeState)
 
     /// Assert that received-message storage occurs only in compatible exchange phases.
+    ///
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
     val when_messagesStored =
         when_messagesStored_predicate(NODES, payloadExchangeState)
 
@@ -1114,24 +1176,32 @@ module interactive {
     /// Require weak fairness for receiving some sent message payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal receive_messages_payload_fairness =
         someReceiveMessagesPayload.weakFair(Set(payloadExchangeState))
 
     /// Require weak fairness for determining some payload acknowledgement.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal determine_ack_fairness =
         someDetermineAck.weakFair(Set(payloadState))
 
     /// Require weak fairness for receiving some acknowledgement payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal receive_ack_payload_fairness =
         someReceiveAckPayload.weakFair(Set(nodeState))
 
     /// Define fairness for the complete delivery, acknowledgement, and idle protocol cycle.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal protocol_fairness =
         delivery_fairness
         and acknowledgement_fairness
@@ -1147,6 +1217,8 @@ module interactive {
     /// Define weak fairness for every message-delivery action and peer pair.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal delivery_fairness =
         NODES.forall(
             sender => NODES.forall(
@@ -1165,6 +1237,8 @@ module interactive {
     /// Define weak fairness for every acknowledgement action and peer pair.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal acknowledgement_fairness =
         NODES.forall(
             sender => NODES.forall(
@@ -1202,6 +1276,8 @@ module interactive {
     /// Assert that every in-flight payload is eventually received under receive fairness.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal in_flight_payload_is_eventually_received =
         receive_messages_payload_fairness implies (
             NODES.forall(
@@ -1216,6 +1292,8 @@ module interactive {
     /// Assert that every sent payload is eventually acknowledged under delivery fairness.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal pending_payload_is_eventually_acknowledged =
         (receive_messages_payload_fairness and determine_ack_fairness) implies (
             NODES.forall(
@@ -1233,6 +1311,8 @@ module interactive {
     /// Assert that every pending acknowledgement is eventually cleared under delivery and acknowledgement fairness.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal pending_ack_is_eventually_cleared =
         (delivery_fairness and acknowledgement_fairness) implies (
             NODES.forall(
@@ -1292,6 +1372,8 @@ module interactive {
     /// Assert that acknowledged messages are eventually removed under delivery and acknowledgement fairness.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal acknowledged_messages_are_eventually_removed =
         (delivery_fairness and acknowledgement_fairness) implies (
             NODES.forall(
@@ -1321,6 +1403,8 @@ module interactive {
     /// Assert that pending messages eventually reach the receiver under delivery fairness.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal pending_messages_are_eventually_delivered =
         delivery_fairness implies (
             NODES.forall(
@@ -1345,6 +1429,8 @@ module interactive {
     /// Assert that pending messages eventually leave sender state under protocol fairness.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     temporal pending_messages_are_eventually_cleared =
         protocol_fairness implies (
             NODES.forall(
@@ -1408,6 +1494,8 @@ module interactive {
     /// Witness that a reachable state may contain messages pending for a peer.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val can_have_pending_messages =
         NODES.exists(
             sender => NODES.exists(
@@ -1422,6 +1510,8 @@ module interactive {
     /// Witness that a reachable state may contain messages in a payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val can_have_payload_messages =
         NODES.exists(
             sender => NODES.exists(
@@ -1436,6 +1526,8 @@ module interactive {
     /// Witness that a reachable state may contain an in-flight payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val can_have_in_flight_payload =
         NODES.exists(
             sender => NODES.exists(
@@ -1450,6 +1542,8 @@ module interactive {
     /// Witness that a reachable state may contain pending acknowledgements.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val can_have_pending_acks =
         NODES.exists(
             sender => NODES.exists(
@@ -1464,6 +1558,8 @@ module interactive {
     /// Witness that a reachable state may contain a delivered payload.
     ///
     /// - @returns bool whether the proposition holds
+    ///
+    /// CHECK: SRQ3 explanation missing
     val can_have_delivered_payload =
         NODES.exists(
             sender => NODES.exists(

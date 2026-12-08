@@ -29,6 +29,7 @@ module interactive {
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
     import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
     import nodeState_record_keys_match_message_ids_safety.* from "./../#global/safety/nodeState_record_keys_match_message_ids"
+    import message_references_belong_to_register_safety.* from "./../#global/safety/message_references_belong_to_register"
     import unique_message_ids_safety.* from "./../#global/safety/unique_message_ids"
     import self_nodeState_is_always_empty_safety.* from "./../#global/safety/self_nodeState_is_always_empty"
     import self_payloadState_is_always_empty_safety.* from "./../#global/safety/self_payloadState_is_always_empty"
@@ -896,6 +897,10 @@ module interactive {
     /// Assert that messages with the same ID agree across stores and payloads.
     val message_ids_identify_consistent_messages =
         message_ids_identify_consistent_messages_predicate(messageStore, payloadState)
+
+    /// Assert that every message reference uses an ID from the register.
+    val message_references_belong_to_register =
+        message_references_belong_to_register_predicate(messageStore, nodeState, payloadState)
 
     /// Assert that every node's synchronisation state for itself remains empty.
     ///

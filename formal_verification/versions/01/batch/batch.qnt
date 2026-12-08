@@ -32,8 +32,9 @@ module batch {
     import message_references_belong_to_register_safety.* from "./../#global/safety/message_references_belong_to_register"
     import unique_message_ids_safety.* from "./../#global/safety/unique_message_ids"
     import self_nodeState_is_always_empty_safety.* from "./../#global/safety/self_nodeState_is_always_empty"
+    import node_pairs_have_at_most_one_active_session_safety.* from "./../#global/safety/node_pairs_have_at_most_one_active_session"
+    import idle_node_pairs_have_no_pending_payload_contents_safety.* from "./../#global/safety/idle_node_pairs_have_no_pending_payload_contents"
     import self_payloadState_is_always_empty_safety.* from "./../#global/safety/self_payloadState_is_always_empty"
-    import reverse_payloadState_is_not_always_empty_safety.* from "./../#global/safety/reverse_payloadState_is_not_always_empty"
     import distinct_node_pairs_have_payload_exchange_state_safety.* from "./../#global/safety/distinct_node_pairs_have_payload_exchange_state"
     import self_payloadExchangeState_is_always_empty_safety.* from "./../#global/safety/self_payloadExchangeState_is_always_empty"
     // > State variables
@@ -78,6 +79,7 @@ module batch {
             isPeerPair(sender, receiver),
             hasMessagesInMessageStore(messageStore, sender),
             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == Idle,
+            getPayloadExchangeStateOrIdle(payloadExchangeState, receiver, sender).phase == Idle,
         }
     }
 
@@ -585,15 +587,13 @@ module batch {
     val self_payloadState_is_always_empty =
         self_payloadState_is_always_empty_predicate(NODES, payloadState)
 
-    /// Assert that the unused reverse-direction payload remains empty during an exchange.
-    ///
-    /// - @returns bool whether the proposition holds
-    val reverse_payloadState_is_not_always_empty =
-        reverse_payloadState_is_not_always_empty_predicate(
-            NODES,
-            payloadState,
-            payloadExchangeState
-        )
+    /// Assert that only one exchange between two nodes can be active.
+    val node_pairs_have_at_most_one_active_session =
+        node_pairs_have_at_most_one_active_session_predicate(NODES, payloadExchangeState)
+
+    /// Require empty payload contents in both directions when both sessions are idle.
+    val idle_node_pairs_have_no_pending_payload_contents =
+        idle_node_pairs_have_no_pending_payload_contents_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that every node's exchange state with itself remains at its default.
     ///

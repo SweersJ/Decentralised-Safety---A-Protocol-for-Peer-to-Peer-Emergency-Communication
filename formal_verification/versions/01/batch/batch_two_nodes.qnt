@@ -116,8 +116,14 @@ module batch_two_nodes {
             .then(receiveMessagesPayload(ALICE, BOB))
             .then(storeReceivedMessages(ALICE, BOB))
             .then(determineAck(ALICE, BOB))
+            .expect(getPayload(payloadState, ALICE, BOB) != None and getPayload(payloadState, BOB, ALICE) != None)
+            .expect(not(canAddMessages(BOB, ALICE)))
             .then(sendAckPayload(ALICE, BOB))
+            .expect(getPayload(payloadState, ALICE, BOB) == None and getPayload(payloadState, BOB, ALICE) != None)
             .then(receiveAckPayload(ALICE, BOB))
+            .expect(not(canAddMessages(BOB, ALICE)))
+            .then(idle(ALICE, BOB))
+            .expect(canAddMessages(BOB, ALICE))
             .expect(
                 // After complete bidirectional message exchange, both nodes should have messages
                 // This verifies that the protocol correctly syncs messages when nodes start with different sets

@@ -29,7 +29,10 @@ module batch {
     import when_idle_not_messageStored_and_not_ackDetermined_safety.* from "./../#global/safety/when_idle_not_messageStored_and_not_ackDetermined"
     import message_payload_phases_safety.* from "./../#global/safety/message_payload_phases"
     import exchange_flag_phases_safety.* from "./../#global/safety/exchange_flag_phases"
+    import sent_acks_are_sound_safety.* from "./../#global/safety/sent_acks_are_sound"
+    import sent_ack_ids_match_stored_messages_safety.* from "./../#global/safety/sent_ack_ids_match_stored_messages"
     import ack_ids_match_payload_messages_safety.* from "./../#global/safety/ack_ids_match_payload_messages"
+    import pending_acks_imply_nonempty_payload_safety.* from "./../#global/safety/pending_acks_imply_nonempty_payload"
     import determined_ack_covers_payload_safety.* from "./../#global/safety/determined_ack_covers_payload"
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
     import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
@@ -723,21 +726,8 @@ module batch {
     /// - @returns bool whether the proposition holds
     ///
     /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
-    val sent_ack_ids_match_stored_messages  =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == AckSent
-                        implies
-                        getPayloadAcks(payloadState, receiver, sender).forall(
-                            id => id.in(
-                                getSetMessageIds(messageStore.get(receiver))
-                            )
-                        )
-                    )
-            )
-        )
+    val sent_ack_ids_match_stored_messages =
+        sent_ack_ids_match_stored_messages_predicate(NODES, messageStore, payloadState, payloadExchangeState)
 
     /// Combine the acknowledgement soundness safety properties.
     ///
@@ -745,11 +735,7 @@ module batch {
     ///
     /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val sent_acks_are_sound =
-        and {
-            sent_ack_ids_match_stored_messages,
-            ack_ids_match_payload_messages,
-            pending_acks_imply_nonempty_payload,
-        }
+        sent_acks_are_sound_predicate(NODES, messageStore, payloadState, payloadExchangeState)
 
     /// Assert that a nonempty acknowledgement set implies a nonempty message payload.
     ///
@@ -757,12 +743,7 @@ module batch {
     ///
     /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
     val pending_acks_imply_nonempty_payload =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver => hasPayloadAcks(payloadState, receiver, sender)
-                    implies hasPayloadMessages(payloadState, sender, receiver)
-            )
-        )
+        pending_acks_imply_nonempty_payload_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Require exact acknowledgement coverage while the received payload is retained.
     ///

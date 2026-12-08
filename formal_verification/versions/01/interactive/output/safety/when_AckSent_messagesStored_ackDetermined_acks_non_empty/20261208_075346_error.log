@@ -1,0 +1,1573 @@
+An example execution:
+
+[State 0]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" -> Map("Alice" -> Map(), "Bob" -> Map())
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" -> Map("Alice" -> None, "Bob" -> None)
+    )
+}
+
+[State 1]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" -> Map("Alice" -> Map(), "Bob" -> Map())
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: OffersAdded
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                ),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 2]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: OfferRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: OffersSent
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                ),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 3]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: OfferRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: OffersReceived
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                ),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 4]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: OfferRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: OffersReceived
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                ),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 5]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: OfferRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: RequestAdded
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers: Set(),
+              payloadId: 0,
+              requests:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                )
+            })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                ),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 6]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> Map(),
+          "Bob" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: RequestRecord
+                }
+            )
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: OfferRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: RequestSent
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers: Set(),
+              payloadId: 0,
+              requests:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                )
+            })
+        ),
+      "Bob" -> Map("Alice" -> None, "Bob" -> None)
+    )
+}
+
+[State 7]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> Map(),
+          "Bob" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: RequestRecord
+                }
+            )
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: OfferRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: RequestReceived
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers: Set(),
+              payloadId: 0,
+              requests:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                )
+            })
+        ),
+      "Bob" -> Map("Alice" -> None, "Bob" -> None)
+    )
+}
+
+[State 8]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> Map(),
+          "Bob" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: RequestRecord
+                }
+            )
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: OfferRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: MessagesAdded
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({
+              acks: Set(),
+              messages: Set(),
+              offers: Set(),
+              payloadId: 0,
+              requests:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                )
+            })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages:
+                Set(
+                  {
+                    body: "Request: flashlight batteries",
+                    groupId: "group-bravo",
+                    messageId:
+                      "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    timestamp: 1751966400
+                  }
+                ),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 9]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> Map(),
+          "Bob" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: RequestRecord
+                }
+            )
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: MessageRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: MessagesSent
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages:
+                Set(
+                  {
+                    body: "Request: flashlight batteries",
+                    groupId: "group-bravo",
+                    messageId:
+                      "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    timestamp: 1751966400
+                  }
+                ),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 10]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> Map(),
+          "Bob" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: RequestRecord
+                }
+            )
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: MessageRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: MessagesSent
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages:
+                Set(
+                  {
+                    body: "Request: flashlight batteries",
+                    groupId: "group-bravo",
+                    messageId:
+                      "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    timestamp: 1751966400
+                  }
+                ),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 11]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> Map(),
+          "Bob" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: RequestRecord
+                }
+            )
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: MessageRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: MessagesReceived
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages:
+                Set(
+                  {
+                    body: "Request: flashlight batteries",
+                    groupId: "group-bravo",
+                    messageId:
+                      "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    timestamp: 1751966400
+                  }
+                ),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 12]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> Map(),
+          "Bob" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: RequestRecord
+                }
+            )
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: MessageRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: false,
+              phase: MessagesReceived
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages:
+                Set(
+                  {
+                    body: "Request: flashlight batteries",
+                    groupId: "group-bravo",
+                    messageId:
+                      "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    timestamp: 1751966400
+                  }
+                ),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 13]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          },
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: MessageRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: false,
+              messagesStored: true,
+              phase: MessagesReceived
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" -> Map("Alice" -> None, "Bob" -> None),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages:
+                Set(
+                  {
+                    body: "Request: flashlight batteries",
+                    groupId: "group-bravo",
+                    messageId:
+                      "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    timestamp: 1751966400
+                  }
+                ),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 14]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          },
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: MessageRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              ackDetermined: true,
+              messagesStored: true,
+              phase: MessagesReceived
+            }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({
+              acks:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                ),
+              messages: Set(),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({
+              acks: Set(),
+              messages:
+                Set(
+                  {
+                    body: "Request: flashlight batteries",
+                    groupId: "group-bravo",
+                    messageId:
+                      "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                    timestamp: 1751966400
+                  }
+                ),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            }),
+          "Bob" -> None
+        )
+    )
+}
+
+[State 15]
+{
+  interactive_two_nodes::interactive::messageStore:
+    Map(
+      "Alice" ->
+        Set(
+          {
+            body: "Need insulin at shelter A",
+            groupId: "group-alpha",
+            messageId:
+              "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+            timestamp: 1751966400
+          },
+          {
+            body: "Offer: 2L water near station",
+            groupId: "group-alpha",
+            messageId:
+              "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+            timestamp: 1751966400
+          },
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        ),
+      "Bob" ->
+        Set(
+          {
+            body: "Request: flashlight batteries",
+            groupId: "group-bravo",
+            messageId:
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+            timestamp: 1751966400
+          }
+        )
+    ),
+  interactive_two_nodes::interactive::nodeState:
+    Map(
+      "Alice" -> Map("Alice" -> Map(), "Bob" -> Map()),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Map(
+              "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1" ->
+                {
+                  messageId:
+                    "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1",
+                  recordType: MessageRecord
+                }
+            ),
+          "Bob" -> Map()
+        )
+    ),
+  interactive_two_nodes::interactive::payloadExchangeState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({ ackDetermined: false, messagesStored: false, phase: Idle })
+        ),
+      "Bob" ->
+        Map(
+          "Alice" ->
+            Some({ ackDetermined: true, messagesStored: true, phase: AckSent }),
+          "Bob" -> None
+        )
+    ),
+  interactive_two_nodes::interactive::payloadState:
+    Map(
+      "Alice" ->
+        Map(
+          "Alice" -> None,
+          "Bob" ->
+            Some({
+              acks:
+                Set(
+                  "4183701dda5d89fde3f72fea64dae70a78000b56e6f1c31c45cea54dd93208f1"
+                ),
+              messages: Set(),
+              offers: Set(),
+              payloadId: 0,
+              requests: Set()
+            })
+        ),
+      "Bob" -> Map("Alice" -> None, "Bob" -> None)
+    )
+}
+
+[violation] Found an issue (173ms at 526 traces/second).
+Use --verbosity=3 to show executions.
+error: Invariant violated
+[FAIL]  exit 1

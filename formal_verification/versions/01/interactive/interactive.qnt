@@ -27,6 +27,7 @@ module interactive {
     import state_query_helpers.* from "./../#global/helper-functions/state_queries"
     // > Safety propositions
     import when_idle_not_messageStored_and_not_ackDetermined_safety.* from "./../#global/safety/when_idle_not_messageStored_and_not_ackDetermined"
+    import message_payload_phases_safety.* from "./../#global/safety/message_payload_phases"
     import exchange_flag_phases_safety.* from "./../#global/safety/exchange_flag_phases"
     import determined_ack_covers_payload_safety.* from "./../#global/safety/determined_ack_covers_payload"
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
@@ -1059,31 +1060,13 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     val when_MessagesAdded_payload_messages_non_empty =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesAdded
-                        implies
-                        hasPayloadMessages(payloadState, sender, receiver)
-                    )
-            )
-        )
+        phase_requires_nonempty_message_payload(NODES, payloadState, payloadExchangeState, MessagesAdded)
 
     /// Assert that the MessagesSent phase always has a nonempty message payload.
     ///
     /// - @returns bool whether the proposition holds
     val when_MessagesSent_payload_messages_non_empty =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesSent
-                        implies
-                        hasPayloadMessages(payloadState, sender, receiver)
-                    )
-            )
-        )
+        phase_requires_nonempty_message_payload(NODES, payloadState, payloadExchangeState, MessagesSent)
 
     /// Assert that AckSent follows storage and acknowledgement determination with nonempty acknowledgements.
     ///

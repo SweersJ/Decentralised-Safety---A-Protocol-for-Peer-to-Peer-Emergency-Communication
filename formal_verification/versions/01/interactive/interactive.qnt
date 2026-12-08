@@ -26,6 +26,7 @@ module interactive {
     import setter_helpers.* from "./../#global/helper-functions/setters"
     import state_query_helpers.* from "./../#global/helper-functions/state_queries"
     // > Safety propositions
+    import when_idle_not_messageStored_and_not_ackDetermined_safety.* from "./../#global/safety/when_idle_not_messageStored_and_not_ackDetermined"
     import determined_ack_covers_payload_safety.* from "./../#global/safety/determined_ack_covers_payload"
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
     import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
@@ -1051,19 +1052,7 @@ module interactive {
     ///
     /// - @returns bool whether the proposition holds
     val when_idle_not_messageStored_and_not_ackDetermined =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver => 
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == Idle
-                        implies
-                        and {
-                            not(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored),
-                            not(getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined)
-                        }
-                    )
-            )
-        )
+        when_idle_not_messageStored_and_not_ackDetermined_predicate(NODES, payloadExchangeState)
 
     /// Assert that the MessagesAdded phase always has a nonempty message payload.
     ///

@@ -1037,7 +1037,7 @@ module interactive {
     val pending_acks_imply_nonempty_payload =
         NODES.forall(
             sender => NODES.forall(
-                receiver => hasPayloadAcks(payloadState, sender, receiver)
+                receiver => hasPayloadAcks(payloadState, receiver, sender)
                     implies hasPayloadMessages(payloadState, sender, receiver)
             )
         )
@@ -1077,7 +1077,7 @@ module interactive {
                     and {
                         exchange.messagesStored,
                         exchange.ackDetermined,
-                        hasPayloadAcks(payloadState, sender, receiver)
+                        hasPayloadAcks(payloadState, receiver, sender)
                     }
                 }
             )

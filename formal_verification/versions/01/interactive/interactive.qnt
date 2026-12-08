@@ -33,6 +33,7 @@ module interactive {
     import self_nodeState_is_always_empty_safety.* from "./../#global/safety/self_nodeState_is_always_empty"
     import self_payloadState_is_always_empty_safety.* from "./../#global/safety/self_payloadState_is_always_empty"
     import reverse_payloadState_is_not_always_empty_safety.* from "./../#global/safety/reverse_payloadState_is_not_always_empty"
+    import distinct_node_pairs_have_payload_exchange_state_safety.* from "./../#global/safety/distinct_node_pairs_have_payload_exchange_state"
     import self_payloadExchangeState_is_always_empty_safety.* from "./../#global/safety/self_payloadExchangeState_is_always_empty"
     // > State variables
     import message_store.* from "./../#global/state-variables/message_store"
@@ -875,6 +876,10 @@ module interactive {
     /// Assert that each ordered node pair has exactly one payloadExchangeState entry.
     val payloadExchangeState_has_exactly_one_entry_per_node_pair =
         exactly_one_state_entry_per_node_pair(NODES, payloadExchangeState)
+
+    /// Assert that each distinct ordered node pair has an exchange state.
+    val distinct_node_pairs_have_payload_exchange_state =
+        distinct_node_pairs_have_payload_exchange_state_predicate(NODES, payloadExchangeState)
 
     /// Assert that each stored record carries the message ID used as its key.
     val nodeState_record_keys_match_message_ids =

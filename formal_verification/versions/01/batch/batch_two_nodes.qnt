@@ -112,7 +112,7 @@ module batch_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Batch.
     run messageStoreSyncTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -148,7 +148,7 @@ module batch_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Batch.
     run addMessagesDoesNotFailWhenNoSyncDeltaTest =
         initWithoutMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -157,7 +157,7 @@ module batch_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Batch.
     run payloadMessagesWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -173,7 +173,7 @@ module batch_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Batch.
     run inFlightPayloadWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -184,7 +184,7 @@ module batch_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Batch.
     run pendingAckWitnessTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))
@@ -202,7 +202,7 @@ module batch_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing
+    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Batch.
     run storeReceivedMessagesPreservesExistingMessagesTest =
         initWithMessagesToSyncTwoNodes
             .then(addMessages(ALICE, BOB))

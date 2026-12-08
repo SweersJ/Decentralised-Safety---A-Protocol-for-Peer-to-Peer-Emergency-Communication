@@ -28,6 +28,7 @@ module interactive {
     // > Safety propositions
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
     import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
+    import nodeState_record_keys_match_message_ids_safety.* from "./../#global/safety/nodeState_record_keys_match_message_ids"
     import self_nodeState_is_always_empty_safety.* from "./../#global/safety/self_nodeState_is_always_empty"
     import self_payloadState_is_always_empty_safety.* from "./../#global/safety/self_payloadState_is_always_empty"
     import reverse_payloadState_is_not_always_empty_safety.* from "./../#global/safety/reverse_payloadState_is_not_always_empty"
@@ -873,6 +874,10 @@ module interactive {
     /// Assert that each ordered node pair has exactly one payloadExchangeState entry.
     val payloadExchangeState_has_exactly_one_entry_per_node_pair =
         exactly_one_state_entry_per_node_pair(NODES, payloadExchangeState)
+
+    /// Assert that each stored record carries the message ID used as its key.
+    val nodeState_record_keys_match_message_ids =
+        nodeState_record_keys_match_message_ids_predicate(nodeState)
 
     /// Assert that every node's synchronisation state for itself remains empty.
     ///

@@ -27,6 +27,7 @@ module batch {
     import state_query_helpers.* from "./../#global/helper-functions/state_queries"
     // > Safety propositions
     import when_idle_not_messageStored_and_not_ackDetermined_safety.* from "./../#global/safety/when_idle_not_messageStored_and_not_ackDetermined"
+    import exchange_flag_phases_safety.* from "./../#global/safety/exchange_flag_phases"
     import determined_ack_covers_payload_safety.* from "./../#global/safety/determined_ack_covers_payload"
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
     import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
@@ -798,31 +799,11 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     val when_ackDetermined =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined
-                        implies
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
-                    )
-            )
-        )
+        when_ackDetermined_predicate(NODES, payloadExchangeState)
 
     /// Assert that received-message storage occurs only in compatible exchange phases.
-    ///
-    /// - @returns bool whether the proposition holds
     val when_messagesStored =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).messagesStored
-                        implies
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase.in(Set(MessagesReceived, AckSent, AckReceived))
-                    )
-            )
-        )
+        when_messagesStored_predicate(NODES, payloadExchangeState)
 
     // -------------------------------------------------------------------------------------
     // FAIRNESS PROPOSITIONS

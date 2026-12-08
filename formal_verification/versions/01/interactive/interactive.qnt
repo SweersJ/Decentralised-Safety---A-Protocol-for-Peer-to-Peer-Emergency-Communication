@@ -26,6 +26,7 @@ module interactive {
     import setter_helpers.* from "./../#global/helper-functions/setters"
     import state_query_helpers.* from "./../#global/helper-functions/state_queries"
     // > Safety propositions
+    import determined_ack_covers_payload_safety.* from "./../#global/safety/determined_ack_covers_payload"
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
     import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
     import nodeState_record_keys_match_message_ids_safety.* from "./../#global/safety/nodeState_record_keys_match_message_ids"
@@ -1042,21 +1043,9 @@ module interactive {
             )
         )
     
-    /// Assert that a determined acknowledgement covers exactly the payload's messages.
-    ///
-    /// - @returns bool whether the proposition holds
+    /// Require exact acknowledgement coverage while the received payload is kept.
     val determined_ack_covers_payload =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).ackDetermined
-                        implies
-                        getPayloadAcks(payloadState, sender, receiver)
-                            == payloadMessageIds(getPayload(payloadState, sender, receiver))
-                    )
-            )
-        )
+        determined_ack_covers_payload_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that the idle phase has neither stored-message nor determined-ack flags set.
     ///

@@ -29,6 +29,7 @@ module interactive {
     import when_idle_not_messageStored_and_not_ackDetermined_safety.* from "./../#global/safety/when_idle_not_messageStored_and_not_ackDetermined"
     import message_payload_phases_safety.* from "./../#global/safety/message_payload_phases"
     import exchange_flag_phases_safety.* from "./../#global/safety/exchange_flag_phases"
+    import ack_ids_match_payload_messages_safety.* from "./../#global/safety/ack_ids_match_payload_messages"
     import determined_ack_covers_payload_safety.* from "./../#global/safety/determined_ack_covers_payload"
     import exactly_one_state_entry_per_node_pair_safety.* from "./../#global/safety/exactly_one_state_entry_per_node_pair"
     import each_node_has_exactly_one_message_store_safety.* from "./../#global/safety/each_node_has_exactly_one_message_store"
@@ -995,16 +996,11 @@ module interactive {
         )
 
     /// Assert that acknowledgement identifiers refer to messages in the same payload.
+    /// Note: check inclusion instead of equality like with determined_ack_covers_payload
     ///
     /// - @returns bool whether the proposition holds
     val ack_ids_match_payload_messages =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver => getPayloadAcks(payloadState, receiver, sender).forall(
-                    id => id.in(payloadMessageIds(getPayload(payloadState, sender, receiver)))
-                )
-            )
-        )
+        ack_ids_match_payload_messages_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Assert that sent acknowledgement identifiers refer to messages stored by the receiver.
     ///

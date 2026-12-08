@@ -5,34 +5,53 @@ sequenceDiagram
     participant PayloadState_Alice@{ "type" : "database" } as Payload state (Alice)
 
     participant Alice
+    participant Network
     participant Bob
     participant PayloadState_Bob@{ "type" : "database" } as Payload state (Bob)
     participant NodeState_Bob@{ "type" : "database" } as Node state (Bob)
     participant MessageStore_Bob@{ "type" : "database" } as Message store (Bob)
-    Note over Alice, Bob: batch data sync
 
-    
-    Alice->>PayloadState_Alice: create payload with messages
-    activate PayloadState_Alice
-    PayloadState_Alice->>NodeState_Alice: retrieve message IDs for Bob
-    NodeState_Alice->>MessageStore_Alice: retrieve messages with IDs for Bob
-    MessageStore_Alice-->>PayloadState_Alice: return messages for Bob
-    PayloadState_Alice-->>Alice: return payload with messages for Bob
-    Alice->>Bob: send payload with messages
-    
-    Bob->>PayloadState_Bob: create payload with received payload
-    PayloadState_Bob-->>Bob: return payload with received messages
-    activate PayloadState_Bob
-    par message storing
-        Bob->>MessageStore_Bob: store missing messages from payload
-        %% maybe separate
-        Bob->>NodeState_Bob: wrap: remove messages from NodeState for Alice that they already have send in their payload
-    and determination acknowledgements
-        Bob->>PayloadState_Bob: add ACKs for received messages to payload
-        PayloadState_Bob-->>Bob: return payload with ACKs
+    Note over Alice,Bob: Batch exchange for (sender = Alice, receiver = Bob)
+    Note over Alice,Bob: Phase = Idle, messagesStored = false, ackDetermined = false
+
+    Alice->>Alice: addMessages(Alice, Bob)
+    Alice->>MessageStore_Alice: Read Alice's stored messages
+    MessageStore_Alice-->>Alice: Stored messages
+    Alice->>NodeState_Alice: Read MessageRecord IDs for Bob
+    NodeState_Alice-->>Alice: MessageRecord IDs for Bob
+    Alice->>PayloadState_Alice: Create or extend Alice-to-Bob payload with stored messages and messages resolved from record IDs
+    Note over Alice,Bob: Phase = MessagesAdded
+
+    Alice->>NodeState_Alice: Put a MessageRecord for Bob for every payload message ID
+    Alice->>Network: sendMessagesPayload(Alice, Bob)
+    Note over Alice,Bob: Phase = MessagesSent
+
+    Network->>Bob: receiveMessagesPayload(Alice, Bob)
+    Note over Alice,Bob: Phase = MessagesReceived
+
+    par storeReceivedMessages(Alice, Bob)
+        Bob->>PayloadState_Alice: Read Alice-to-Bob payload messages
+        PayloadState_Alice-->>Bob: Payload messages
+        Bob->>MessageStore_Bob: Union received messages into Bob's store
+        Note over Bob: messagesStored = true
+    and determineAck(Alice, Bob)
+        Bob->>PayloadState_Alice: Read Alice-to-Bob payload message IDs
+        PayloadState_Alice-->>Bob: Payload message IDs
+        Bob->>PayloadState_Bob: Set Bob-to-Alice ACKs to those IDs and empty its message set
+        Note over Bob: ackDetermined = true
     end
-    Bob-->>Alice: send payload with ACKs
-    deactivate PayloadState_Bob
-    deactivate PayloadState_Alice
 
-    Alice->>NodeState_Alice: remove acknowledged messages from NodeState for Bob
+    Note over Alice,Bob: Both flags must be true before sending the ACK
+    Bob-->>Network: sendAckPayload(Alice, Bob)
+    Bob->>PayloadState_Alice: Clear Alice-to-Bob payload
+    Note over Alice,Bob: Phase = AckSent
+
+    Network-->>Alice: receiveAckPayload(Alice, Bob)
+    Alice->>PayloadState_Bob: Read Bob-to-Alice ACK IDs
+    PayloadState_Bob-->>Alice: ACK IDs
+    Alice->>NodeState_Alice: Remove MessageRecords for Bob whose IDs were acknowledged
+    Alice->>PayloadState_Bob: Clear Bob-to-Alice payload
+    Note over Alice,Bob: Phase = AckReceived
+
+    Alice->>Alice: idle(Alice, Bob)
+    Note over Alice,Bob: Phase = Idle, messagesStored = false, ackDetermined = false

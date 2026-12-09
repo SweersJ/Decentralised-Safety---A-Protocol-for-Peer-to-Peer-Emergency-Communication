@@ -597,6 +597,10 @@ module batch {
     val payloads_have_unique_message_ids =
         payloads_have_unique_message_ids_predicate(payloadState)
 
+    /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
+    val payload_message_ids_are_unique_across_fields =
+        payload_message_ids_are_unique_across_fields_predicate(payloadState)
+
     /// Assert that messages with the same ID agree across stores and payloads.
     ///
     /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".

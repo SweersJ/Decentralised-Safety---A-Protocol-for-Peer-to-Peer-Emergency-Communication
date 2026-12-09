@@ -30,6 +30,29 @@ module unique_message_ids_safety {
         })
 
 
+    /// Require each identifier to occur at most once across the four fields of a payload.
+    pure def payload_message_ids_are_unique_across_fields_predicate(
+        currentPayloadState: Node -> (Node -> Option[Payload])
+    ): bool =
+        currentPayloadState.keys().forall(sender => {
+            val payloadsByReceiver = currentPayloadState.get(sender)
+            payloadsByReceiver.keys().forall(receiver =>
+                match payloadsByReceiver.get(receiver) {
+                    | None => true
+                    | Some(payload) => {
+                        val ids = getSetMessageIds(payload.messages)
+                            .union(payload.offers)
+                            .union(payload.requests)
+                            .union(payload.acks)
+                        ids.size() == (
+                            payload.messages.size() + payload.offers.size()
+                                + payload.requests.size() + payload.acks.size()
+                        )
+                    }
+                }
+            )
+        })
+
     /// Require each message ID to identify a single record across stores and payloads.
     pure def message_ids_identify_consistent_messages_predicate(
         currentMessageStore: Node -> Set[Message],

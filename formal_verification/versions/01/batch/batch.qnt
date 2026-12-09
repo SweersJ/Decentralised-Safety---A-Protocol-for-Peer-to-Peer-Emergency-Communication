@@ -652,7 +652,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification. (different)
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety" (different)
     val payload_messages_are_pending_or_known_by_receiver =
         payload_messages_are_pending_or_known_by_receiver_predicate(
             NODES,
@@ -668,7 +668,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety"
     val payload_messages_belong_to_sender =
         payload_messages_belong_to_sender_predicate(NODES, messageStore, payloadState)
 
@@ -676,7 +676,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety"
     val payload_message_invariant =
         payload_message_invariant_predicate(
             payload_messages_are_pending_or_known_by_receiver,
@@ -688,7 +688,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification. (different)
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety" (different)
     val pending_messages_belong_to_sender =
         pending_messages_belong_to_sender_predicate(
             NODES,
@@ -709,7 +709,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety".
     val sent_ack_ids_match_stored_messages =
         sent_ack_ids_match_stored_messages_predicate(NODES, messageStore, payloadState, payloadExchangeState)
 
@@ -717,7 +717,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety".
     val sent_acks_are_sound =
         sent_acks_are_sound_predicate(NODES, messageStore, payloadState, payloadExchangeState)
 
@@ -725,13 +725,13 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety".
     val pending_acks_imply_nonempty_payload =
         pending_acks_imply_nonempty_payload_predicate(NODES, payloadState, payloadExchangeState)
 
     /// Require exact acknowledgement coverage while the received payload is retained.
     ///
-    /// CHECK: Explained in SRQ3, table "tab:v1:general-model-behaviour-safety".
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety".
     val determined_ack_covers_payload =
         determined_ack_covers_payload_predicate(NODES, payloadState, payloadExchangeState)
 
@@ -763,7 +763,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety".
     val when_AckSent_messagesStored_ackDetermined_acks_non_empty =
         when_AckSent_messagesStored_ackDetermined_acks_non_empty_predicate(NODES, payloadState, payloadExchangeState)
 
@@ -771,7 +771,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Behavioural Safety / Shared Verification.
+    /// CHECK: Explained in SRQ3, table "tab:v1:shared-model-behaviour-safety".
     val when_AckReceived_acks_empty =
         when_AckReceived_acks_empty_predicate(NODES, payloadState, payloadExchangeState)
 

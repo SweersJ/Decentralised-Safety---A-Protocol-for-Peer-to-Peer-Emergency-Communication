@@ -797,83 +797,60 @@ module batch {
     // FAIRNESS PROPOSITIONS
     // -------------------------------------------------------------------------------------
 
-    /// Require weak fairness for receiving some sent message payload.
-    ///
-    /// - @returns bool whether the proposition holds
-    ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
+    /// Use the full protocol state to distinguish progress from stuttering.
+    def fairness_state() = (nodeState, payloadState, payloadExchangeState, messageStore)
+
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness.
     temporal receive_messages_payload_fairness =
-        someReceiveMessagesPayload.weakFair(Set(payloadExchangeState))
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                receiveMessagesPayload(sender, receiver).weakFair(fairness_state)
+            )
+        )
 
-    /// Require weak fairness for determining some payload acknowledgement.
-    ///
-    /// - @returns bool whether the proposition holds
-    ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness.
     temporal determine_ack_fairness =
-        someDetermineAck.weakFair(Set(payloadState))
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                determineAck(sender, receiver).weakFair(fairness_state)
+            )
+        )
 
-    /// Require weak fairness for receiving some acknowledgement payload.
-    ///
-    /// - @returns bool whether the proposition holds
-    ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness.
     temporal receive_ack_payload_fairness =
-        someReceiveAckPayload.weakFair(Set(nodeState))
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                receiveAckPayload(sender, receiver).weakFair(fairness_state)
+            )
+        )
 
-    /// Define fairness for the complete delivery, acknowledgement, and idle protocol cycle.
-    ///
-    /// - @returns bool whether the proposition holds
-    ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness.
     temporal protocol_fairness =
-        delivery_fairness
-        and acknowledgement_fairness
-        and NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies
-                        idle(sender, receiver)
-                            .weakFair(Set(payloadExchangeState))
+        delivery_fairness and acknowledgement_fairness and
+            NODES.forall(sender =>
+                NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                    idle(sender, receiver).weakFair(fairness_state)
+                )
             )
-        )
 
-    /// Define weak fairness for every message-delivery action and peer pair.
-    ///
-    /// - @returns bool whether the proposition holds
-    ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
+    /// Require fair admission when peer traffic repeatedly enables and disables session starts.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness.
     temporal delivery_fairness =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        and {
-                            addMessages(sender, receiver).weakFair(Set(payloadExchangeState)),
-                            sendMessagesPayload(sender, receiver).weakFair(Set(payloadExchangeState)),
-                            receiveMessagesPayload(sender, receiver).weakFair(Set(payloadExchangeState)),
-                            storeReceivedMessages(sender, receiver).weakFair(Set(payloadExchangeState)),
-                        }
-                    )
-            )
+        receive_messages_payload_fairness and
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver => and {
+                addMessages(sender, receiver).strongFair(fairness_state),
+                sendMessagesPayload(sender, receiver).weakFair(fairness_state),
+                storeReceivedMessages(sender, receiver).weakFair(fairness_state),
+            })
         )
 
-    /// Define weak fairness for every acknowledgement action and peer pair.
-    ///
-    /// - @returns bool whether the proposition holds
-    ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness.
     temporal acknowledgement_fairness =
-        NODES.forall(
-            sender => NODES.forall(
-                receiver =>
-                    isPeerPair(sender, receiver) implies (
-                        and {
-                            determineAck(sender, receiver).weakFair(Set(payloadExchangeState)),
-                            sendAckPayload(sender, receiver).weakFair(Set(payloadExchangeState)),
-                            receiveAckPayload(sender, receiver).weakFair(Set(payloadExchangeState)),
-                        }
-                    )
+        determine_ack_fairness and receive_ack_payload_fairness and
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                sendAckPayload(sender, receiver).weakFair(fairness_state)
             )
         )
 
@@ -902,7 +879,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness / Message Delivery.
     temporal in_flight_payload_is_eventually_received =
         receive_messages_payload_fairness implies (
             NODES.forall(
@@ -918,7 +895,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness / Ack Delivery.
     temporal pending_payload_is_eventually_acknowledged =
         (receive_messages_payload_fairness and determine_ack_fairness) implies (
             NODES.forall(
@@ -928,7 +905,7 @@ module batch {
                             hasPayloadMessages(payloadState, sender, receiver),
                             getPayloadExchangeStateOrIdle(payloadExchangeState, sender,receiver).phase == MessagesSent,
                         }
-                        leadsTo hasPayloadAcks(payloadState, sender, receiver)
+                        leadsTo hasPayloadAcks(payloadState, receiver, sender)
                 )
             )
         )
@@ -937,14 +914,14 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness / Ack Delivery.
     temporal pending_ack_is_eventually_cleared =
         (delivery_fairness and acknowledgement_fairness) implies (
             NODES.forall(
                 sender => NODES.forall(
                     receiver => isPeerPair(sender, receiver) implies
-                        hasPayloadAcks(payloadState, sender, receiver)
-                        leadsTo not(hasPayloadAcks(payloadState, sender, receiver))
+                        hasPayloadAcks(payloadState, receiver, sender)
+                        leadsTo not(hasPayloadAcks(payloadState, receiver, sender))
                 )
             )
         )
@@ -998,7 +975,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Ack Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness / Ack Delivery.
     temporal acknowledged_messages_are_eventually_removed =
         (delivery_fairness and acknowledgement_fairness) implies (
             NODES.forall(
@@ -1029,7 +1006,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness / Message Delivery.
     temporal pending_messages_are_eventually_delivered =
         delivery_fairness implies (
             NODES.forall(
@@ -1055,7 +1032,7 @@ module batch {
     ///
     /// - @returns bool whether the proposition holds
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Liveness and Fairness / Message Delivery.
+    /// CHECK: Explained in SRQ3, Version 1 Liveness and Fairness / Message Delivery.
     temporal pending_messages_are_eventually_cleared =
         protocol_fairness implies (
             NODES.forall(

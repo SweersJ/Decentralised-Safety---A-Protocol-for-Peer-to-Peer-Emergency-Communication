@@ -205,19 +205,15 @@ module interactive_two_nodes {
                     })
             })
 
-    /// Check that both delivery actions preserve the prepared request IDs.
-    action deliverRequestWithExpectedIds(expectedIds: Set[MessageId]): bool =
-        sendRequestsPayload(ALICE, BOB)
-            .expect(getPayloadRequests(payloadState, BOB, ALICE) == expectedIds)
-            .then(receiveRequestsPayload(ALICE, BOB))
-            .expect(getPayloadRequests(payloadState, BOB, ALICE) == expectedIds)
-
     /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
     run requestDeliveryPreservesRequestedIdsTest =
         preparePartialRequest
             .then({
                 val requestedIds = getPayloadRequests(payloadState, BOB, ALICE)
-                deliverRequestWithExpectedIds(requestedIds)
+                sendRequestsPayload(ALICE, BOB)
+                    .expect(getPayloadRequests(payloadState, BOB, ALICE) == requestedIds)
+                    .then(receiveRequestsPayload(ALICE, BOB))
+                    .expect(getPayloadRequests(payloadState, BOB, ALICE) == requestedIds)
             })
             .then(addMessages(ALICE, BOB))
             .expect(prepared_messages_cover_requests)
@@ -279,7 +275,10 @@ module interactive_two_nodes {
             .then(receiveOffersPayload(ALICE, BOB))
             .then(determineRequests(ALICE, BOB))
             .expect(getPayloadRequests(payloadState, BOB, ALICE) == Set())
-            .then(deliverRequestWithExpectedIds(Set()))
+            .then(sendRequestsPayload(ALICE, BOB))
+            .expect(getPayloadRequests(payloadState, BOB, ALICE) == Set())
+            .then(receiveRequestsPayload(ALICE, BOB))
+            .expect(getPayloadRequests(payloadState, BOB, ALICE) == Set())
             .expect(empty_requests_do_not_start_message_transfer)
             .expect(not(canAddMessages(ALICE, BOB)))
             .then(idle(ALICE, BOB))

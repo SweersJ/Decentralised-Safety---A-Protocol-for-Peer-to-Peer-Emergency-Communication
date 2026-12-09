@@ -930,6 +930,40 @@ module interactive {
                 .subseteq(getOfferRecordIds(nodeState, sender, receiver))
         )
 
+    /// Check that prepared requests match the offers missing from the receiver's store.
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
+    val prepared_requests_match_missing_offers =
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver => {
+                val exchange = getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver)
+                exchange.phase == RequestAdded implies {
+                    val offeredIds = getPayloadOffers(payloadState, sender, receiver)
+                    val storedIds = getSetMessageIds(getMessagesMessageStore(messageStore, receiver))
+                    getPayloadRequests(payloadState, receiver, sender) == offeredIds.exclude(storedIds)
+                }
+            })
+        )
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
+    val prepared_messages_cover_requests =
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == MessagesAdded
+                    implies getPayloadRequests(payloadState, receiver, sender)
+                        .subseteq(getSetMessageIds(getPayloadMessages(payloadState, sender, receiver)))
+            )
+        )
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
+    val empty_requests_do_not_start_message_transfer =
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                (getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase == RequestReceived
+                    and not(hasPayloadRequests(payloadState, receiver, sender)))
+                    implies (not(canAddMessages(sender, receiver)) and canIdle(sender, receiver))
+            )
+        )
+
 
 
     /// Assert that each configured node has exactly one message store.

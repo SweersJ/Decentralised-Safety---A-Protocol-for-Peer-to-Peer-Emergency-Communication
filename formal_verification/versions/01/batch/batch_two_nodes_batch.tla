@@ -1,4 +1,4 @@
---------------------------------- MODULE batch ---------------------------------
+--------------------------------- MODULE batch_two_nodes_batch ---------------------------------
 
 EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
 

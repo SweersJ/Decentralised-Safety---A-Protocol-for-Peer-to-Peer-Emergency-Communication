@@ -1,0 +1,1499 @@
+{
+  "#meta": {
+    "format": "ITF",
+    "format-description": "https://apalache-mc.org/docs/adr/015adr-trace.html",
+    "source": "interactive_two_nodes.qnt",
+    "status": "ok",
+    "command": "quint test interactive_two_nodes.qnt --match sendingRequestsAddsOnlyRequestedRecordsTest --out-itf output\\tests\\sendingRequestsAddsOnlyRequestedRecordsTest\\20261209_055005.itf.json",
+    "seed": "5083976908976740703",
+    "description": "Created by Quint on Wed Dec 09 2026 05:50:13 GMT+0100 (Midden-Europese standaardtijd)",
+    "timestamp": 1796791813387
+  },
+  "vars": [
+    "interactive_two_nodes::interactive::messageStore",
+    "interactive_two_nodes::interactive::nodeState",
+    "interactive_two_nodes::interactive::payloadExchangeState",
+    "interactive_two_nodes::interactive::payloadState"
+  ],
+  "states": [
+    {
+      "#meta": {
+        "index": 0
+      },
+      "interactive_two_nodes::interactive::messageStore": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                },
+                {
+                  "body": "Offer: 2L water near station",
+                  "groupId": "group-alpha",
+                  "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::nodeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadExchangeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "Idle",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "Idle",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "#meta": {
+        "index": 1
+      },
+      "interactive_two_nodes::interactive::messageStore": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                },
+                {
+                  "body": "Offer: 2L water near station",
+                  "groupId": "group-alpha",
+                  "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::nodeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadExchangeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "OffersAdded",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "Idle",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "acks": {
+                        "#set": []
+                      },
+                      "messages": {
+                        "#set": []
+                      },
+                      "offers": {
+                        "#set": [
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75"
+                        ]
+                      },
+                      "payloadId": {
+                        "#bigint": "0"
+                      },
+                      "requests": {
+                        "#set": []
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "#meta": {
+        "index": 2
+      },
+      "interactive_two_nodes::interactive::messageStore": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                },
+                {
+                  "body": "Offer: 2L water near station",
+                  "groupId": "group-alpha",
+                  "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::nodeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": [
+                      [
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                        {
+                          "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                        {
+                          "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadExchangeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "OffersSent",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "Idle",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "acks": {
+                        "#set": []
+                      },
+                      "messages": {
+                        "#set": []
+                      },
+                      "offers": {
+                        "#set": [
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75"
+                        ]
+                      },
+                      "payloadId": {
+                        "#bigint": "0"
+                      },
+                      "requests": {
+                        "#set": []
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "#meta": {
+        "index": 3
+      },
+      "interactive_two_nodes::interactive::messageStore": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                },
+                {
+                  "body": "Offer: 2L water near station",
+                  "groupId": "group-alpha",
+                  "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::nodeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": [
+                      [
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                        {
+                          "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                        {
+                          "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadExchangeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "OffersReceived",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "Idle",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "acks": {
+                        "#set": []
+                      },
+                      "messages": {
+                        "#set": []
+                      },
+                      "offers": {
+                        "#set": [
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75"
+                        ]
+                      },
+                      "payloadId": {
+                        "#bigint": "0"
+                      },
+                      "requests": {
+                        "#set": []
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "#meta": {
+        "index": 4
+      },
+      "interactive_two_nodes::interactive::messageStore": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                },
+                {
+                  "body": "Offer: 2L water near station",
+                  "groupId": "group-alpha",
+                  "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::nodeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": [
+                      [
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                        {
+                          "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                        {
+                          "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadExchangeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "RequestAdded",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "Idle",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "acks": {
+                        "#set": []
+                      },
+                      "messages": {
+                        "#set": []
+                      },
+                      "offers": {
+                        "#set": [
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75"
+                        ]
+                      },
+                      "payloadId": {
+                        "#bigint": "0"
+                      },
+                      "requests": {
+                        "#set": []
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "acks": {
+                        "#set": []
+                      },
+                      "messages": {
+                        "#set": []
+                      },
+                      "offers": {
+                        "#set": []
+                      },
+                      "payloadId": {
+                        "#bigint": "0"
+                      },
+                      "requests": {
+                        "#set": [
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "#meta": {
+        "index": 5
+      },
+      "interactive_two_nodes::interactive::messageStore": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                },
+                {
+                  "body": "Offer: 2L water near station",
+                  "groupId": "group-alpha",
+                  "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#set": [
+                {
+                  "body": "Need insulin at shelter A",
+                  "groupId": "group-alpha",
+                  "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                  "timestamp": {
+                    "#bigint": "1751966400"
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::nodeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": []
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": [
+                      [
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                        {
+                          "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                        {
+                          "messageId": "741a51061e3b8351670ec7af7b1040710cb8adb4e34ef9528c1bc1f311cc9f75",
+                          "recordType": {
+                            "tag": "OfferRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "#map": [
+                      [
+                        "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                        {
+                          "messageId": "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c",
+                          "recordType": {
+                            "tag": "RequestRecord",
+                            "value": {
+                              "#tup": []
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "#map": []
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadExchangeState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "RequestSent",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "ackDetermined": false,
+                      "messagesStored": false,
+                      "phase": {
+                        "tag": "Idle",
+                        "value": {
+                          "#tup": []
+                        }
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "interactive_two_nodes::interactive::payloadState": {
+        "#map": [
+          [
+            "Alice",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "Bob",
+            {
+              "#map": [
+                [
+                  "Alice",
+                  {
+                    "tag": "Some",
+                    "value": {
+                      "acks": {
+                        "#set": []
+                      },
+                      "messages": {
+                        "#set": []
+                      },
+                      "offers": {
+                        "#set": []
+                      },
+                      "payloadId": {
+                        "#bigint": "0"
+                      },
+                      "requests": {
+                        "#set": [
+                          "12ab508965277ba7190d0833e0659ceae8a051cdedf21478cfa8eb785481e98c"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                [
+                  "Bob",
+                  {
+                    "tag": "None",
+                    "value": {
+                      "#tup": []
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

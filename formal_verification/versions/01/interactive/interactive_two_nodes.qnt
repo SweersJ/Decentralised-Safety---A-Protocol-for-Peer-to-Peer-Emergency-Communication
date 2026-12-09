@@ -156,6 +156,72 @@ module interactive_two_nodes {
             .then(receiveOffersPayload(ALICE, BOB))
             .expect(getPayloadOffers(payloadState, ALICE, BOB) == ALICE_MESSAGE_IDS)
 
+    /// Prepare a request when Bob already stores one of Alice's two offers.
+    action preparePartialRequest =
+        initWithMessageIds(TWO_NODE_MESSAGE_IDS.set(BOB, Set(fixtureMessages::message1.messageId)))
+            .then(addOffers(ALICE, BOB))
+            .then(sendOffersPayload(ALICE, BOB))
+            .then(receiveOffersPayload(ALICE, BOB))
+            .then(determineRequests(ALICE, BOB))
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
+    run sendingRequestsAddsOnlyRequestedRecordsTest =
+        preparePartialRequest
+            .expect(prepared_requests_match_missing_offers)
+            .expect(getPayloadRequests(payloadState, BOB, ALICE) == Set(fixtureMessages::message2.messageId))
+            .then({
+                val before = getNodeState(nodeState, BOB, ALICE)
+                val requestedIds = getPayloadRequests(payloadState, BOB, ALICE)
+                val newIds = requestedIds.exclude(before.keys())
+                sendRequestsPayload(ALICE, BOB)
+                    .expect({
+                        val after = getNodeState(nodeState, BOB, ALICE)
+                        and {
+                            after.keys() == before.keys().union(newIds),
+                            before.keys().forall(id => after.get(id) == before.get(id)),
+                            newIds.forall(id => after.get(id) == { messageId: id, recordType: RequestRecord }),
+                        }
+                    })
+            })
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
+    run unrequestedOfferRecordsSurviveSendingMessagesTest =
+        preparePartialRequest
+            .then({
+                val unrequestedId = fixtureMessages::message1.messageId
+                val requestedId = fixtureMessages::message2.messageId
+                val unrequestedOffer = { messageId: unrequestedId, recordType: OfferRecord }
+                sendRequestsPayload(ALICE, BOB)
+                    .expect(getNodeState(nodeState, ALICE, BOB).get(unrequestedId) == unrequestedOffer)
+                    .then(receiveRequestsPayload(ALICE, BOB))
+                    .then(addMessages(ALICE, BOB))
+                    .then(sendMessagesPayload(ALICE, BOB))
+                    .expect({
+                        val records = getNodeState(nodeState, ALICE, BOB)
+                        and {
+                            records.get(unrequestedId) == unrequestedOffer,
+                            records.get(requestedId) == { messageId: requestedId, recordType: MessageRecord },
+                        }
+                    })
+            })
+
+    /// Check that both delivery actions preserve the prepared request IDs.
+    action deliverRequestWithExpectedIds(expectedIds: Set[MessageId]): bool =
+        sendRequestsPayload(ALICE, BOB)
+            .expect(getPayloadRequests(payloadState, BOB, ALICE) == expectedIds)
+            .then(receiveRequestsPayload(ALICE, BOB))
+            .expect(getPayloadRequests(payloadState, BOB, ALICE) == expectedIds)
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
+    run requestDeliveryPreservesRequestedIdsTest =
+        preparePartialRequest
+            .then({
+                val requestedIds = getPayloadRequests(payloadState, BOB, ALICE)
+                deliverRequestWithExpectedIds(requestedIds)
+            })
+            .then(addMessages(ALICE, BOB))
+            .expect(prepared_messages_cover_requests)
+
     /// Test that a complete exchange synchronises Alice's messages to Bob.
     ///
     /// - @returns bool whether the test passes
@@ -205,16 +271,19 @@ module interactive_two_nodes {
     ///
     /// - @returns bool whether the test passes
     ///
-    /// CHECK: SRQ3 explanation missing. Suggested section is Scenario Tests / Interactive.
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-request".
     run addMessagesDoesNotFailWhenNoSyncDeltaTest =
         initWithoutMessagesToSyncTwoNodes
             .then(addOffers(ALICE, BOB))
             .then(sendOffersPayload(ALICE, BOB))
             .then(receiveOffersPayload(ALICE, BOB))
             .then(determineRequests(ALICE, BOB))
-            .then(sendRequestsPayload(ALICE, BOB))
-            .then(receiveRequestsPayload(ALICE, BOB))
-            .expect(getPayloadRequests(payloadState, ALICE, BOB).size() == 0)
+            .expect(getPayloadRequests(payloadState, BOB, ALICE) == Set())
+            .then(deliverRequestWithExpectedIds(Set()))
+            .expect(empty_requests_do_not_start_message_transfer)
+            .expect(not(canAddMessages(ALICE, BOB)))
+            .then(idle(ALICE, BOB))
+            .expect(getPayloadExchangeStateOrIdle(payloadExchangeState, ALICE, BOB).phase == Idle)
 
     /// Test that adding messages produces pending messages and a nonempty payload.
     ///

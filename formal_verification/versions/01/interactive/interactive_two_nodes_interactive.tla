@@ -1,4 +1,4 @@
------------------------------- MODULE interactive ------------------------------
+------------------------------ MODULE interactive_two_nodes_interactive ------------------------------
 
 EXTENDS Integers, Sequences, FiniteSets, TLC, Apalache, Variants
 

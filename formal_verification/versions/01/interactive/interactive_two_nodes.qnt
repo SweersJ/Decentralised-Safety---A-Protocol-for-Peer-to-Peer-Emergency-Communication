@@ -13,11 +13,13 @@ module interactive_two_nodes {
     import node.* from "./../#global/types/node"
     import payload_exchange_phase.* from "./../#global/types/payload_exchange_phase"
     import payload_exchange_state.* from "./../#global/types/payload_exchange_state"
+    import record_type.* from "./../#global/types/record_type"
     import record_state.* from "./../#global/types/record_state"
     // > Messages
     import messages as fixtureMessages from "./../#global/messages/messages"
     // > Helper functions
     import getter_helpers.* from "./../#global/helper-functions/getters"
+    import init_helpers(INIT_NODES = TWO_NODES).* from "./../#global/helper-functions/init"
     // > Constant values
     import empty_node_state.* from "./../#global/constant-values/empty_node_state"
     import empty_payload_exchange_state.* from "./../#global/constant-values/empty_payload_exchange_state"
@@ -108,6 +110,51 @@ module interactive_two_nodes {
 
     // TESTS
     // ------------------------------------------------------------------------------------
+
+    /// Exercise offer selection and sending with pre-existing message and offer records.
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    run sendingOffersPreservesMessageRecordsTest = {
+        val messageId = fixtureMessages::message1.messageId
+        val existingOfferId = fixtureMessages::message2.messageId
+        val newOfferId = fixtureMessages::message3.messageId
+        val existingMessage = { messageId: messageId, recordType: MessageRecord }
+        val existingOffer = { messageId: existingOfferId, recordType: OfferRecord }
+        val initialRecords = initNodeState(None).setBy(ALICE, peers =>
+            peers.setBy(BOB, _ => Map(messageId -> existingMessage, existingOfferId -> existingOffer))
+        )
+
+        all {
+            nodeState' = initialRecords,
+            payloadState' = initPayloadState,
+            messageStore' = initMessageStore(TWO_NODE_MESSAGE_IDS.set(
+                ALICE, Set(messageId, existingOfferId, newOfferId)
+            )),
+            payloadExchangeState' = initPayloadExchangeState,
+        }
+            .then(addOffers(ALICE, BOB))
+            .expect(and {
+                offer_ids_belong_to_sender,
+                offer_ids_exclude_message_records,
+                prepared_offers_include_existing_offer_records,
+                getPayloadOffers(payloadState, ALICE, BOB) == Set(existingOfferId, newOfferId),
+            })
+            .then(sendOffersPayload(ALICE, BOB))
+            .expect(and {
+                sent_offer_ids_have_offer_records,
+                getNodeState(nodeState, ALICE, BOB).get(messageId) == existingMessage,
+            })
+    }
+
+    /// Check that a payload with multiple offers keep all its IDs through delivery.
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    run offerDeliveryPreservesOfferedIdsTest =
+        init
+            .then(addOffers(ALICE, BOB))
+            .expect(getPayloadOffers(payloadState, ALICE, BOB) == ALICE_MESSAGE_IDS)
+            .then(sendOffersPayload(ALICE, BOB))
+            .expect(getPayloadOffers(payloadState, ALICE, BOB) == ALICE_MESSAGE_IDS)
+            .then(receiveOffersPayload(ALICE, BOB))
+            .expect(getPayloadOffers(payloadState, ALICE, BOB) == ALICE_MESSAGE_IDS)
 
     /// Test that a complete exchange synchronises Alice's messages to Bob.
     ///

@@ -878,6 +878,60 @@ module interactive {
     // SAFETY PROPOSITIONS
     // -------------------------------------------------------------------------------------
 
+    /// Check a condition for every peer exchange in the specified phases.
+    def offer_phase_holds(phases: Set[PayloadExchangePhase], check: (Node, Node) => bool): bool =
+        NODES.forall(sender =>
+            NODES.filter(receiver => isPeerPair(sender, receiver)).forall(receiver =>
+                getPayloadExchangeStateOrIdle(payloadExchangeState, sender, receiver).phase.in(phases)
+                    implies check(sender, receiver)
+            )
+        )
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    val offer_ids_belong_to_sender =
+        offer_phase_holds(Set(OffersAdded, OffersSent, OffersReceived), (sender, receiver) =>
+            hasPayloadOffersInMessageStore(payloadState, messageStore, sender, receiver)
+        )
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    val offer_ids_exclude_message_records =
+        offer_phase_holds(Set(OffersAdded, OffersSent, OffersReceived), (sender, receiver) =>
+            getPayloadOffers(payloadState, sender, receiver)
+                .intersect(getMessageRecordIds(nodeState, sender, receiver)) == Set()
+        )
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    val prepared_offers_include_existing_offer_records =
+        offer_phase_holds(Set(OffersAdded), (sender, receiver) =>
+            getOfferRecordIds(nodeState, sender, receiver)
+                .subseteq(getPayloadOffers(payloadState, sender, receiver))
+        )
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    val sent_and_received_offers_are_nonempty =
+        offer_phase_holds(Set(OffersSent, OffersReceived), (sender, receiver) =>
+            hasPayloadOffers(payloadState, sender, receiver)
+        )
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    val prepared_offers_match_eligible_message_ids =
+        offer_phase_holds(Set(OffersAdded), (sender, receiver) => {
+            val storedIds = getSetMessageIds(getMessagesMessageStore(messageStore, sender))
+            val existingOffers = getOfferRecordIds(nodeState, sender, receiver)
+            val messageRecords = getMessageRecordIds(nodeState, sender, receiver)
+            val expectedOffers = storedIds.union(existingOffers).exclude(messageRecords)
+            getPayloadOffers(payloadState, sender, receiver) == expectedOffers
+        })
+
+    /// CHECK: Explained in SRQ3, table "tab:v1:interactive-model-behaviour-safety-offer".
+    val sent_offer_ids_have_offer_records =
+        offer_phase_holds(Set(OffersSent), (sender, receiver) =>
+            getPayloadOffers(payloadState, sender, receiver)
+                .subseteq(getOfferRecordIds(nodeState, sender, receiver))
+        )
+
+
+
     /// Assert that each configured node has exactly one message store.
     ///
     /// CHECK: Explained in SRQ3, table "tab:v1:general-data-structure-safety".
@@ -1220,6 +1274,7 @@ module interactive {
     //             )
     //         )
     //     )
+    
     /// Assert that every in-flight payload is eventually received under receive fairness.
     ///
     /// - @returns bool whether the proposition holds

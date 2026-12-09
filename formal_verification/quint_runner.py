@@ -49,10 +49,10 @@ def _apalache_env() -> dict[str, str]:
 # ─── parsing ────────────────────────────────────────────────────────────────
 
 # Match declarations whose body starts on the next line, plus inline test bodies
-# written as `run testName = all {`. Limit indentation to exclude action-local vals.
+# written as `run testName = {` or `run testName = all {`. Limit indentation to exclude action-local vals.
 _DECL_RE = re.compile(
     r"^[ \t]{0,8}(val|temporal)\s+(\w+)\s*=\s*$"
-    r"|^[ \t]{0,8}(run)\s+(\w+)\s*=\s*(?:all\s*\{\s*)?$",
+    r"|^[ \t]{0,8}(run)\s+(\w+)\s*=\s*(?:(?:all\s*)?\{\s*)?$",
     re.MULTILINE,
 )
 

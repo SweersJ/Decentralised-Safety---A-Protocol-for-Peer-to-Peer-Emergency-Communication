@@ -108,6 +108,79 @@ module batch_two_nodes {
     // TESTS
     // ------------------------------------------------------------------------------------
 
+    /// Deliver Alice's prepared message payload and complete its acknowledgement.
+    action deliverExampleMessages =
+        sendMessagesPayload(ALICE, BOB)
+            .then(receiveMessagesPayload(ALICE, BOB))
+            .then(storeReceivedMessages(ALICE, BOB))
+            .then(determineAck(ALICE, BOB))
+            .then(sendAckPayload(ALICE, BOB))
+            .then(receiveAckPayload(ALICE, BOB))
+
+    /// Check exact stores and the final idle state of the Alice-to-Bob session.
+    def exampleEndsWithStores(aliceIds: Set[MessageId], bobIds: Set[MessageId]): bool =
+        and {
+            getMessagesMessageStore(messageStore, ALICE) == fixtureMessages::getMessages(aliceIds),
+            getMessagesMessageStore(messageStore, BOB) == fixtureMessages::getMessages(bobIds),
+            getPayloadExchangeStateOrIdle(payloadExchangeState, ALICE, BOB).phase == Idle,
+        }
+
+    /// CHECK: Explained in SRQ3, Version 1 Scenario Tests / Batch, example 1.
+    run scenario1AliceHasMoreDisjointMessagesTest = {
+        val aliceIds = ALICE_MESSAGE_IDS
+        val bobIds = BOB_MESSAGE_IDS
+        initWithMessageIds(Map(ALICE -> aliceIds, BOB -> bobIds))
+            .then(addMessages(ALICE, BOB))
+            .expect(getPayloadMessages(payloadState, ALICE, BOB) == fixtureMessages::getMessages(aliceIds))
+            .then(deliverExampleMessages)
+            .expect(getMessageRecordIds(nodeState, ALICE, BOB) == Set())
+            .expect(getPayload(payloadState, ALICE, BOB) == None and getPayload(payloadState, BOB, ALICE) == None)
+            .then(idle(ALICE, BOB))
+            .expect(exampleEndsWithStores(aliceIds, bobIds.union(aliceIds)))
+    }
+
+    /// CHECK: Explained in SRQ3, Version 1 Scenario Tests / Batch, example 2.
+    run scenario2BobHasMoreDisjointMessagesTest = {
+        val aliceIds = Set(fixtureMessages::message1.messageId)
+        val bobIds = Set(fixtureMessages::message2.messageId, fixtureMessages::message3.messageId)
+        initWithMessageIds(Map(ALICE -> aliceIds, BOB -> bobIds))
+            .then(addMessages(ALICE, BOB))
+            .expect(getPayloadMessages(payloadState, ALICE, BOB) == fixtureMessages::getMessages(aliceIds))
+            .then(deliverExampleMessages)
+            .expect(getMessageRecordIds(nodeState, ALICE, BOB) == Set())
+            .expect(getPayload(payloadState, ALICE, BOB) == None and getPayload(payloadState, BOB, ALICE) == None)
+            .then(idle(ALICE, BOB))
+            .expect(exampleEndsWithStores(aliceIds, bobIds.union(aliceIds)))
+    }
+
+    /// CHECK: Explained in SRQ3, Version 1 Scenario Tests / Batch, example 3.
+    run scenario3IdenticalMessageStoresTest = {
+        val aliceIds = Set(fixtureMessages::message1.messageId)
+        val bobIds = Set(fixtureMessages::message1.messageId)
+        initWithMessageIds(Map(ALICE -> aliceIds, BOB -> bobIds))
+            .then(addMessages(ALICE, BOB))
+            .expect(getPayloadMessages(payloadState, ALICE, BOB) == fixtureMessages::getMessages(aliceIds))
+            .then(deliverExampleMessages)
+            .expect(getMessageRecordIds(nodeState, ALICE, BOB) == Set())
+            .expect(getPayload(payloadState, ALICE, BOB) == None and getPayload(payloadState, BOB, ALICE) == None)
+            .then(idle(ALICE, BOB))
+            .expect(exampleEndsWithStores(aliceIds, bobIds.union(aliceIds)))
+    }
+
+    /// CHECK: Explained in SRQ3, Version 1 Scenario Tests / Batch, example 4.
+    run scenario4BobsStoreContainsAlicesStoreTest = {
+        val aliceIds = Set(fixtureMessages::message1.messageId)
+        val bobIds = Set(fixtureMessages::message1.messageId, fixtureMessages::message2.messageId)
+        initWithMessageIds(Map(ALICE -> aliceIds, BOB -> bobIds))
+            .then(addMessages(ALICE, BOB))
+            .expect(getPayloadMessages(payloadState, ALICE, BOB) == fixtureMessages::getMessages(aliceIds))
+            .then(deliverExampleMessages)
+            .expect(getMessageRecordIds(nodeState, ALICE, BOB) == Set())
+            .expect(getPayload(payloadState, ALICE, BOB) == None and getPayload(payloadState, BOB, ALICE) == None)
+            .then(idle(ALICE, BOB))
+            .expect(exampleEndsWithStores(aliceIds, bobIds.union(aliceIds)))
+    }
+
     /// Test that a complete exchange synchronises Alice's messages to Bob.
     ///
     /// - @returns bool whether the test passes

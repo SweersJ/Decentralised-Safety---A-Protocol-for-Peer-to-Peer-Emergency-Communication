@@ -1,0 +1,40 @@
+Starting Apalache server on port 8822...
+# Usage statistics is OFF. We care about your privacy.
+# If you want to help our project, consider enabling statistics with config --enable-stats=true.
+
+Output directory: ...\DecSaf\formal_verification\versions\01\interactive\_apalache-out\server\2026-12-09T07-23-00_3116838234899166842
+# APALACHE version: v0.59.0-2-gfe7c1642a | build: v0.59.0-2-gfe7c1642a I@07:23:00.817
+Starting checker server on port 8822...                           I@07:23:00.820
+The Apalache server is running on port 8822. Press Ctrl-C to stop.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/.../.quint/apalache-dist-powsetfilter/apalache/lib/apalache.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Running verification for "interactive_two_nodes.qnt" with arguments " --temporal in_flight_payload_is_eventually_received --out-itf output\liveness\in_flight_payload_is_eventually_received\20261209_072258.itf.json"...
+
+  WARNING: Apalache has experimental support for temporal properties and might give incorrect results.
+  Consider using --backend tlc, which fully supports temporal properties.
+
+Do you want to proceed with Apalache anyway? (y/N) dec 09, 2026 7:23:14 A.M. com.google.protobuf.GeneratedMessage warnPre22Gencode
+WARNING: Vulnerable protobuf generated type in use: io.grpc.reflection.v1alpha.ServerReflectionRequest
+As of 2022/09/29 (release 21.7) makeExtensionsImmutable should not be called from protobuf gencode. If you are seeing this message, your gencode is vulnerable to a denial of service attack. You should regenerate your code using protobuf 25.6 or later. Use the latest version that meets your needs. However, if you understand the risks and wish to continue with vulnerable gencode, you can set the system property `-Dcom.google.protobuf.use_unsafe_pre22_gencode` on the command line to silence this warning. You also can set `-Dcom.google.protobuf.error_on_unsafe_pre22_gencode` to throw an error instead. See security vulnerability: https://github.com/protocolbuffers/protobuf/security/advisories/GHSA-h4h5-3hr4-j3g2
+PASS #0: SanyParser                                               I@07:23:14.561
+PASS #1: TypeCheckerSnowcat                                       I@07:23:15.503
+ > Running Snowcat .::.                                           I@07:23:15.503
+ > Your types are purrfect!                                       I@07:23:17.492
+ > All expressions are typed                                      I@07:23:17.503
+PASS #2: ConfigurationPass                                        I@07:23:17.503
+  > Set the initialization predicate to q::init                   I@07:23:17.507
+  > Set the transition predicate to q::step                       I@07:23:17.508
+  > Set a temporal property to q::temporalProps                   I@07:23:17.508
+PASS #3: DesugarerPass                                            I@07:23:17.515
+  > Desugaring...                                                 I@07:23:17.515
+PASS #4: InlinePass                                               I@07:23:17.535
+Leaving only relevant operators: CInitPrimed, q::init, q::initPrimed, q::step, q::temporalProps I@07:23:17.535
+PASS #5: TemporalPass                                             I@07:23:17.717
+  > Rewriting temporal operators...                               I@07:23:17.717
+  > Found 1 temporal properties                                   I@07:23:17.722
+  > Adding logic for loop finding                                 I@07:23:17.722
+error: Handling fairness is not supported yet!
+Auto-closing Apalache server on port 8822...
+[FAIL]  exit 1

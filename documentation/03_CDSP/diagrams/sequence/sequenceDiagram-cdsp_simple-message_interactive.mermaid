@@ -1,0 +1,77 @@
+sequenceDiagram
+    autonumber
+
+    participant A as Alice
+    participant B as Bob
+
+    note over A,B: interactive data sync
+
+    A->>A: add offers to simple messages state packet payload
+    A->>A: Add offer record for each offered ID
+    loop Initial exchange and retries for pending IDs
+        opt Alice has offers needing an ack or request for the same ID
+            A-->>B: send or retransmit packet with pending offers
+            opt Bob receives offers
+                opt Bob already has any offered messages
+                    B->>B: add acks for those IDs to simple messages state packet payload
+                end
+                opt Bob is missing any offered messages
+                    B->>B: add requests for those IDs to simple messages state packet payload
+                    B->>B: add request record for each requested ID
+                end
+                B-->>A: send an ack or request for each received offer ID
+            end
+            A->>A: Clear each pending offer record when its matching an ack
+        end
+
+        opt Request retry is due and Bob is still missing requested messages
+            B-->>A: retransmit requests for the missing message IDs
+        end
+
+        alt Alice receives requests
+            A->>A: add the corresponding message for each requested ID to simple messages packet payload
+            A->>A: Replace each offer record for each send message
+            A-->>B: send packet with messages
+        else Alice receives no requests
+            Note over A: No new message packet is sent in response
+        end
+
+        opt Message retry is due and pending messages stay unacknowledged within the retry limit
+            A-->>B: retransmit unacknowledged messages
+        end
+
+        opt Bob receives messages
+            B->>B: clear each pending request record for each received message
+            opt Bob is missing any received messages
+                B->>B: store missing messages
+            end
+            B->>B: add acks for received messages to simple messages state packet payload
+            B-->>A: send packet with acks
+        end
+
+        opt Alice receives acks
+            A->>A: Remove message records for each ack ID
+        end
+    end
+
+%% Original diagram
+%% # Alice and Bob: interactive data sync
+%% msc {
+%%   hscale="2", wordwraparcs=on;
+
+%%   alice [label="Alice"],
+%%   bob [label="Bob"];
+
+%%   --- [label="interactive data sync"];
+%%   alice => alice [label="add offers to payload state"];
+%%   alice >> bob [label="send payload with offers"];
+    
+%%   bob => bob [label="add requests to payload state"];
+%%   bob >> alice [label="send payload with requests"];
+  
+%%   alice => alice [label="add requested messages to state"];
+%%   alice >> bob [label="send payload with messages"];
+  
+%%   bob => bob [label="add acks to payload state"];
+%%   bob >> alice [label="send payload with acks"];
+%% }

@@ -6,7 +6,7 @@ sequenceDiagram
 
     Note over A,B: batch data sync
 
-    A->>A: add pending messages to simple messages state packet payload
+    A->>A: add pending messages to simple messages packet payload
     A->>A: add message record for each added message
     loop Initial send and retries while messages stay pending within the retry limit
         A-->>B: send or retransmit payload with pending messages

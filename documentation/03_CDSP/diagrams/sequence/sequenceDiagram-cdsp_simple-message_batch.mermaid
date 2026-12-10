@@ -1,0 +1,41 @@
+sequenceDiagram
+    autonumber
+
+    participant A as Alice
+    participant B as Bob
+
+    Note over A,B: batch data sync
+
+    A->>A: add pending messages to simple messages state packet payload
+    A->>A: add message record for each added message
+    loop Initial send and retries while messages stay pending within the retry limit
+        A-->>B: send or retransmit payload with pending messages
+
+        opt Bob receives messages
+            opt Bob is missing any received messages
+                B->>B: store missing messages
+            end
+            B->>B: add an ack to simple messages state packet payload for each received message ID, including duplicates
+            B-->>A: send payload with acks
+        end
+
+        opt Alice receives acks
+            A->>A: Remove message records for each ack ID
+        end
+    end
+
+%% Original diagram
+%% # Alice and Bob: batch data sync
+%% msc {
+%%   hscale="2", wordwraparcs=on;
+
+%%   alice [label="Alice"],
+%%   bob [label="Bob"];
+
+%%   --- [label="batch data sync"];
+%%   alice => alice [label="add messages to payload state"];
+%%   alice >> bob [label="send payload with messages"];
+
+%%   bob => bob [label="add acks to payload state"];
+%%   bob >> alice [label="send payload with acks"];
+%% }

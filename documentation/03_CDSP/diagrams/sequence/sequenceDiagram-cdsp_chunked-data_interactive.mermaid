@@ -35,14 +35,14 @@ sequenceDiagram
             B->>B: clear matching object request and record missing ranges for this layout
             B-->>A: request missing byte ranges and grant byte credit
 
-            loop While ranges stay missing and retries are within the retry limit
+            loop While byte ranges stay pending
                 opt Range request retry is due and requested bytes are still missing
                     B-->>A: request byte ranges still missing and include byte credit
                 end
                 opt Alice receives a range request
                     A->>A: record requested ranges by object ID and layout revision
                 end
-                opt A range is ready to send or retry and byte credit allows it
+                opt A range is ready to send or retry within the layout retry limit and byte credit allows it
                     A-->>B: send chunk data with object ID, layout revision, offset, and hash
                 end
                 opt Bob receives a chunk and verifies its hash
@@ -52,9 +52,20 @@ sequenceDiagram
                 opt Alice receives a range acknowledgment
                     A->>A: clear acknowledged intervals from pending ranges
                 end
+                opt The current layout reaches its retry limit with ranges still pending
+                    A->>A: prepare a revised transfer layout and increment its revision number
+                    loop Send or retry the revised layout until Alice receives a range request for it
+                        A-->>B: send the revised transfer layout for the same object
+                        opt Bob receives the revised layout
+                            B->>B: retain verified bytes and recalculate missing ranges for the revised layout
+                            B-->>A: request the remaining byte ranges for the new revision and grant byte credit
+                        end
+                    end
+                    A->>A: replace pending ranges with the new request and reset per-layout retry counters
+                end
             end
 
-            opt Bob has all bytes and verifies the whole-object digest
+            opt Bob has all bytes and verifies the entire object digest
                 B-->>A: acknowledge the verified object by ID
                 opt Alice receives an object acknowledgment
                     A->>A: clear matching object chunk state records
@@ -64,5 +75,5 @@ sequenceDiagram
     else Alice receives an object acknowledgment for the offer
         A->>A: clear matching object offer record
     else Alice receives no object request or ack
-        Note over A: No manifest, layout, or chunks are sent
+        Note over A: No manifest, layout, or <br>chunks are sent
     end

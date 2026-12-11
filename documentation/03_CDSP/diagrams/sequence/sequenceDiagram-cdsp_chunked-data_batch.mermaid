@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+
+    participant A as Alice
+    participant B as Bob
+
+    Note over A,B: batch chunked data sync <br> (not valid process as object information is missing)
+
+    A->>A: add pending chunks to chunked data packet payload
+    A->>A: add object chunk record for each chunk ID
+    loop Initial send and retries while chunks stay pending within the retry limit
+        A-->>B: send or retransmit packet with pending chunks
+        Note over A,B: retransmission also tries smaller packet sizes <br>if it repeatedly does not come over to the receiver
+
+        opt Bob receives chunks
+            opt Bob is missing any received chunks
+                B->>B: store missing chunks by chunk ID
+            end
+            B->>B: add an ack for each received chunk ID, including duplicates
+            B-->>A: send chunked data state packet with range acks
+        end
+
+        opt Alice receives acks
+            A->>A: clear matching pending object chunk records by chunk ID
+        end
+    end

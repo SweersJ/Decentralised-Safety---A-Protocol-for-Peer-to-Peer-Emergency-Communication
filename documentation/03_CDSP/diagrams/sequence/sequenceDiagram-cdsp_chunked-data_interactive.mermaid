@@ -1,0 +1,68 @@
+sequenceDiagram
+    autonumber
+
+    participant A as Alice
+    participant B as Bob
+
+    Note over A,B: interactive chunked data sync
+    
+    A->>A: add object offers to chunked data state packet payload
+    A->>A: add pending offer records for object ID
+    loop Send and retry while the object offer is pending
+        A-->>B: offer the objects by ID
+        opt Bob receives the offer
+            alt Bob already has the verified object
+                B->>B: add object acknowledgement to chunked data state packet payload
+                B-->>A: acknowledge the known object by ID
+            else Bob needs the object
+                B->>B: record pending object request
+                B-->>A: request the object by ID
+            end
+        end
+    end
+
+    alt Alice receives an object request
+        A->>A: replace the matching object offer record with object info records
+        A-->>B: send the object info with manifest and transfer layout
+        loop Object request retry is due while the object info is missing
+            B-->>A: request the object by ID
+            opt Alice receives the retried request
+                A-->>B: resend the object info
+            end
+        end
+
+        opt Bob receives the object info
+            B->>B: clear matching object request and record missing ranges for this layout
+            B-->>A: request missing byte ranges and grant byte credit
+
+            loop While ranges stay missing and retries are within the retry limit
+                opt Range request retry is due and requested bytes are still missing
+                    B-->>A: request byte ranges still missing and include byte credit
+                end
+                opt Alice receives a range request
+                    A->>A: record requested ranges by object ID and layout revision
+                end
+                opt A range is ready to send or retry and byte credit allows it
+                    A-->>B: send chunk data with object ID, layout revision, offset, and hash
+                end
+                opt Bob receives a chunk and verifies its hash
+                    B->>B: persist new bytes and clear covered ranges from pending requests
+                    B-->>A: acknowledge stored byte ranges
+                end
+                opt Alice receives a range acknowledgment
+                    A->>A: clear acknowledged intervals from pending ranges
+                end
+            end
+
+            opt Bob has all bytes and verifies the whole-object digest
+                B-->>A: acknowledge the verified object by ID
+                opt Alice receives an object acknowledgment
+                    A->>A: clear matching object chunk state records
+                end
+            end
+        end
+    else Alice receives an object acknowledgment for the offer
+        A->>A: clear matching object offer record
+    else Alice receives no object request or ack
+        Note over A: No manifest, layout, or chunks are sent
+    end

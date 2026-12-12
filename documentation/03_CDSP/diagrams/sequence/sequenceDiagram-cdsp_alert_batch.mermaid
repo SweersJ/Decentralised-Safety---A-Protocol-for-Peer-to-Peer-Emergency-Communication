@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+
+    participant A as Alice
+    participant B as Bob
+
+    Note over A,B: batch alert sync
+
+    A->>A: configure alert for alert packet
+    A->>A: add alert record
+    loop Initial send and retries while alert stay pending within the retry limit
+        A-->>B: send or retransmit alert packing
+
+        opt Bob receives alert
+            opt Bob is missing the alert
+                B->>B: store alert and forward
+            end
+            B-->>A: send alert ack
+        end
+
+        opt Alice receives alert ack
+            A->>A: Remove alert record
+        end
+    end

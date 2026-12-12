@@ -65,10 +65,15 @@ sequenceDiagram
                 end
             end
 
-            opt Bob has all bytes and verifies the entire object digest
-                B-->>A: acknowledge the verified object by ID
-                opt Alice receives an object acknowledgment
-                    A->>A: clear matching object chunk state records
+            opt Bob has stored all expected byte ranges
+                B->>B: reassemble the object and check its size and entire object digest against the manifest
+                alt Reassembly succeeds and both checks pass
+                    B-->>A: acknowledge the verified object by ID
+                    opt Alice receives an object acknowledgment
+                        A->>A: clear matching object chunk state records
+                    end
+                else Reassembly fails or either check fails
+                    B-->>A: reject the object by ID
                 end
             end
         end

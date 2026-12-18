@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant S as Sender
+    participant R as Receiver
+
+    S->>R: VERSIONS (version)
+    S->>R: STATE_CHUNKED_DATA (object_offers: object ID)
+    R->>S: STATE_CHUNKED_DATA (object_requests: object ID)
+    S->>R: OBJECT_INFO_DATA (manifests, layouts)
+    R->>S: STATE_CHUNKED_DATA (range_requests: object ID and missing ranges, byte_credit)
+    loop Until all requested bytes are acknowledged
+        S->>R: CHUNKED_DATA (chunks: object ID, layout revision, offset, hash, data)
+        R->>S: STATE_CHUNKED_DATA (range_acks: object ID and stored ranges)
+    end
+    R->>S: STATE_CHUNKED_DATA (object_acks: object ID)
